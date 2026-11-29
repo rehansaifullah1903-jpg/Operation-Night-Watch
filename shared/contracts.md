@@ -18,7 +18,7 @@ These are the points where one member's code calls another's. Change them only b
 
 Reach = `length * points` pixels. `main.py` builds each turret with `SmartVerletRope((x, y), points, length)`. **Keep that constructor signature.**
 
-**New (Member 1 adds):** `generate_minefields(...)` returns a list of `(x, y, radius)` mine clusters. Member 1 owns drawing and the "stepped on a mine" check in `main.py`.
+**Minefields (done by Member 1):** `generate_base_layout(world_size, num_ropes, num_minefields, start_area, end_area)` returns `(turret_genes, minefield_genes, optimizer)`. A minefield gene is `(x, y, radius)`; `main.py` turns each one into a `Minefield` (`src/minefield.py`, Member 1), which hides its mines until the commando is close and ends the mission if one is stepped on. `optimizer.best_path` is the safe route the BFS found (press **P** in-game to see it). `generate_optimized_ropes(...)` still works and returns turret genes only.
 
 ## 2. Enemies → detection meter (Member 2 → Member 3)
 
@@ -53,7 +53,7 @@ Keys to add (Member 3 adds them to the dict; Member 2 reads them; Member 1 passe
 | `enemy_exploration_rate` | `0.15` (today's value in both classes) | Member 2: starting epsilon |
 | `enemy_strike_speed` | `1.2` (today's `base_strike_speed` in the drone class) | Member 2: drone dive and turret fire speed |
 | `alert_sensitivity` | `1.0` | Member 3: multiplies the fuzzy output |
-| `num_minefields` | `0` | Member 1: minefield count |
+| `num_minefields` | `max(4, num_ropes // 6)` (used by `main.py` until the key exists) | Member 1: minefield count |
 
 ## 4. Commando and intel (Member 3 → everyone)
 

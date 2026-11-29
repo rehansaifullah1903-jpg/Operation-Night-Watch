@@ -73,3 +73,24 @@ def test_commando_and_intel_attributes():
     assert len(chain.joints[0]) == 2
     coin = Coin((1650, 2300), follow_distance=20)
     assert hasattr(coin, "position") and coin.collected is False
+
+
+# Member 1: base layout guarantees (GA + CSP)
+def test_base_layout_is_valid_and_solvable():
+    from rope_optimizer import generate_base_layout
+    ropes, mines, opt = generate_base_layout(WORLD, 20, 4, START, END, seed=7, max_generations=15)
+    assert len(ropes) == 20 and len(mines) == 4
+    assert all(len(g) == 4 for g in ropes) and all(len(g) == 3 for g in mines)
+    for gene in ropes + mines:
+        assert not opt.touches_safe_zone(gene)          # C1, C2
+    path = opt.best_path                                 # C3
+    assert path and path[0] in opt.start_cells and path[-1] in opt.end_cells
+
+
+def test_minefield_triggers_only_on_a_mine():
+    from minefield import Minefield
+    field = Minefield(500, 500, 60)
+    chain = Chain((0, 0), 5, 20, 3.14159 / 4)
+    assert field.update(chain) is False
+    chain.joints[0] = (field.mines[0].x, field.mines[0].y)
+    assert field.update(chain) is True

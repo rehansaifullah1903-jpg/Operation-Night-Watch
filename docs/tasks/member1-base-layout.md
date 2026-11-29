@@ -1,7 +1,7 @@
 # Member 1 — Muhammad Rehan: Base Layout (Genetic Algorithm + CSP) and Integration
 
 **Branch:** `member1`
-**You own:** `src/rope_optimizer.py`, `src/main.py`, `src/camera.py`
+**You own:** `src/rope_optimizer.py`, `src/minefield.py`, `src/main.py`, `src/camera.py`
 **Starter files:** `experiments/member1_ga/ga_convergence.py`, `docs/report/member1-ga-csp.md`
 **Contracts you provide:** section 1 (layout genes, minefields) in `shared/contracts.md`
 **AI topics for the report:** genetic algorithms (selection, crossover, mutation, fitness), constraint satisfaction, search (BFS / A*)

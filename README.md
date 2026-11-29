@@ -22,7 +22,7 @@ Workflow: Generate base layout (GA + CSP) > Commando moves > Enemies act (Q-lear
 | Red screen tint | Detection meter (radar HUD) | `alert.py` | Member 3 |
 | Rope traps | Sentry turrets | `smart_verlet_rope.py` | Member 2 |
 | Blue tentacles | Patrol drones | `smart_blue_tentacle.py` | Member 2 |
-| Rope placement (GA) | Turret and minefield placement (GA + CSP) | `rope_optimizer.py` | Member 1 |
+| Rope placement (GA) | Turret and minefield placement (GA + CSP) | `rope_optimizer.py`, `minefield.py` | Member 1 |
 | Start / End Area, map | Insertion point / extraction helipad, night-time base map | `main.py`, `camera.py` | Member 1 |
 
 ## Run it
@@ -37,7 +37,7 @@ python main.py
 
 Pygame wheels are reliable on Python 3.12. Very new Python versions may not have one yet. The first load takes a few seconds while the genetic algorithm runs. Each run writes `*_learning.json` Q-tables into `src/`. They are git-ignored, so each member trains their own.
 
-Controls: click inside the Start Area to take control. Pick up the objective and bring it to the End Area. Press **M** to see the map.
+Controls: click the **INSERTION** pad to deploy, move the mouse to steer, grab the intel and reach the **H** helipad. Press **M** for the full map and **P** to show the safe route the level generator found.
 
 ## Folder layout
 - `src/` — the game (one Python package, because every file imports the others)
