@@ -41,9 +41,13 @@ Controls: click inside the Start Area to take control. Pick up the objective and
 
 ## Folder layout
 - `src/` — the game (one Python package, because every file imports the others)
+- `shared/contracts.md` — the hand-offs between members' code (data formats, attribute names, difficulty keys). Change only by agreement
 - `docs/tasks/` — each member's task sheet: what to build, which files, what done looks like
-- `docs/report/` — report and presentation material (everyone adds their own section)
-- `experiments/` — scripts and results for the evaluation (graphs, tables)
+- `docs/report/` — one report section file per member, plus how they're merged
+- `experiments/member1_ga/`, `member2_qlearning/`, `member3_fuzzy/` — each member's experiment script (starter code with TODOs)
+- `experiments/results/` — CSVs and graphs, named `m1_…`, `m2_…`, `m3_…`
+- `tests/` — contract checks; run `python -m pytest tests -q` before every PR
+- `.github/pull_request_template.md` — the checklist every PR fills in
 
 The game is a single program, so there are no per-member code folders. Ownership is **by file** (table above).
 

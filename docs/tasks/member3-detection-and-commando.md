@@ -2,6 +2,8 @@
 
 **Branch:** `member3`
 **You own:** `src/alert.py`, `src/MainMenu.py`, `src/Chain.py`, `src/coin.py`, `src/SlimeObstacle.py`
+**Starter files:** `experiments/member3_fuzzy/fuzzy_sets.py`, `docs/report/member3-fuzzy.md`
+**Contracts you provide / use:** sections 3 (difficulty keys) and 4 (commando, intel) you provide; section 2 you use
 **AI topics for the report:** fuzzy logic (membership functions, fuzzy rules, inference, defuzzification), difficulty as a design parameter
 
 ## What is there now

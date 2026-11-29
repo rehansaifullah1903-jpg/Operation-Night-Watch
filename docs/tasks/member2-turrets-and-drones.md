@@ -2,6 +2,8 @@
 
 **Branch:** `member2`
 **You own:** `src/smart_verlet_rope.py`, `src/smart_blue_tentacle.py`
+**Starter files:** `experiments/member2_qlearning/plot_rewards.py`, `docs/report/member2-q-learning.md`
+**Contracts you provide / use:** section 2 (enemy attributes) you provide; sections 1 and 3 you use
 **AI topics for the report:** reinforcement learning, Q-learning update rule, states / actions / rewards, exploration vs exploitation (epsilon-greedy)
 
 ## What is there now
