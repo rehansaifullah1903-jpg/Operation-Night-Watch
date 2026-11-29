@@ -8,9 +8,13 @@ Coordinates: the world's x, y are the ground plane. "height" is how far above
 the ground a point is, in the same pixel units.
 """
 import math
+import os
 import random
 
+import numpy as np
 import pygame
+
+TEXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "textures")
 
 FOV = math.radians(70)
 EYE_HEIGHT = 34
@@ -19,6 +23,9 @@ NEAR = 6.0
 WALK_SPEED = 3.2
 RUN_SPEED = 6.0
 TURN_SENSITIVITY = 0.0032
+GROUND_TILE = 160      # world pixels covered by one ground texture tile
+FLOOR_SCALE = 2        # the ground is computed at 1/2 resolution, then scaled up
+WALL_SHADES = 10
 
 
 class FirstPersonView:
@@ -35,6 +42,46 @@ class FirstPersonView:
                       for _ in range(160)]
         self.sky = self._gradient((8, 10, 22), (24, 30, 52), self.horizon)
         self.ground = self._gradient((26, 32, 30), (10, 13, 14), self.h - self.horizon)
+        self._load_textures()
+
+    def _load_textures(self):
+        """CC0 textures (see assets/CREDITS.md). Falls back to flat colours if missing."""
+        def load(name):
+            path = os.path.join(TEXTURES, name)
+            return pygame.image.load(path).convert() if os.path.exists(path) else None
+
+        # sky: the panorama is stretched so one field of view fills the screen width
+        sky = load("sky_night.png")
+        self.sky_pano = None
+        if sky:
+            pano_w = int(self.w * 2 * math.pi / FOV)
+            self.sky_pano = pygame.transform.smoothscale(sky, (pano_w, self.horizon))
+
+        # wall: one 1-pixel column per texture x, pre-darkened at a few distance levels
+        wall = load("wall_concrete.png")
+        self.wall_shades = None
+        if wall:
+            self.wall_tex_w = wall.get_width()
+            self.wall_shades = []
+            for i in range(WALL_SHADES):
+                level = 1.0 - i / WALL_SHADES * 0.85
+                shaded = wall.copy()
+                shaded.fill((int(255 * level),) * 3, special_flags=pygame.BLEND_RGB_MULT)
+                self.wall_shades.append(shaded)
+
+        # ground: texture as a numpy array plus the per-row / per-column ray tables
+        ground = load("ground_rocky.png")
+        self.ground_tex = pygame.surfarray.array3d(ground) if ground else None
+        if self.ground_tex is not None:
+            fw, fh = self.w // FLOOR_SCALE, (self.h - self.horizon) // FLOOR_SCALE
+            rows = (np.arange(fh) + 0.5) * FLOOR_SCALE + 1          # pixels below the horizon
+            self.floor_dist = EYE_HEIGHT * self.focal / rows         # ground distance per row
+            cols = (np.arange(fw) + 0.5) * FLOOR_SCALE - self.w / 2
+            self.floor_angle = np.arctan(cols / self.focal)          # ray offset per column
+            self.floor_inv_cos = 1.0 / np.cos(self.floor_angle)
+            fog = np.clip(1.15 - self.floor_dist / 900.0, 0.12, 1.0)  # far ground fades into the dark
+            self.floor_fog = fog[None, :, None]
+            self.floor_size = (fw, fh)
 
     # ---------- setup ----------
     def _gradient(self, top, bottom, height):
@@ -115,7 +162,7 @@ class FirstPersonView:
     def draw(self, screen, chain, ropes, drones, searchlights, minefields, intel, start_area, end_area):
         self.pos = pygame.Vector2(chain.joints[0])
         self._draw_sky(screen)
-        screen.blit(self.ground, (0, self.horizon))
+        self._draw_ground(screen)
         self._draw_walls(screen)
 
         items = []  # (depth, draw function)
@@ -138,7 +185,30 @@ class FirstPersonView:
             fn(screen)
         self._draw_weapon(screen)
 
+    def _draw_ground(self, screen):
+        if self.ground_tex is None:
+            screen.blit(self.ground, (0, self.horizon))
+            return
+        angles = self.heading + self.floor_angle                       # (fw,)
+        dist = self.floor_dist[:, None] * self.floor_inv_cos[None, :]  # (fh, fw)
+        wx = self.pos.x + dist * np.cos(angles)[None, :]
+        wy = self.pos.y + dist * np.sin(angles)[None, :]
+        size = self.ground_tex.shape[0]
+        tx = ((wx / GROUND_TILE) * size).astype(np.int64) % size
+        ty = ((wy / GROUND_TILE) * size).astype(np.int64) % size
+        pixels = self.ground_tex[tx.T, ty.T]                            # (fw, fh, 3)
+        pixels = (pixels * self.floor_fog).astype(np.uint8)
+        small = pygame.surfarray.make_surface(pixels)
+        screen.blit(pygame.transform.scale(small, (self.w, self.h - self.horizon)), (0, self.horizon))
+
     def _draw_sky(self, screen):
+        if self.sky_pano is not None:
+            pano_w = self.sky_pano.get_width()
+            start = int((self.heading / (2 * math.pi)) * pano_w) % pano_w
+            screen.blit(self.sky_pano, (-start, 0))
+            if start + self.w > pano_w:  # wrap around the seam
+                screen.blit(self.sky_pano, (pano_w - start, 0))
+            return
         screen.blit(self.sky, (0, 0))
         for angle, elevation, size in self.stars:
             diff = (angle - self.heading + math.pi) % (2 * math.pi) - math.pi
@@ -169,6 +239,20 @@ class FirstPersonView:
             top = self.horizon - (WALL_HEIGHT - EYE_HEIGHT) / perp * self.focal
             bottom = self.horizon + EYE_HEIGHT / perp * self.focal
             hit = self.pos.y + dy * t if axis == "x" else self.pos.x + dx * t
+            if self.wall_shades is not None:
+                height = int(bottom - top)
+                if height <= 0:
+                    continue
+                level = min(WALL_SHADES - 1, int(perp / 140))
+                tex_x = int((hit % 240) / 240 * self.wall_tex_w)
+                column = self.wall_shades[level].subsurface((tex_x, 0, 1, self.wall_tex_w))
+                if height > self.h * 3:  # very close: draw only the visible part
+                    crop = self.wall_tex_w * (self.h * 3) / height
+                    off = (self.wall_tex_w - crop) / 2
+                    column = column.subsurface((0, int(off), 1, max(1, int(crop))))
+                    top, height = self.horizon - self.h * 1.5, self.h * 3
+                screen.blit(pygame.transform.scale(column, (strip, height)), (col, top))
+                continue
             shade = max(0.18, min(1.0, 260 / perp))
             post = (hit % 120) < 8
             base = (70, 76, 70) if not post else (110, 116, 108)

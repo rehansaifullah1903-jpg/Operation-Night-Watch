@@ -1,3 +1,4 @@
+import os
 import pygame
 import random
 import math
@@ -20,7 +21,32 @@ GRID = (24, 30, 38)
 TEXT = (230, 235, 240)
 
 
+GROUND_TILE = 160
+_ground_layer = None
+
+
+def _build_ground_layer(window_size):
+    """Tiled CC0 ground texture (assets/textures), slightly darker than in first person."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "textures", "ground_rocky.png")
+    if not os.path.exists(path):
+        return False
+    tile = pygame.transform.smoothscale(pygame.image.load(path).convert(), (GROUND_TILE, GROUND_TILE))
+    tile.fill((190, 190, 200), special_flags=pygame.BLEND_RGB_MULT)
+    layer = pygame.Surface((window_size[0] + GROUND_TILE, window_size[1] + GROUND_TILE))
+    for x in range(0, layer.get_width(), GROUND_TILE):
+        for y in range(0, layer.get_height(), GROUND_TILE):
+            layer.blit(tile, (x, y))
+    return layer
+
+
 def draw_night_ground(screen, camera, window_size):
+    global _ground_layer
+    if _ground_layer is None:
+        _ground_layer = _build_ground_layer(window_size)
+    if _ground_layer:
+        ox, oy = int(camera.offset.x) % GROUND_TILE, int(camera.offset.y) % GROUND_TILE
+        screen.blit(_ground_layer, (-ox, -oy))
+        return
     step = 100
     ox, oy = int(camera.offset.x) % step, int(camera.offset.y) % step
     for x in range(-ox, window_size[0], step):
