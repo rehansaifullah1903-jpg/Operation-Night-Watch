@@ -4,6 +4,9 @@ import math
 from Chain import Chain
 from rope_optimizer import generate_base_layout
 from minefield import Minefield
+import nightfall_skin  # Nightfall visuals for the existing objects
+from first_person import FirstPersonView
+from hud import HUD
 from SlimeObstacle import SlimeObstacle
 from camera import Camera
 from coin import Coin
@@ -86,7 +89,12 @@ def initialize_game(difficulty_settings, window_size, world_size, start_area, en
     ropes, minefields, optimizer = generate_layout(
         world_size, num_of_ropes, num_of_minefields, start_area, end_area)
     blue_tentacles = generate_blue_tentacles(world_size, num_of_blue_tentacles)
-    coin = Coin((1650, 2300), follow_distance=20)
+    # intel waits about halfway along the safe route the GA guaranteed, so it is always reachable
+    if optimizer.best_path:
+        intel_pos = optimizer.cell_center(optimizer.best_path[int(len(optimizer.best_path) * 0.55)])
+    else:
+        intel_pos = (1650, 2300)
+    coin = Coin(intel_pos, follow_distance=20)
     
     return slimes, chain, ropes, blue_tentacles, coin, minefields, optimizer
 
@@ -111,6 +119,13 @@ def main():
 
     # Initialize Fuzzy Alert System
     alert_system = FuzzyAlert()
+
+    # Views and HUD
+    fp_view = FirstPersonView(window_size, world_size)
+    hud = HUD(window_size, world_size)
+    first_person = False
+    mission_time = 0.0
+    mouse_grabbed = False
     
     # Initialize game states
     running = True
@@ -147,6 +162,8 @@ def main():
                     game_over = False
                     game_won = False
                     current_settings = settings
+                    mission_time = 0.0
+                    fp_view.heading = -math.pi / 2
                     slimes, chain, ropes, blue_tentacles, coin, minefields, optimizer = initialize_game(
                         current_settings, window_size, world_size, start_area, end_area
                     )
@@ -156,6 +173,13 @@ def main():
                         show_full_map = not show_full_map
                     if event.key == pygame.K_p:
                         show_path = not show_path
+                    if event.key == pygame.K_v:
+                        first_person = not first_person
+                        if first_person:
+                            fp_view.face_along(chain)
+                        else:
+                            pygame.mouse.set_pos(camera.apply(pygame.Vector2(chain.joints[0])))
+                        pygame.mouse.get_rel()
                         
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     mouse_pos = pygame.mouse.get_pos()
@@ -165,6 +189,8 @@ def main():
                             game_won = False
                             game_started = False
                             SmartVerletRope.clear_cache()
+                            mission_time = 0.0
+                            fp_view.heading = -math.pi / 2
                             slimes, chain, ropes, blue_tentacles, coin, minefields, optimizer = initialize_game(
                                 current_settings, window_size, world_size, start_area, end_area
                             )
@@ -172,8 +198,16 @@ def main():
                             in_main_menu = True
                     elif not game_started:
                         mouse_world_pos = pygame.Vector2(event.pos) + camera.offset
-                        if start_area.collidepoint(mouse_world_pos):
+                        if first_person or start_area.collidepoint(mouse_world_pos):
                             game_started = True
+                            pygame.mouse.get_rel()
+
+        in_play = not in_main_menu and not game_over and not game_won and not show_full_map
+        want_grab = in_play and first_person
+        if want_grab != mouse_grabbed:
+            pygame.event.set_grab(want_grab)
+            mouse_grabbed = want_grab
+        pygame.mouse.set_visible(not in_play)
 
         if in_main_menu:
             main_menu.draw(screen)
@@ -215,11 +249,14 @@ def main():
                         start_area.size
                     )
                     draw_insertion(screen, transformed_start_area)
-                    display_message(screen, "Click the insertion point to deploy", TEXT, window_size)
                 elif not game_over and not game_won:
                     # Update game state
                     camera.update(pygame.Vector2(chain.joints[0]))
-                    mouse_world_pos = pygame.Vector2(pygame.mouse.get_pos()) + camera.offset
+                    if first_person:
+                        mouse_world_pos = fp_view.move_target(chain, pygame.mouse.get_rel()[0])
+                    else:
+                        mouse_world_pos = pygame.Vector2(pygame.mouse.get_pos()) + camera.offset
+                    mission_time += delta_time
                     chain.update(mouse_world_pos)
                     chain_end = chain.joints[-1]
                     coin.update(chain)
@@ -284,76 +321,55 @@ def main():
                     alert_system.update_danger_level(threats)
                     alert_system.create_overlay(window_size)
 
-                # Draw game objects
-                chain.draw(screen, camera)
-                for rope in ropes:
-                    rope.draw(screen, camera)
-                for slime in slimes:
-                    slime.draw(screen, camera)
-                for tentacle in blue_tentacles:
-                    tentacle.draw(screen, camera)
-                coin.draw(screen, camera)
+                if first_person:
+                    fp_view.draw(screen, chain, ropes, blue_tentacles, slimes, minefields, coin, start_area, end_area)
+                else:
+                    # Draw game objects
+                    chain.draw(screen, camera)
+                    for rope in ropes:
+                        rope.draw(screen, camera)
+                    for slime in slimes:
+                        slime.draw(screen, camera)
+                    for tentacle in blue_tentacles:
+                        tentacle.draw(screen, camera)
+                    coin.draw(screen, camera)
                 
-                # Draw end area
-                transformed_end_area = pygame.Rect(
-                    camera.apply(pygame.Vector2(end_area.topleft)),
-                    end_area.size
-                )
-                draw_helipad(screen, transformed_end_area)
-                for field in minefields:
-                    field.draw(screen, camera)
-                if show_path:
-                    draw_safe_path(screen, camera, optimizer)
-                if game_started and not coin.collected and not game_over and not game_won:
-                    hint = pygame.font.SysFont(None, 24).render("Objective: grab the intel, reach the helipad", True, TEXT)
-                    screen.blit(hint, (16, window_size[1] - 30))
+                    # Draw end area
+                    transformed_end_area = pygame.Rect(
+                        camera.apply(pygame.Vector2(end_area.topleft)),
+                        end_area.size
+                    )
+                    draw_helipad(screen, transformed_end_area)
+                    for field in minefields:
+                        field.draw(screen, camera)
+                    if show_path:
+                        draw_safe_path(screen, camera, optimizer)
 
                 # Draw alert overlay
                 if not game_over and not game_won and game_started:
                     alert_system.draw(screen)
 
-                # Handle game over state
-                if game_over:
-                    overlay = pygame.Surface(window_size, pygame.SRCALPHA)
-                    overlay.fill((0, 0, 0, 128))
-                    screen.blit(overlay, (0, 0))
-                    display_message(screen, "Mission Failed", (255, 70, 70), 
-                                 (window_size[0], window_size[1] - 100))
-                    
-                    # Draw UI buttons
-                    pygame.draw.rect(screen, (200, 200, 200), restart_button, border_radius=10)
-                    pygame.draw.rect(screen, (0, 0, 0), restart_button, 2, border_radius=10)
-                    font = pygame.font.SysFont(None, 36)
-                    restart_text = font.render("Restart", True, (0, 0, 0))
-                    restart_text_rect = restart_text.get_rect(center=restart_button.center)
-                    screen.blit(restart_text, restart_text_rect)
-                    
-                    pygame.draw.rect(screen, (200, 200, 200), menu_button, border_radius=10)
-                    pygame.draw.rect(screen, (0, 0, 0), menu_button, 2, border_radius=10)
-                    menu_text = font.render("Main Menu", True, (0, 0, 0))
-                    menu_text_rect = menu_text.get_rect(center=menu_button.center)
-                    screen.blit(menu_text, menu_text_rect)
-                    
-                elif game_won:
-                    overlay = pygame.Surface(window_size, pygame.SRCALPHA)
-                    overlay.fill((0, 0, 0, 128))
-                    screen.blit(overlay, (0, 0))
-                    display_message(screen, "Intel Secured!", (90, 230, 120), 
-                                 (window_size[0], window_size[1] - 100))
-                    
-                    # Draw UI buttons
-                    pygame.draw.rect(screen, (200, 200, 200), restart_button, border_radius=10)
-                    pygame.draw.rect(screen, (0, 0, 0), restart_button, 2, border_radius=10)
-                    font = pygame.font.SysFont(None, 36)
-                    restart_text = font.render("Play Again", True, (0, 0, 0))
-                    restart_text_rect = restart_text.get_rect(center=restart_button.center)
-                    screen.blit(restart_text, restart_text_rect)
-                    
-                    pygame.draw.rect(screen, (200, 200, 200), menu_button, border_radius=10)
-                    pygame.draw.rect(screen, (0, 0, 0), menu_button, 2, border_radius=10)
-                    menu_text = font.render("Main Menu", True, (0, 0, 0))
-                    menu_text_rect = menu_text.get_rect(center=menu_button.center)
-                    screen.blit(menu_text, menu_text_rect)
+                # HUD
+                if first_person:
+                    heading = fp_view.heading
+                else:
+                    d = pygame.Vector2(chain.joints[0]) - pygame.Vector2(chain.joints[1])
+                    heading = math.atan2(d.y, d.x) if d.length() > 0 else -math.pi / 2
+                if not game_started:
+                    hud.draw_start(screen, first_person)
+                    hud.draw_controls(screen, first_person)
+                elif not game_over and not game_won:
+                    hud.draw_objective(screen, coin.collected, mission_time)
+                    hud.draw_minimap(screen, chain, heading, ropes, blue_tentacles, minefields, coin, start_area, end_area)
+                    hud.draw_detection(screen, alert_system.danger_level)
+                    hud.draw_controls(screen, first_person)
+                    if first_person:
+                        hud.draw_compass(screen, heading)
+                        hud.draw_crosshair(screen, fp_view.on_target(ropes, blue_tentacles), alert_system.danger_level)
+                if game_over or game_won:
+                    hud.draw_end(screen, game_won, restart_button, menu_button, mission_time)
+                elif not first_person:
+                    hud.draw_cursor(screen)
 
         pygame.display.flip()
         clock.tick(60)
