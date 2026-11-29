@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Learned Q-tables (created on every run; each member keeps their own)
+*_learning.json
+
+# Secrets and OS files
+.env
+.DS_Store
