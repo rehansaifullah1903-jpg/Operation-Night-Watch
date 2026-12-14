@@ -11,6 +11,7 @@ Works on any game object with:
 PursuitGame below is the drone chase: the drone (MAX) tries to reach the
 squad, the squad (MIN) tries to stay away, moving one grid cell per turn.
 """
+from collections import deque
 from dataclasses import dataclass
 
 INF = float("inf")
@@ -85,13 +86,16 @@ class PursuitGame:
     """State: (drone cell, squad cell, whose turn). Cells are (col, row) on the grid.
 
     The drone wins (+100, earlier is better) by reaching the squad's cell.
-    Cut-off evaluation: minus the Manhattan distance between them.
+    Cut-off evaluation: minus the distance between them (Manhattan on an open
+    grid, BFS path length when there are walls).
     """
     MOVES = ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))
 
-    def __init__(self, cols, rows, blocked_for_squad=(), max_turns=None):
+    def __init__(self, cols, rows, blocked_for_squad=(), max_turns=None, walls=()):
         self.cols, self.rows = cols, rows
         self.blocked = set(blocked_for_squad)
+        self.walls = set(walls)          # cells neither side can enter
+        self._dist_from = {}             # target cell -> BFS distances to it
 
     def to_move(self, state):
         return "MAX" if state[2] == 0 else "MIN"
@@ -105,7 +109,8 @@ class PursuitGame:
         moves = []
         for dc, dr in self.MOVES:
             nxt = (here[0] + dc, here[1] + dr)
-            if self._inside(nxt) and (turn == 0 or nxt not in self.blocked):
+            if (self._inside(nxt) and nxt not in self.walls
+                    and (turn == 0 or nxt not in self.blocked)):
                 moves.append((dc, dr))
         return moves
 
@@ -114,8 +119,26 @@ class PursuitGame:
         drone, squad, turn = state
         def dist_after(a):
             d, s = (self.result(state, a)[0], squad) if turn == 0 else (drone, self.result(state, a)[1])
-            return abs(d[0] - s[0]) + abs(d[1] - s[1])
+            return self.distance(d, s)
         return sorted(self.actions(state), key=dist_after, reverse=(turn == 1))
+
+    def distance(self, a, b):
+        """Steps from a to b. Without walls that is the Manhattan distance; with walls
+        it is the BFS path length around them, so a drone behind a wall does not
+        think it is close. One BFS per target cell, cached."""
+        if not self.walls:
+            return abs(a[0] - b[0]) + abs(a[1] - b[1])
+        if b not in self._dist_from:
+            dist, frontier = {b: 0}, deque([b])
+            while frontier:
+                cell = frontier.popleft()
+                for dc, dr in self.MOVES[1:]:
+                    nxt = (cell[0] + dc, cell[1] + dr)
+                    if self._inside(nxt) and nxt not in self.walls and nxt not in dist:
+                        dist[nxt] = dist[cell] + 1
+                        frontier.append(nxt)
+            self._dist_from[b] = dist
+        return self._dist_from[b].get(a, self.cols * self.rows)   # unreachable: worst case
 
     def result(self, state, action):
         drone, squad, turn = state
@@ -131,4 +154,4 @@ class PursuitGame:
 
     def evaluate(self, state):
         drone, squad, _ = state
-        return -(abs(drone[0] - squad[0]) + abs(drone[1] - squad[1]))
+        return -self.distance(drone, squad)
