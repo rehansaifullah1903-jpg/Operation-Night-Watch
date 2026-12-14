@@ -191,6 +191,27 @@ def test_pursuit_alphabeta_matches_minimax():
     assert ab_stats.nodes < m_stats.nodes
 
 
+def _u_wall():
+    # a U open to the left: right side at col 8, arms along rows 2 and 9
+    return {(8, r) for r in range(2, 10)} | {(c, 2) for c in range(4, 9)} | {(c, 9) for c in range(4, 9)}
+
+
+def test_pursuit_walls_block_both_sides():
+    game = adversarial.PursuitGame(16, 12, walls=_u_wall())
+    assert (1, 0) not in game.actions(((7, 5), (10, 5), 0))   # drone can't fly into the wall
+    assert (-1, 0) not in game.actions(((2, 2), (9, 5), 1))   # nor can the squad walk into it
+
+
+def test_pursuit_drone_goes_around_wall():
+    # Inside the U the straight-line move is blocked; with the BFS evaluation the
+    # drone backs out of the opening instead of waiting at the wall.
+    game = adversarial.PursuitGame(16, 12, walls=_u_wall())
+    state = ((7, 5), (10, 5), 0)
+    move, _ = adversarial.alphabeta_decision(game, state, 4)
+    assert move == (-1, 0)
+    assert game.distance((6, 5), (10, 5)) == game.distance((7, 5), (10, 5)) - 1
+
+
 # ---------------- Probability, HMM, Viterbi ----------------
 def _umbrella():
     # states: rain, dry; observation 0 = umbrella, 1 = no umbrella

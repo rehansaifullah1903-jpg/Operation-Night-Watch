@@ -1,0 +1,9 @@
+squad,drone,caught,mean_turns,mean_gap
+random,Direct chase (Manhattan),0.02,43.0,17.43
+random,Direct chase (BFS path),1.0,20.5,9.8
+random,"Alpha-beta, Manhattan eval",0.02,47.0,17.38
+random,"Alpha-beta, BFS eval",1.0,20.5,9.8
+evasive,Direct chase (Manhattan),0.0,,23.18
+evasive,Direct chase (BFS path),0.0,,10.25
+evasive,"Alpha-beta, Manhattan eval",0.0,,23.18
+evasive,"Alpha-beta, BFS eval",0.0,,6.65
