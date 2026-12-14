@@ -1,0 +1,901 @@
+variant,seed,won,status,cause,seconds,intel,spotted,viterbi
+Full enemy,0,True,won,,31.2,True,1,0.6451612903225806
+Full enemy,1,False,failed,Caught by a patrol drone.,43.3,True,4,0.2543352601156069
+Full enemy,2,False,failed,Caught by a patrol drone.,18.3,False,3,0.1917808219178082
+Full enemy,3,True,won,,12.8,True,0,0.8627450980392157
+Full enemy,4,False,failed,Caught by a patrol drone.,10.5,False,1,0.3902439024390244
+Full enemy,5,False,failed,Caught by a patrol drone.,38.2,True,4,0.3684210526315789
+Full enemy,6,True,won,,22.3,True,1,0.29213483146067415
+Full enemy,7,True,won,,32.0,True,2,0.4453125
+Full enemy,8,True,won,,13.7,True,0,0.35185185185185186
+Full enemy,9,False,failed,Stepped on a mine.,15.1,False,3,0.5666666666666667
+Full enemy,10,True,won,,12.5,True,0,0.5714285714285714
+Full enemy,11,False,failed,Caught by a patrol drone.,26.7,True,7,0.37735849056603776
+Full enemy,12,False,failed,Caught by a patrol drone.,17.6,False,3,0.6857142857142857
+Full enemy,13,False,failed,Caught by a patrol drone.,27.0,True,2,0.4444444444444444
+Full enemy,14,False,failed,Caught by a patrol drone.,21.4,False,4,0.25882352941176473
+Full enemy,15,False,failed,Caught in a searchlight.,10.1,False,2,0.5
+Full enemy,16,False,failed,Caught in a searchlight.,17.5,True,3,0.5142857142857142
+Full enemy,17,False,failed,Hit by a turret laser.,16.8,False,1,0.29850746268656714
+Full enemy,18,True,won,,19.4,True,0,0.2077922077922078
+Full enemy,19,True,won,,16.8,True,1,0.44776119402985076
+Full enemy,20,True,won,,29.0,True,4,0.3706896551724138
+Full enemy,21,True,won,,29.7,True,1,0.2457627118644068
+Full enemy,22,True,won,,15.8,True,0,0.49206349206349204
+Full enemy,23,True,won,,15.8,True,0,0.5238095238095238
+Full enemy,24,True,won,,19.1,True,0,0.27631578947368424
+Full enemy,25,False,failed,Caught by a patrol drone.,13.1,False,1,0.6923076923076923
+Full enemy,26,True,won,,19.1,True,2,0.5526315789473685
+Full enemy,27,False,failed,Caught by a patrol drone.,24.2,False,3,0.4166666666666667
+Full enemy,28,False,failed,Caught by a patrol drone.,19.8,False,3,0.4177215189873418
+Full enemy,29,False,failed,Caught by a patrol drone.,35.4,False,4,0.2907801418439716
+Full enemy,30,True,won,,23.1,True,1,0.44565217391304346
+Full enemy,31,False,failed,Stepped on a mine.,13.7,False,2,0.3333333333333333
+Full enemy,32,False,failed,Caught by a patrol drone.,27.5,False,3,0.42201834862385323
+Full enemy,33,True,won,,14.3,True,0,0.5614035087719298
+Full enemy,34,False,failed,Caught in a searchlight.,23.0,False,3,0.32967032967032966
+Full enemy,35,False,failed,Caught in a searchlight.,20.0,False,2,0.25316455696202533
+Full enemy,36,False,failed,Caught in a searchlight.,13.2,False,2,0.4807692307692308
+Full enemy,37,True,won,,15.3,True,0,0.4262295081967213
+Full enemy,38,True,won,,15.4,True,0,0.6885245901639344
+Full enemy,39,False,failed,Caught by a patrol drone.,25.9,False,2,0.39805825242718446
+Full enemy,40,False,failed,Caught by a patrol drone.,10.3,False,1,0.43902439024390244
+Full enemy,41,True,won,,29.7,True,1,0.559322033898305
+Full enemy,42,True,won,,14.5,True,0,0.38596491228070173
+Full enemy,43,False,failed,Caught by a patrol drone.,9.0,False,1,0.42857142857142855
+Full enemy,44,False,failed,Caught by a patrol drone.,27.7,False,5,0.5363636363636364
+Full enemy,45,False,failed,Caught by a patrol drone.,23.3,False,1,0.5376344086021505
+Full enemy,46,False,failed,Caught in a searchlight.,38.3,False,3,0.5032679738562091
+Full enemy,47,False,failed,Caught by a patrol drone.,22.7,False,4,0.4222222222222222
+Full enemy,48,False,failed,Caught in a searchlight.,36.9,True,7,0.4217687074829932
+Full enemy,49,False,failed,Hit by a turret laser.,15.4,True,3,0.5081967213114754
+Full enemy,50,False,failed,Caught by a patrol drone.,19.2,False,10,0.4473684210526316
+Full enemy,51,False,failed,Caught by a patrol drone.,24.7,True,1,0.7244897959183674
+Full enemy,52,True,won,,25.9,True,1,0.3300970873786408
+Full enemy,53,True,won,,13.1,True,0,0.6923076923076923
+Full enemy,54,False,failed,Stepped on a mine.,11.7,False,1,0.8260869565217391
+Full enemy,55,True,won,,32.2,True,1,0.40625
+Full enemy,56,False,failed,Caught by a patrol drone.,11.2,False,2,0.25
+Full enemy,57,True,won,,13.5,True,0,0.48148148148148145
+Full enemy,58,True,won,,15.9,True,0,0.36507936507936506
+Full enemy,59,False,failed,Caught in a searchlight.,22.4,True,7,0.3707865168539326
+Full enemy,60,False,failed,Caught by a patrol drone.,27.1,False,2,0.35185185185185186
+Full enemy,61,True,won,,18.5,True,0,0.40540540540540543
+Full enemy,62,False,failed,Caught by a patrol drone.,20.7,False,4,0.6219512195121951
+Full enemy,63,False,failed,Caught by a patrol drone.,25.8,False,2,0.44660194174757284
+Full enemy,64,False,failed,Stepped on a mine.,23.7,True,6,0.3404255319148936
+Full enemy,65,True,won,,12.5,True,0,0.7346938775510204
+Full enemy,66,False,failed,Caught by a patrol drone.,15.0,False,7,0.2833333333333333
+Full enemy,67,True,won,,16.6,True,0,0.5454545454545454
+Full enemy,68,True,won,,27.0,True,1,0.5833333333333334
+Full enemy,69,True,won,,13.3,True,0,0.4528301886792453
+Full enemy,70,False,failed,Caught by a patrol drone.,9.7,False,1,0.47368421052631576
+Full enemy,71,True,won,,12.5,True,0,0.32653061224489793
+Full enemy,72,True,won,,29.7,True,1,0.3898305084745763
+Full enemy,73,True,won,,19.1,True,0,0.2894736842105263
+Full enemy,74,False,failed,Caught by a patrol drone.,22.2,False,2,0.7045454545454546
+Full enemy,75,False,failed,Caught in a searchlight.,23.7,True,3,0.46808510638297873
+Full enemy,76,False,failed,Caught by a patrol drone.,9.7,False,1,0.23684210526315788
+Full enemy,77,False,failed,Caught by a patrol drone.,9.7,False,1,0.42105263157894735
+Full enemy,78,True,won,,35.5,True,2,0.5140845070422535
+Full enemy,79,True,won,,13.6,True,0,0.7592592592592593
+Full enemy,80,False,failed,Caught by a patrol drone.,9.4,False,2,0.5135135135135135
+Full enemy,81,False,failed,Stepped on a mine.,7.2,False,1,0.35714285714285715
+Full enemy,82,False,failed,Caught by a patrol drone.,47.3,False,4,0.5608465608465608
+Full enemy,83,False,failed,Caught by a patrol drone.,23.3,False,5,0.5161290322580645
+Full enemy,84,False,failed,Hit by a turret laser.,15.0,False,2,0.5084745762711864
+Full enemy,85,False,failed,Caught in a searchlight.,31.6,False,4,0.5476190476190477
+Full enemy,86,False,failed,Stepped on a mine.,27.9,True,1,0.4954954954954955
+Full enemy,87,False,failed,Stepped on a mine.,16.0,False,5,0.71875
+Full enemy,88,False,failed,Stepped on a mine.,18.0,False,3,0.4788732394366197
+Full enemy,89,False,failed,Caught in a searchlight.,22.8,False,4,0.4065934065934066
+Full enemy,90,False,failed,Caught by a patrol drone.,24.1,False,3,0.22916666666666666
+Full enemy,91,False,failed,Caught in a searchlight.,20.8,False,1,0.24096385542168675
+Full enemy,92,False,failed,Caught in a searchlight.,13.9,False,4,0.43636363636363634
+Full enemy,93,True,won,,24.1,True,1,0.46875
+Full enemy,94,False,failed,Caught by a patrol drone.,9.3,False,1,0.5135135135135135
+Full enemy,95,False,failed,Hit by a turret laser.,5.8,False,1,0.5217391304347826
+Full enemy,96,True,won,,16.4,True,0,0.15384615384615385
+Full enemy,97,False,failed,Caught by a patrol drone.,29.0,True,6,0.591304347826087
+Full enemy,98,False,failed,Caught by a patrol drone.,10.9,False,1,0.046511627906976744
+Full enemy,99,True,won,,12.9,True,0,0.5098039215686274
+Full enemy,100,True,won,,27.7,True,1,0.4090909090909091
+Full enemy,101,False,failed,Caught by a patrol drone.,24.3,False,3,0.24742268041237114
+Full enemy,102,True,won,,17.1,True,1,0.36764705882352944
+Full enemy,103,True,won,,16.1,True,0,0.71875
+Full enemy,104,True,won,,34.6,True,4,0.2826086956521739
+Full enemy,105,True,won,,12.5,True,0,0.9387755102040817
+Full enemy,106,True,won,,19.7,True,1,0.34615384615384615
+Full enemy,107,True,won,,31.7,True,1,0.2619047619047619
+Full enemy,108,False,failed,Caught by a patrol drone.,11.6,False,1,0.1956521739130435
+Full enemy,109,True,won,,14.4,True,0,0.631578947368421
+Full enemy,110,True,won,,16.2,True,0,0.53125
+Full enemy,111,False,failed,Hit by a turret laser.,17.8,False,2,0.323943661971831
+Full enemy,112,True,won,,34.5,True,2,0.38686131386861317
+Full enemy,113,True,won,,26.7,True,1,0.6132075471698113
+Full enemy,114,False,failed,Caught by a patrol drone.,27.4,True,2,0.48623853211009177
+Full enemy,115,False,failed,Hit by a turret laser.,15.1,False,1,0.2833333333333333
+Full enemy,116,False,failed,Hit by a turret laser.,31.1,False,7,0.16129032258064516
+Full enemy,117,False,failed,Caught in a searchlight.,5.9,False,1,0.13043478260869565
+Full enemy,118,False,failed,Caught in a searchlight.,26.1,False,7,0.23076923076923078
+Full enemy,119,True,won,,14.7,True,0,0.41379310344827586
+Full enemy,120,True,won,,14.8,True,0,0.3728813559322034
+Full enemy,121,False,failed,Stepped on a mine.,31.2,True,3,0.6532258064516129
+Full enemy,122,False,failed,Caught by a patrol drone.,48.7,True,4,0.4639175257731959
+Full enemy,123,False,failed,Caught in a searchlight.,30.5,True,2,0.3524590163934426
+Full enemy,124,True,won,,19.0,True,0,0.4266666666666667
+Full enemy,125,False,failed,Caught in a searchlight.,20.0,False,3,0.4050632911392405
+Full enemy,126,False,failed,Caught by a patrol drone.,9.7,False,1,0.15789473684210525
+Full enemy,127,False,failed,Caught by a patrol drone.,32.1,False,2,0.4296875
+Full enemy,128,False,failed,Caught by a patrol drone.,26.9,True,2,0.6355140186915887
+Full enemy,129,False,failed,Caught by a patrol drone.,9.6,False,1,0.5
+Full enemy,130,False,failed,Caught in a searchlight.,14.6,False,1,0.6896551724137931
+Full enemy,131,False,failed,Stepped on a mine.,23.5,False,4,0.35106382978723405
+Full enemy,132,True,won,,12.5,True,0,0.8
+Full enemy,133,False,failed,Caught in a searchlight.,13.6,False,2,0.05555555555555555
+Full enemy,134,True,won,,28.4,True,1,0.504424778761062
+Full enemy,135,False,failed,Hit by a turret laser.,11.1,False,1,0.45454545454545453
+Full enemy,136,True,won,,15.7,True,0,0.6612903225806451
+Full enemy,137,False,failed,Caught by a patrol drone.,9.4,False,1,0.24324324324324326
+Full enemy,138,False,failed,Hit by a turret laser.,16.3,False,2,0.5
+Full enemy,139,False,failed,Caught by a patrol drone.,9.6,False,1,0.39473684210526316
+Full enemy,140,False,failed,Caught by a patrol drone.,24.8,False,4,0.18181818181818182
+Full enemy,141,True,won,,27.2,True,1,0.4351851851851852
+Full enemy,142,False,failed,Caught by a patrol drone.,10.2,False,1,0.4
+Full enemy,143,False,failed,Hit by a turret laser.,21.8,False,1,0.6206896551724138
+Full enemy,144,True,won,,15.4,True,0,0.39344262295081966
+Full enemy,145,False,failed,Caught by a patrol drone.,34.7,False,5,0.4057971014492754
+Full enemy,146,True,won,,12.5,True,0,0.42
+Full enemy,147,False,failed,Caught in a searchlight.,30.4,True,3,0.4380165289256198
+Full enemy,148,False,failed,Caught by a patrol drone.,29.4,False,3,0.5299145299145299
+Full enemy,149,True,won,,32.3,True,1,0.4806201550387597
+No HMM tracker (chase raw alarms),0,True,won,,15.7,True,0,0.7419354838709677
+No HMM tracker (chase raw alarms),1,True,won,,17.1,True,0,0.7647058823529411
+No HMM tracker (chase raw alarms),2,False,failed,Stepped on a mine.,10.5,False,1,0.6341463414634146
+No HMM tracker (chase raw alarms),3,True,won,,15.5,True,1,0.5806451612903226
+No HMM tracker (chase raw alarms),4,False,failed,Caught by a patrol drone.,26.3,False,2,0.3238095238095238
+No HMM tracker (chase raw alarms),5,False,failed,Caught in a searchlight.,26.3,False,1,0.2761904761904762
+No HMM tracker (chase raw alarms),6,True,won,,17.1,True,0,0.45588235294117646
+No HMM tracker (chase raw alarms),7,False,failed,Caught by a patrol drone.,19.0,False,2,0.3333333333333333
+No HMM tracker (chase raw alarms),8,True,won,,14.6,True,0,0.25862068965517243
+No HMM tracker (chase raw alarms),9,False,failed,Caught in a searchlight.,22.6,False,2,0.5555555555555556
+No HMM tracker (chase raw alarms),10,True,won,,12.5,True,0,0.5306122448979592
+No HMM tracker (chase raw alarms),11,True,won,,17.9,True,1,0.4507042253521127
+No HMM tracker (chase raw alarms),12,True,won,,15.6,True,0,0.6612903225806451
+No HMM tracker (chase raw alarms),13,True,won,,19.8,True,0,0.5128205128205128
+No HMM tracker (chase raw alarms),14,False,failed,Stepped on a mine.,6.0,False,2,0.8260869565217391
+No HMM tracker (chase raw alarms),15,False,failed,Caught in a searchlight.,13.0,True,1,0.49019607843137253
+No HMM tracker (chase raw alarms),16,True,won,,15.0,True,0,0.5084745762711864
+No HMM tracker (chase raw alarms),17,True,won,,18.8,True,0,0.49333333333333335
+No HMM tracker (chase raw alarms),18,True,won,,32.0,True,1,0.34375
+No HMM tracker (chase raw alarms),19,True,won,,15.0,True,0,0.6101694915254238
+No HMM tracker (chase raw alarms),20,False,failed,Caught by a patrol drone.,18.7,False,1,0.6756756756756757
+No HMM tracker (chase raw alarms),21,True,won,,25.4,True,3,0.7722772277227723
+No HMM tracker (chase raw alarms),22,True,won,,12.8,True,0,0.6
+No HMM tracker (chase raw alarms),23,True,won,,17.6,True,0,0.2857142857142857
+No HMM tracker (chase raw alarms),24,True,won,,35.5,True,3,0.2907801418439716
+No HMM tracker (chase raw alarms),25,True,won,,12.5,True,0,0.54
+No HMM tracker (chase raw alarms),26,True,won,,12.3,True,0,0.7708333333333334
+No HMM tracker (chase raw alarms),27,False,failed,Caught in a searchlight.,18.3,False,4,0.4246575342465753
+No HMM tracker (chase raw alarms),28,True,won,,17.3,True,0,0.5507246376811594
+No HMM tracker (chase raw alarms),29,False,failed,Hit by a turret laser.,22.6,True,11,0.8666666666666667
+No HMM tracker (chase raw alarms),30,True,won,,21.5,True,1,0.6
+No HMM tracker (chase raw alarms),31,False,failed,Caught in a searchlight.,13.3,False,2,0.5094339622641509
+No HMM tracker (chase raw alarms),32,True,won,,14.2,True,0,0.8035714285714286
+No HMM tracker (chase raw alarms),33,True,won,,14.3,True,0,0.7719298245614035
+No HMM tracker (chase raw alarms),34,False,failed,Caught in a searchlight.,23.0,False,3,0.46153846153846156
+No HMM tracker (chase raw alarms),35,False,failed,Caught in a searchlight.,41.9,False,4,0.281437125748503
+No HMM tracker (chase raw alarms),36,False,failed,Caught in a searchlight.,24.7,False,5,0.20408163265306123
+No HMM tracker (chase raw alarms),37,True,won,,21.8,True,0,0.5402298850574713
+No HMM tracker (chase raw alarms),38,True,won,,12.8,True,0,0.45098039215686275
+No HMM tracker (chase raw alarms),39,False,failed,Hit by a turret laser.,13.6,False,2,0.6111111111111112
+No HMM tracker (chase raw alarms),40,True,won,,36.6,True,2,0.4315068493150685
+No HMM tracker (chase raw alarms),41,True,won,,18.9,True,0,0.6666666666666666
+No HMM tracker (chase raw alarms),42,False,failed,Caught by a patrol drone.,13.8,False,4,0.45454545454545453
+No HMM tracker (chase raw alarms),43,False,failed,Hit by a turret laser.,29.3,False,3,0.5641025641025641
+No HMM tracker (chase raw alarms),44,False,failed,Caught in a searchlight.,16.9,False,3,0.44776119402985076
+No HMM tracker (chase raw alarms),45,False,failed,Caught by a patrol drone.,10.9,False,1,0.32558139534883723
+No HMM tracker (chase raw alarms),46,False,failed,Caught in a searchlight.,11.5,False,2,0.34782608695652173
+No HMM tracker (chase raw alarms),47,False,failed,Stepped on a mine.,15.8,False,4,0.23809523809523808
+No HMM tracker (chase raw alarms),48,True,won,,15.2,True,0,0.6333333333333333
+No HMM tracker (chase raw alarms),49,False,failed,Caught by a patrol drone.,29.4,False,3,0.5128205128205128
+No HMM tracker (chase raw alarms),50,False,failed,Caught by a patrol drone.,19.2,False,3,0.3684210526315789
+No HMM tracker (chase raw alarms),51,True,won,,15.7,True,0,0.6451612903225806
+No HMM tracker (chase raw alarms),52,False,failed,Stepped on a mine.,22.3,False,3,0.3258426966292135
+No HMM tracker (chase raw alarms),53,True,won,,13.1,True,0,0.5961538461538461
+No HMM tracker (chase raw alarms),54,True,won,,16.6,True,0,0.6666666666666666
+No HMM tracker (chase raw alarms),55,True,won,,23.4,True,0,0.15053763440860216
+No HMM tracker (chase raw alarms),56,False,failed,Caught by a patrol drone.,26.1,False,2,0.5096153846153846
+No HMM tracker (chase raw alarms),57,False,failed,Caught in a searchlight.,15.1,False,2,0.26666666666666666
+No HMM tracker (chase raw alarms),58,True,won,,15.9,True,0,0.1746031746031746
+No HMM tracker (chase raw alarms),59,False,failed,Caught in a searchlight.,25.8,True,2,0.5533980582524272
+No HMM tracker (chase raw alarms),60,False,failed,Caught by a patrol drone.,26.6,False,3,0.44339622641509435
+No HMM tracker (chase raw alarms),61,False,failed,Caught in a searchlight.,7.5,False,1,0.2413793103448276
+No HMM tracker (chase raw alarms),62,True,won,,15.0,True,0,0.7457627118644068
+No HMM tracker (chase raw alarms),63,True,won,,16.3,True,0,0.2
+No HMM tracker (chase raw alarms),64,False,failed,Caught by a patrol drone.,9.7,False,1,0.21052631578947367
+No HMM tracker (chase raw alarms),65,True,won,,12.5,True,0,0.5510204081632653
+No HMM tracker (chase raw alarms),66,False,failed,Caught in a searchlight.,31.8,True,5,0.6299212598425197
+No HMM tracker (chase raw alarms),67,True,won,,16.6,True,0,0.6060606060606061
+No HMM tracker (chase raw alarms),68,False,failed,Caught in a searchlight.,29.7,True,2,0.5423728813559322
+No HMM tracker (chase raw alarms),69,True,won,,15.5,True,0,0.5245901639344263
+No HMM tracker (chase raw alarms),70,False,failed,Caught by a patrol drone.,9.7,False,1,0.39473684210526316
+No HMM tracker (chase raw alarms),71,True,won,,12.5,True,0,0.5306122448979592
+No HMM tracker (chase raw alarms),72,True,won,,14.8,True,0,0.5084745762711864
+No HMM tracker (chase raw alarms),73,True,won,,30.0,True,3,0.4117647058823529
+No HMM tracker (chase raw alarms),74,True,won,,13.1,True,0,0.75
+No HMM tracker (chase raw alarms),75,False,failed,Stepped on a mine.,35.6,True,7,0.5140845070422535
+No HMM tracker (chase raw alarms),76,True,won,,16.2,True,0,0.65625
+No HMM tracker (chase raw alarms),77,True,won,,14.9,True,0,0.7796610169491526
+No HMM tracker (chase raw alarms),78,False,failed,Caught in a searchlight.,9.7,False,3,0.7631578947368421
+No HMM tracker (chase raw alarms),79,True,won,,13.6,True,0,0.5740740740740741
+No HMM tracker (chase raw alarms),80,False,failed,Caught by a patrol drone.,9.4,False,2,0.5135135135135135
+No HMM tracker (chase raw alarms),81,True,won,,16.5,True,0,0.3076923076923077
+No HMM tracker (chase raw alarms),82,False,failed,Caught by a patrol drone.,32.2,True,4,0.546875
+No HMM tracker (chase raw alarms),83,False,failed,Stepped on a mine.,12.2,False,1,0.4375
+No HMM tracker (chase raw alarms),84,False,failed,Caught in a searchlight.,15.5,True,1,0.2786885245901639
+No HMM tracker (chase raw alarms),85,False,failed,Caught in a searchlight.,39.9,False,6,0.3081761006289308
+No HMM tracker (chase raw alarms),86,True,won,,14.8,True,0,0.7241379310344828
+No HMM tracker (chase raw alarms),87,True,won,,16.4,True,0,0.6461538461538462
+No HMM tracker (chase raw alarms),88,False,failed,Caught in a searchlight.,26.6,True,5,0.3867924528301887
+No HMM tracker (chase raw alarms),89,True,won,,16.1,True,0,0.46875
+No HMM tracker (chase raw alarms),90,True,won,,18.7,True,0,0.5
+No HMM tracker (chase raw alarms),91,False,failed,Caught in a searchlight.,30.6,True,4,0.4262295081967213
+No HMM tracker (chase raw alarms),92,True,won,,22.5,True,1,0.5280898876404494
+No HMM tracker (chase raw alarms),93,True,won,,27.4,True,2,0.3669724770642202
+No HMM tracker (chase raw alarms),94,True,won,,20.2,True,0,0.3625
+No HMM tracker (chase raw alarms),95,False,failed,Hit by a turret laser.,7.0,False,1,0.25
+No HMM tracker (chase raw alarms),96,False,failed,Caught in a searchlight.,25.7,True,3,0.3333333333333333
+No HMM tracker (chase raw alarms),97,False,failed,Hit by a turret laser.,22.2,True,2,0.5681818181818182
+No HMM tracker (chase raw alarms),98,False,failed,Caught by a patrol drone.,10.9,False,1,0.3488372093023256
+No HMM tracker (chase raw alarms),99,True,won,,12.9,True,0,0.5294117647058824
+No HMM tracker (chase raw alarms),100,True,won,,16.7,True,0,0.42424242424242425
+No HMM tracker (chase raw alarms),101,False,failed,Caught by a patrol drone.,20.1,False,13,0.4
+No HMM tracker (chase raw alarms),102,True,won,,17.2,True,1,0.5588235294117647
+No HMM tracker (chase raw alarms),103,False,failed,Caught in a searchlight.,19.5,True,2,0.717948717948718
+No HMM tracker (chase raw alarms),104,False,failed,Caught by a patrol drone.,20.1,False,1,0.45
+No HMM tracker (chase raw alarms),105,True,won,,16.1,True,1,0.234375
+No HMM tracker (chase raw alarms),106,False,failed,Caught in a searchlight.,15.1,True,1,0.48333333333333334
+No HMM tracker (chase raw alarms),107,False,failed,Caught by a patrol drone.,26.7,False,3,0.5566037735849056
+No HMM tracker (chase raw alarms),108,False,failed,Hit by a turret laser.,18.9,False,3,0.49333333333333335
+No HMM tracker (chase raw alarms),109,True,won,,29.3,True,2,0.2905982905982906
+No HMM tracker (chase raw alarms),110,False,failed,Stepped on a mine.,15.0,True,1,0.3333333333333333
+No HMM tracker (chase raw alarms),111,False,failed,Caught in a searchlight.,18.0,False,3,0.3380281690140845
+No HMM tracker (chase raw alarms),112,True,won,,15.5,True,0,0.47540983606557374
+No HMM tracker (chase raw alarms),113,True,won,,13.1,True,0,0.6730769230769231
+No HMM tracker (chase raw alarms),114,False,failed,Caught by a patrol drone.,48.9,True,13,0.5128205128205128
+No HMM tracker (chase raw alarms),115,True,won,,14.7,True,0,0.41379310344827586
+No HMM tracker (chase raw alarms),116,False,failed,Caught in a searchlight.,31.4,False,1,0.464
+No HMM tracker (chase raw alarms),117,False,failed,Caught by a patrol drone.,24.0,False,3,0.5157894736842106
+No HMM tracker (chase raw alarms),118,True,won,,19.3,True,0,0.6493506493506493
+No HMM tracker (chase raw alarms),119,True,won,,15.0,True,0,0.5932203389830508
+No HMM tracker (chase raw alarms),120,True,won,,15.7,True,0,0.3709677419354839
+No HMM tracker (chase raw alarms),121,False,failed,Caught by a patrol drone.,28.0,True,3,0.4017857142857143
+No HMM tracker (chase raw alarms),122,True,won,,16.4,True,0,0.7846153846153846
+No HMM tracker (chase raw alarms),123,True,won,,14.5,True,0,0.3508771929824561
+No HMM tracker (chase raw alarms),124,False,failed,Caught by a patrol drone.,28.1,False,4,0.5714285714285714
+No HMM tracker (chase raw alarms),125,False,failed,Caught in a searchlight.,28.5,True,1,0.4298245614035088
+No HMM tracker (chase raw alarms),126,True,won,,17.0,True,1,0.39705882352941174
+No HMM tracker (chase raw alarms),127,True,won,,19.7,True,0,0.6153846153846154
+No HMM tracker (chase raw alarms),128,True,won,,16.8,True,1,0.3582089552238806
+No HMM tracker (chase raw alarms),129,False,failed,Caught by a patrol drone.,23.0,False,2,0.5274725274725275
+No HMM tracker (chase raw alarms),130,True,won,,58.0,True,3,0.4525862068965517
+No HMM tracker (chase raw alarms),131,True,won,,16.8,True,0,0.19402985074626866
+No HMM tracker (chase raw alarms),132,True,won,,18.2,True,0,0.7777777777777778
+No HMM tracker (chase raw alarms),133,True,won,,16.9,True,0,0.6716417910447762
+No HMM tracker (chase raw alarms),134,False,failed,Hit by a turret laser.,39.1,True,2,0.46794871794871795
+No HMM tracker (chase raw alarms),135,False,failed,Caught by a patrol drone.,26.2,False,3,0.5192307692307693
+No HMM tracker (chase raw alarms),136,False,failed,Caught by a patrol drone.,20.3,False,4,0.48148148148148145
+No HMM tracker (chase raw alarms),137,False,failed,Caught by a patrol drone.,9.4,False,1,0.35135135135135137
+No HMM tracker (chase raw alarms),138,False,failed,Caught by a patrol drone.,33.5,False,2,0.20149253731343283
+No HMM tracker (chase raw alarms),139,False,failed,Caught by a patrol drone.,9.6,False,1,0.10526315789473684
+No HMM tracker (chase raw alarms),140,False,failed,Hit by a turret laser.,44.1,False,8,0.4659090909090909
+No HMM tracker (chase raw alarms),141,False,failed,Caught by a patrol drone.,10.0,False,1,0.15
+No HMM tracker (chase raw alarms),142,False,failed,Caught by a patrol drone.,29.5,False,2,0.48717948717948717
+No HMM tracker (chase raw alarms),143,False,failed,Hit by a turret laser.,21.8,False,1,0.5862068965517241
+No HMM tracker (chase raw alarms),144,True,won,,23.1,True,0,0.2391304347826087
+No HMM tracker (chase raw alarms),145,False,failed,Hit by a turret laser.,25.6,False,4,0.5392156862745098
+No HMM tracker (chase raw alarms),146,True,won,,12.3,True,0,0.5416666666666666
+No HMM tracker (chase raw alarms),147,False,failed,Caught by a patrol drone.,23.3,False,2,0.44086021505376344
+No HMM tracker (chase raw alarms),148,True,won,,17.7,True,0,0.6
+No HMM tracker (chase raw alarms),149,True,won,,15.0,True,0,0.22033898305084745
+Direct chase (no minimax),0,False,failed,Hit by a turret laser.,19.2,False,4,0.6578947368421053
+Direct chase (no minimax),1,False,failed,Caught in a searchlight.,24.3,False,4,0.27835051546391754
+Direct chase (no minimax),2,False,failed,Hit by a turret laser.,15.9,False,3,0.30158730158730157
+Direct chase (no minimax),3,True,won,,12.8,True,0,0.8627450980392157
+Direct chase (no minimax),4,False,failed,Caught by a patrol drone.,10.5,False,1,0.3902439024390244
+Direct chase (no minimax),5,False,failed,Caught by a patrol drone.,9.0,False,1,0.4722222222222222
+Direct chase (no minimax),6,False,failed,Caught by a patrol drone.,9.0,False,1,0.4722222222222222
+Direct chase (no minimax),7,True,won,,30.0,True,1,0.3949579831932773
+Direct chase (no minimax),8,True,won,,13.7,True,0,0.35185185185185186
+Direct chase (no minimax),9,False,failed,Stepped on a mine.,26.2,False,4,0.3942307692307692
+Direct chase (no minimax),10,True,won,,12.5,True,0,0.5714285714285714
+Direct chase (no minimax),11,True,won,,34.5,True,1,0.21897810218978103
+Direct chase (no minimax),12,False,failed,Caught by a patrol drone.,11.5,False,3,0.3333333333333333
+Direct chase (no minimax),13,False,failed,Stepped on a mine.,17.9,True,3,0.49295774647887325
+Direct chase (no minimax),14,False,failed,Caught in a searchlight.,64.6,True,10,0.3875968992248062
+Direct chase (no minimax),15,True,won,,32.7,True,2,0.4307692307692308
+Direct chase (no minimax),16,True,won,,31.8,True,1,0.4645669291338583
+Direct chase (no minimax),17,False,failed,Caught in a searchlight.,6.6,False,1,0.2692307692307692
+Direct chase (no minimax),18,True,won,,19.4,True,0,0.2077922077922078
+Direct chase (no minimax),19,True,won,,34.0,True,1,0.4074074074074074
+Direct chase (no minimax),20,False,failed,Caught in a searchlight.,31.5,False,4,0.42857142857142855
+Direct chase (no minimax),21,False,failed,Caught by a patrol drone.,18.0,False,2,0.4507042253521127
+Direct chase (no minimax),22,True,won,,15.8,True,0,0.49206349206349204
+Direct chase (no minimax),23,True,won,,15.8,True,0,0.5238095238095238
+Direct chase (no minimax),24,True,won,,19.1,True,0,0.27631578947368424
+Direct chase (no minimax),25,False,failed,Caught by a patrol drone.,13.1,False,1,0.6923076923076923
+Direct chase (no minimax),26,False,failed,Hit by a turret laser.,9.7,False,1,0.5789473684210527
+Direct chase (no minimax),27,False,failed,Caught in a searchlight.,17.0,False,4,0.3880597014925373
+Direct chase (no minimax),28,False,failed,Stepped on a mine.,12.2,False,3,0.4583333333333333
+Direct chase (no minimax),29,True,won,,46.3,True,3,0.4486486486486487
+Direct chase (no minimax),30,False,failed,Caught in a searchlight.,13.0,True,2,0.4117647058823529
+Direct chase (no minimax),31,False,failed,Caught in a searchlight.,15.8,False,3,0.2222222222222222
+Direct chase (no minimax),32,True,won,,51.1,True,6,0.4950980392156863
+Direct chase (no minimax),33,True,won,,14.3,True,0,0.5614035087719298
+Direct chase (no minimax),34,False,failed,Caught by a patrol drone.,7.5,False,2,0.4
+Direct chase (no minimax),35,False,failed,Hit by a turret laser.,9.9,False,1,0.358974358974359
+Direct chase (no minimax),36,False,failed,Caught in a searchlight.,25.0,False,2,0.5959595959595959
+Direct chase (no minimax),37,True,won,,15.3,True,0,0.4262295081967213
+Direct chase (no minimax),38,True,won,,15.4,True,0,0.6885245901639344
+Direct chase (no minimax),39,False,failed,Caught in a searchlight.,28.2,True,2,0.39285714285714285
+Direct chase (no minimax),40,False,failed,Caught by a patrol drone.,10.3,False,1,0.43902439024390244
+Direct chase (no minimax),41,False,failed,Caught in a searchlight.,24.5,False,2,0.4845360824742268
+Direct chase (no minimax),42,True,won,,14.5,True,0,0.38596491228070173
+Direct chase (no minimax),43,False,failed,Caught by a patrol drone.,9.0,False,1,0.42857142857142855
+Direct chase (no minimax),44,False,failed,Caught in a searchlight.,10.1,False,1,0.475
+Direct chase (no minimax),45,False,failed,Hit by a turret laser.,40.6,False,5,0.5123456790123457
+Direct chase (no minimax),46,False,failed,Caught in a searchlight.,15.3,False,1,0.32786885245901637
+Direct chase (no minimax),47,False,failed,Caught by a patrol drone.,8.6,False,2,0.4117647058823529
+Direct chase (no minimax),48,False,failed,Stepped on a mine.,13.8,False,1,0.45454545454545453
+Direct chase (no minimax),49,True,won,,38.2,True,4,0.4934210526315789
+Direct chase (no minimax),50,False,failed,Stepped on a mine.,14.1,False,3,0.42857142857142855
+Direct chase (no minimax),51,False,failed,Hit by a turret laser.,27.5,True,2,0.48623853211009177
+Direct chase (no minimax),52,False,failed,Stepped on a mine.,22.0,False,3,0.4431818181818182
+Direct chase (no minimax),53,True,won,,13.1,True,0,0.6923076923076923
+Direct chase (no minimax),54,False,failed,Stepped on a mine.,11.6,False,1,0.8260869565217391
+Direct chase (no minimax),55,False,failed,Caught in a searchlight.,19.7,False,2,0.5384615384615384
+Direct chase (no minimax),56,False,failed,Caught by a patrol drone.,11.2,False,2,0.25
+Direct chase (no minimax),57,True,won,,13.5,True,0,0.48148148148148145
+Direct chase (no minimax),58,True,won,,15.9,True,0,0.36507936507936506
+Direct chase (no minimax),59,False,failed,Caught in a searchlight.,15.8,True,2,0.3225806451612903
+Direct chase (no minimax),60,False,failed,Hit by a turret laser.,30.5,False,2,0.2975206611570248
+Direct chase (no minimax),61,True,won,,18.5,True,0,0.40540540540540543
+Direct chase (no minimax),62,False,failed,Stepped on a mine.,11.5,False,3,0.7555555555555555
+Direct chase (no minimax),63,False,failed,Hit by a turret laser.,29.1,False,6,0.29310344827586204
+Direct chase (no minimax),64,False,failed,Stepped on a mine.,15.5,False,3,0.43548387096774194
+Direct chase (no minimax),65,True,won,,12.5,True,0,0.7346938775510204
+Direct chase (no minimax),66,False,failed,Caught in a searchlight.,8.3,False,4,0.2727272727272727
+Direct chase (no minimax),67,True,won,,16.6,True,0,0.5454545454545454
+Direct chase (no minimax),68,True,won,,31.7,True,1,0.46825396825396826
+Direct chase (no minimax),69,True,won,,13.3,True,0,0.4528301886792453
+Direct chase (no minimax),70,False,failed,Caught by a patrol drone.,9.7,False,1,0.47368421052631576
+Direct chase (no minimax),71,True,won,,12.5,True,0,0.32653061224489793
+Direct chase (no minimax),72,True,won,,30.0,True,1,0.3697478991596639
+Direct chase (no minimax),73,True,won,,19.1,True,0,0.2894736842105263
+Direct chase (no minimax),74,False,failed,Caught in a searchlight.,28.7,False,3,0.49122807017543857
+Direct chase (no minimax),75,True,won,,23.9,True,3,0.5894736842105263
+Direct chase (no minimax),76,False,failed,Caught by a patrol drone.,9.7,False,1,0.23684210526315788
+Direct chase (no minimax),77,False,failed,Caught by a patrol drone.,9.7,False,1,0.42105263157894735
+Direct chase (no minimax),78,False,failed,Caught in a searchlight.,19.3,False,2,0.4805194805194805
+Direct chase (no minimax),79,True,won,,13.6,True,0,0.7592592592592593
+Direct chase (no minimax),80,False,failed,Caught by a patrol drone.,9.4,False,2,0.5135135135135135
+Direct chase (no minimax),81,False,failed,Stepped on a mine.,6.6,False,1,0.34615384615384615
+Direct chase (no minimax),82,True,won,,37.0,True,4,0.5405405405405406
+Direct chase (no minimax),83,False,failed,Caught in a searchlight.,14.6,False,3,0.41379310344827586
+Direct chase (no minimax),84,False,failed,Stepped on a mine.,57.9,True,8,0.3203463203463203
+Direct chase (no minimax),85,False,failed,Hit by a turret laser.,12.1,False,1,0.6875
+Direct chase (no minimax),86,False,failed,Hit by a turret laser.,47.6,False,6,0.38421052631578945
+Direct chase (no minimax),87,True,won,,33.4,True,4,0.5263157894736842
+Direct chase (no minimax),88,True,won,,31.9,True,3,0.4330708661417323
+Direct chase (no minimax),89,False,failed,Caught in a searchlight.,6.3,False,1,0.64
+Direct chase (no minimax),90,False,failed,Caught by a patrol drone.,9.2,False,1,0.4722222222222222
+Direct chase (no minimax),91,False,failed,Caught in a searchlight.,16.5,False,3,0.09230769230769231
+Direct chase (no minimax),92,False,failed,Caught by a patrol drone.,7.7,False,1,0.4
+Direct chase (no minimax),93,False,failed,Caught by a patrol drone.,9.0,False,1,0.3333333333333333
+Direct chase (no minimax),94,False,failed,Caught by a patrol drone.,9.3,False,1,0.5135135135135135
+Direct chase (no minimax),95,False,failed,Hit by a turret laser.,5.7,False,1,0.2727272727272727
+Direct chase (no minimax),96,True,won,,16.4,True,0,0.15384615384615385
+Direct chase (no minimax),97,False,failed,Caught in a searchlight.,34.4,True,5,0.45985401459854014
+Direct chase (no minimax),98,False,failed,Caught by a patrol drone.,10.9,False,1,0.046511627906976744
+Direct chase (no minimax),99,True,won,,12.9,True,0,0.5098039215686274
+Direct chase (no minimax),100,False,failed,Stepped on a mine.,15.0,False,1,0.3898305084745763
+Direct chase (no minimax),101,True,won,,39.5,True,3,0.5316455696202531
+Direct chase (no minimax),102,True,won,,17.1,True,1,0.36764705882352944
+Direct chase (no minimax),103,True,won,,16.1,True,0,0.71875
+Direct chase (no minimax),104,False,failed,Caught in a searchlight.,36.9,False,7,0.5306122448979592
+Direct chase (no minimax),105,True,won,,12.5,True,0,0.9387755102040817
+Direct chase (no minimax),106,False,failed,Caught in a searchlight.,14.1,True,1,0.3392857142857143
+Direct chase (no minimax),107,False,failed,Caught in a searchlight.,7.1,False,2,0.21428571428571427
+Direct chase (no minimax),108,False,failed,Caught by a patrol drone.,11.6,False,1,0.1956521739130435
+Direct chase (no minimax),109,True,won,,14.4,True,0,0.631578947368421
+Direct chase (no minimax),110,True,won,,16.2,True,0,0.53125
+Direct chase (no minimax),111,False,failed,Hit by a turret laser.,14.7,False,1,0.1896551724137931
+Direct chase (no minimax),112,False,failed,Caught in a searchlight.,32.1,False,4,0.4296875
+Direct chase (no minimax),113,True,won,,32.6,True,3,0.4461538461538462
+Direct chase (no minimax),114,False,failed,Caught in a searchlight.,20.7,True,2,0.32926829268292684
+Direct chase (no minimax),115,True,won,,44.6,True,3,0.3595505617977528
+Direct chase (no minimax),116,False,failed,Caught in a searchlight.,17.2,False,2,0.2647058823529412
+Direct chase (no minimax),117,False,failed,Caught in a searchlight.,18.5,False,3,0.2054794520547945
+Direct chase (no minimax),118,False,failed,Caught in a searchlight.,35.8,False,4,0.2727272727272727
+Direct chase (no minimax),119,True,won,,14.7,True,0,0.41379310344827586
+Direct chase (no minimax),120,True,won,,14.8,True,0,0.3728813559322034
+Direct chase (no minimax),121,False,failed,Stepped on a mine.,15.8,True,1,0.8888888888888888
+Direct chase (no minimax),122,False,failed,Stepped on a mine.,17.6,False,4,0.5714285714285714
+Direct chase (no minimax),123,False,failed,Stepped on a mine.,10.5,False,1,0.47619047619047616
+Direct chase (no minimax),124,True,won,,19.0,True,0,0.4266666666666667
+Direct chase (no minimax),125,True,won,,38.8,True,3,0.33548387096774196
+Direct chase (no minimax),126,False,failed,Caught by a patrol drone.,9.7,False,1,0.15789473684210525
+Direct chase (no minimax),127,False,failed,Caught in a searchlight.,19.8,False,3,0.2911392405063291
+Direct chase (no minimax),128,False,failed,Stepped on a mine.,18.1,True,1,0.5416666666666666
+Direct chase (no minimax),129,False,failed,Caught by a patrol drone.,9.6,False,1,0.5
+Direct chase (no minimax),130,False,failed,Caught in a searchlight.,9.9,False,1,0.5897435897435898
+Direct chase (no minimax),131,True,won,,23.9,True,2,0.3684210526315789
+Direct chase (no minimax),132,True,won,,12.5,True,0,0.8
+Direct chase (no minimax),133,False,failed,Caught in a searchlight.,12.2,False,2,0.0625
+Direct chase (no minimax),134,False,failed,Caught in a searchlight.,15.1,False,1,0.6333333333333333
+Direct chase (no minimax),135,False,failed,Caught in a searchlight.,9.5,False,1,0.3783783783783784
+Direct chase (no minimax),136,True,won,,15.7,True,0,0.6612903225806451
+Direct chase (no minimax),137,False,failed,Caught by a patrol drone.,9.4,False,1,0.24324324324324326
+Direct chase (no minimax),138,False,failed,Stepped on a mine.,25.7,False,1,0.45098039215686275
+Direct chase (no minimax),139,False,failed,Caught by a patrol drone.,9.6,False,1,0.39473684210526316
+Direct chase (no minimax),140,False,failed,Caught in a searchlight.,14.7,False,1,0.4482758620689655
+Direct chase (no minimax),141,False,failed,Caught in a searchlight.,12.3,False,2,0.3673469387755102
+Direct chase (no minimax),142,False,failed,Caught by a patrol drone.,10.2,False,1,0.4
+Direct chase (no minimax),143,False,failed,Hit by a turret laser.,11.7,False,1,0.5
+Direct chase (no minimax),144,True,won,,15.4,True,0,0.39344262295081966
+Direct chase (no minimax),145,False,failed,Stepped on a mine.,5.4,False,1,0.14285714285714285
+Direct chase (no minimax),146,True,won,,12.5,True,0,0.42
+Direct chase (no minimax),147,False,failed,Stepped on a mine.,6.2,False,1,0.125
+Direct chase (no minimax),148,True,won,,62.2,True,8,0.3185483870967742
+Direct chase (no minimax),149,False,failed,Caught in a searchlight.,16.0,False,1,0.5238095238095238
+Uniform strategy (not Nash),0,True,won,,12.5,True,0,0.42857142857142855
+Uniform strategy (not Nash),1,True,won,,12.2,True,0,0.6041666666666666
+Uniform strategy (not Nash),2,True,won,,13.9,True,0,0.2545454545454545
+Uniform strategy (not Nash),3,False,failed,Caught in a searchlight.,17.1,False,3,0.5
+Uniform strategy (not Nash),4,True,won,,12.3,True,0,0.4166666666666667
+Uniform strategy (not Nash),5,True,won,,12.5,True,0,0.3877551020408163
+Uniform strategy (not Nash),6,True,won,,15.9,True,0,0.8095238095238095
+Uniform strategy (not Nash),7,True,won,,12.5,True,0,0.4489795918367347
+Uniform strategy (not Nash),8,False,failed,Hit by a turret laser.,15.1,False,1,0.5
+Uniform strategy (not Nash),9,False,failed,Caught by a patrol drone.,10.9,False,1,0.3023255813953488
+Uniform strategy (not Nash),10,True,won,,12.5,True,0,0.8163265306122449
+Uniform strategy (not Nash),11,False,failed,Caught in a searchlight.,24.0,True,4,0.4
+Uniform strategy (not Nash),12,True,won,,14.7,True,0,0.6724137931034483
+Uniform strategy (not Nash),13,False,failed,Caught by a patrol drone.,23.7,False,2,0.5957446808510638
+Uniform strategy (not Nash),14,False,failed,Caught by a patrol drone.,32.5,False,2,0.46923076923076923
+Uniform strategy (not Nash),15,True,won,,19.5,True,0,0.4155844155844156
+Uniform strategy (not Nash),16,False,failed,Caught by a patrol drone.,25.3,False,3,0.39603960396039606
+Uniform strategy (not Nash),17,False,failed,Caught by a patrol drone.,19.1,False,6,0.4605263157894737
+Uniform strategy (not Nash),18,True,won,,24.3,True,2,0.5773195876288659
+Uniform strategy (not Nash),19,False,failed,Caught in a searchlight.,25.7,False,7,0.3627450980392157
+Uniform strategy (not Nash),20,False,failed,Caught by a patrol drone.,33.2,False,5,0.5151515151515151
+Uniform strategy (not Nash),21,True,won,,16.5,True,1,0.3384615384615385
+Uniform strategy (not Nash),22,False,failed,Caught by a patrol drone.,36.8,True,2,0.4421768707482993
+Uniform strategy (not Nash),23,True,won,,40.7,True,1,0.37037037037037035
+Uniform strategy (not Nash),24,False,failed,Hit by a turret laser.,33.1,False,4,0.1893939393939394
+Uniform strategy (not Nash),25,True,won,,34.9,True,2,0.539568345323741
+Uniform strategy (not Nash),26,False,failed,Caught in a searchlight.,38.1,False,3,0.2565789473684211
+Uniform strategy (not Nash),27,False,failed,Caught by a patrol drone.,24.4,False,3,0.5257731958762887
+Uniform strategy (not Nash),28,True,won,,17.0,True,0,0.22388059701492538
+Uniform strategy (not Nash),29,False,failed,Caught by a patrol drone.,35.6,False,3,0.31690140845070425
+Uniform strategy (not Nash),30,False,failed,Caught by a patrol drone.,29.2,False,3,0.5
+Uniform strategy (not Nash),31,True,won,,12.9,True,0,0.23529411764705882
+Uniform strategy (not Nash),32,True,won,,16.4,True,0,0.3230769230769231
+Uniform strategy (not Nash),33,True,won,,14.3,True,0,0.6491228070175439
+Uniform strategy (not Nash),34,True,won,,13.9,True,0,0.2
+Uniform strategy (not Nash),35,False,failed,Caught by a patrol drone.,24.0,False,2,0.631578947368421
+Uniform strategy (not Nash),36,False,failed,Caught by a patrol drone.,9.7,False,1,0.2631578947368421
+Uniform strategy (not Nash),37,True,won,,21.4,True,1,0.4823529411764706
+Uniform strategy (not Nash),38,True,won,,12.5,True,0,0.40816326530612246
+Uniform strategy (not Nash),39,False,failed,Caught by a patrol drone.,10.3,False,1,0.12195121951219512
+Uniform strategy (not Nash),40,False,failed,Caught by a patrol drone.,25.1,False,2,0.4
+Uniform strategy (not Nash),41,False,failed,Caught by a patrol drone.,23.2,False,2,0.358695652173913
+Uniform strategy (not Nash),42,True,won,,19.5,True,0,0.24675324675324675
+Uniform strategy (not Nash),43,False,failed,Hit by a turret laser.,16.0,False,2,0.42857142857142855
+Uniform strategy (not Nash),44,False,failed,Caught by a patrol drone.,21.4,False,2,0.5411764705882353
+Uniform strategy (not Nash),45,False,failed,Caught in a searchlight.,15.9,False,3,0.42857142857142855
+Uniform strategy (not Nash),46,True,won,,31.2,True,4,0.5806451612903226
+Uniform strategy (not Nash),47,True,won,,12.5,True,0,0.5714285714285714
+Uniform strategy (not Nash),48,False,failed,Caught by a patrol drone.,12.6,False,1,0.7
+Uniform strategy (not Nash),49,True,won,,25.4,True,4,0.32673267326732675
+Uniform strategy (not Nash),50,True,won,,12.3,True,0,0.6458333333333334
+Uniform strategy (not Nash),51,False,failed,Caught in a searchlight.,14.0,True,1,0.8
+Uniform strategy (not Nash),52,False,failed,Caught in a searchlight.,23.2,False,5,0.717391304347826
+Uniform strategy (not Nash),53,True,won,,13.1,True,0,0.46153846153846156
+Uniform strategy (not Nash),54,False,failed,Caught in a searchlight.,33.2,False,4,0.4090909090909091
+Uniform strategy (not Nash),55,True,won,,34.0,True,1,0.2740740740740741
+Uniform strategy (not Nash),56,True,won,,24.2,True,4,0.4375
+Uniform strategy (not Nash),57,True,won,,35.8,True,2,0.34265734265734266
+Uniform strategy (not Nash),58,False,failed,Caught by a patrol drone.,31.3,False,3,0.488
+Uniform strategy (not Nash),59,False,failed,Hit by a turret laser.,19.8,False,1,0.31645569620253167
+Uniform strategy (not Nash),60,False,failed,Caught in a searchlight.,15.5,False,3,0.4262295081967213
+Uniform strategy (not Nash),61,False,failed,Caught in a searchlight.,6.0,False,1,0.6086956521739131
+Uniform strategy (not Nash),62,False,failed,Caught in a searchlight.,18.5,True,3,0.5342465753424658
+Uniform strategy (not Nash),63,True,won,,12.8,True,0,0.66
+Uniform strategy (not Nash),64,True,won,,12.3,True,0,0.5
+Uniform strategy (not Nash),65,True,won,,12.5,True,0,0.04081632653061224
+Uniform strategy (not Nash),66,True,won,,13.1,True,0,0.6923076923076923
+Uniform strategy (not Nash),67,False,failed,Stepped on a mine.,9.2,False,1,0.5
+Uniform strategy (not Nash),68,False,failed,Stepped on a mine.,48.8,True,5,0.37435897435897436
+Uniform strategy (not Nash),69,True,won,,13.3,True,0,0.6037735849056604
+Uniform strategy (not Nash),70,True,won,,40.6,True,2,0.5246913580246914
+Uniform strategy (not Nash),71,False,failed,Caught in a searchlight.,37.9,False,5,0.5099337748344371
+Uniform strategy (not Nash),72,True,won,,12.5,True,0,0.5918367346938775
+Uniform strategy (not Nash),73,True,won,,13.5,True,0,0.5471698113207547
+Uniform strategy (not Nash),74,False,failed,Caught by a patrol drone.,10.0,False,2,0.65
+Uniform strategy (not Nash),75,False,failed,Caught by a patrol drone.,23.3,False,1,0.45161290322580644
+Uniform strategy (not Nash),76,False,failed,Caught in a searchlight.,21.7,False,1,0.5232558139534884
+Uniform strategy (not Nash),77,True,won,,30.0,True,1,0.5630252100840336
+Uniform strategy (not Nash),78,True,won,,12.8,True,0,0.52
+Uniform strategy (not Nash),79,True,won,,13.6,True,0,0.5555555555555556
+Uniform strategy (not Nash),80,False,failed,Caught by a patrol drone.,9.6,False,1,0.18421052631578946
+Uniform strategy (not Nash),81,False,failed,Caught by a patrol drone.,40.2,False,3,0.375
+Uniform strategy (not Nash),82,False,failed,Caught by a patrol drone.,18.2,False,3,0.5416666666666666
+Uniform strategy (not Nash),83,False,failed,Caught in a searchlight.,8.6,False,2,0.7352941176470589
+Uniform strategy (not Nash),84,False,failed,Caught by a patrol drone.,9.9,False,1,0.38461538461538464
+Uniform strategy (not Nash),85,False,failed,Caught by a patrol drone.,10.3,False,1,0.6341463414634146
+Uniform strategy (not Nash),86,True,won,,13.1,True,0,0.4423076923076923
+Uniform strategy (not Nash),87,False,failed,Caught by a patrol drone.,35.4,False,3,0.624113475177305
+Uniform strategy (not Nash),88,True,won,,13.1,True,0,0.8653846153846154
+Uniform strategy (not Nash),89,True,won,,12.5,True,0,0.32653061224489793
+Uniform strategy (not Nash),90,False,failed,Caught by a patrol drone.,24.1,False,3,0.4375
+Uniform strategy (not Nash),91,True,won,,12.5,True,0,0.46938775510204084
+Uniform strategy (not Nash),92,True,won,,12.9,True,0,0.5490196078431373
+Uniform strategy (not Nash),93,True,won,,12.5,True,0,0.40816326530612246
+Uniform strategy (not Nash),94,False,failed,Caught by a patrol drone.,24.2,False,2,0.5
+Uniform strategy (not Nash),95,False,failed,Caught by a patrol drone.,9.7,False,1,0.4473684210526316
+Uniform strategy (not Nash),96,False,failed,Hit by a turret laser.,43.7,True,3,0.5287356321839081
+Uniform strategy (not Nash),97,False,failed,Caught by a patrol drone.,10.9,False,1,0.18604651162790697
+Uniform strategy (not Nash),98,True,won,,13.9,True,0,0.4
+Uniform strategy (not Nash),99,True,won,,12.9,True,0,0.9019607843137255
+Uniform strategy (not Nash),100,False,failed,Caught by a patrol drone.,22.6,False,3,0.3
+Uniform strategy (not Nash),101,True,won,,12.5,True,0,0.8367346938775511
+Uniform strategy (not Nash),102,False,failed,Caught by a patrol drone.,26.7,True,1,0.7075471698113207
+Uniform strategy (not Nash),103,False,failed,Stepped on a mine.,27.3,True,2,0.6055045871559633
+Uniform strategy (not Nash),104,True,won,,12.5,True,0,0.3673469387755102
+Uniform strategy (not Nash),105,False,failed,Caught by a patrol drone.,27.2,True,2,0.7592592592592593
+Uniform strategy (not Nash),106,False,failed,Caught by a patrol drone.,20.6,False,2,0.13414634146341464
+Uniform strategy (not Nash),107,False,failed,Caught by a patrol drone.,25.8,False,3,0.44660194174757284
+Uniform strategy (not Nash),108,False,failed,Stepped on a mine.,15.7,False,3,0.41935483870967744
+Uniform strategy (not Nash),109,True,won,,33.2,True,2,0.3787878787878788
+Uniform strategy (not Nash),110,False,failed,Caught by a patrol drone.,23.5,False,2,0.40860215053763443
+Uniform strategy (not Nash),111,False,failed,Stepped on a mine.,18.2,False,2,0.4027777777777778
+Uniform strategy (not Nash),112,False,failed,Stepped on a mine.,15.3,False,1,0.6557377049180327
+Uniform strategy (not Nash),113,False,failed,Stepped on a mine.,13.7,False,3,0.7407407407407407
+Uniform strategy (not Nash),114,False,failed,Caught by a patrol drone.,25.6,True,6,0.6274509803921569
+Uniform strategy (not Nash),115,False,failed,Hit by a turret laser.,19.4,False,3,0.2857142857142857
+Uniform strategy (not Nash),116,False,failed,Stepped on a mine.,18.7,False,1,0.2972972972972973
+Uniform strategy (not Nash),117,True,won,,27.8,True,2,0.43243243243243246
+Uniform strategy (not Nash),118,True,won,,29.1,True,2,0.3879310344827586
+Uniform strategy (not Nash),119,True,won,,14.5,True,0,0.7068965517241379
+Uniform strategy (not Nash),120,True,won,,12.3,True,0,0.7291666666666666
+Uniform strategy (not Nash),121,False,failed,Hit by a turret laser.,31.9,True,4,0.5748031496062992
+Uniform strategy (not Nash),122,True,won,,18.0,True,1,0.6338028169014085
+Uniform strategy (not Nash),123,False,failed,Caught in a searchlight.,39.5,False,5,0.3503184713375796
+Uniform strategy (not Nash),124,False,failed,Stepped on a mine.,19.9,True,3,0.5569620253164557
+Uniform strategy (not Nash),125,False,failed,Stepped on a mine.,13.4,False,1,0.1320754716981132
+Uniform strategy (not Nash),126,True,won,,15.7,True,0,0.6612903225806451
+Uniform strategy (not Nash),127,False,failed,Caught by a patrol drone.,22.7,False,2,0.43333333333333335
+Uniform strategy (not Nash),128,False,failed,Caught by a patrol drone.,27.9,True,2,0.7657657657657657
+Uniform strategy (not Nash),129,True,won,,12.3,True,0,0.5625
+Uniform strategy (not Nash),130,False,failed,Caught by a patrol drone.,34.5,False,13,0.2898550724637681
+Uniform strategy (not Nash),131,True,won,,31.2,True,3,0.1774193548387097
+Uniform strategy (not Nash),132,True,won,,12.3,True,0,0.6666666666666666
+Uniform strategy (not Nash),133,False,failed,Caught in a searchlight.,10.1,False,1,0.425
+Uniform strategy (not Nash),134,True,won,,12.3,True,0,0.375
+Uniform strategy (not Nash),135,True,won,,19.5,True,0,0.4935064935064935
+Uniform strategy (not Nash),136,True,won,,13.1,True,0,0.5769230769230769
+Uniform strategy (not Nash),137,False,failed,Caught in a searchlight.,27.0,False,3,0.25
+Uniform strategy (not Nash),138,True,won,,12.7,True,0,0.62
+Uniform strategy (not Nash),139,False,failed,Caught in a searchlight.,23.5,True,3,0.5698924731182796
+Uniform strategy (not Nash),140,False,failed,Hit by a turret laser.,11.5,False,2,0.35555555555555557
+Uniform strategy (not Nash),141,True,won,,13.1,True,0,0.19230769230769232
+Uniform strategy (not Nash),142,False,failed,Caught in a searchlight.,11.4,True,1,0.37777777777777777
+Uniform strategy (not Nash),143,False,failed,Hit by a turret laser.,22.4,False,1,0.2696629213483146
+Uniform strategy (not Nash),144,True,won,,30.5,True,1,0.35537190082644626
+Uniform strategy (not Nash),145,False,failed,Hit by a turret laser.,14.0,True,2,0.45454545454545453
+Uniform strategy (not Nash),146,True,won,,19.1,True,0,0.17105263157894737
+Uniform strategy (not Nash),147,False,failed,Caught in a searchlight.,21.9,False,2,0.20689655172413793
+Uniform strategy (not Nash),148,False,failed,Caught by a patrol drone.,27.2,False,2,0.5925925925925926
+Uniform strategy (not Nash),149,False,failed,Caught by a patrol drone.,45.4,False,3,0.4419889502762431
+Fixed strategy (always Centre),0,True,won,,31.2,True,1,0.6451612903225806
+Fixed strategy (always Centre),1,False,failed,Caught by a patrol drone.,21.6,False,2,0.3372093023255814
+Fixed strategy (always Centre),2,True,won,,25.5,True,1,0.39215686274509803
+Fixed strategy (always Centre),3,True,won,,12.8,True,0,0.8627450980392157
+Fixed strategy (always Centre),4,False,failed,Caught by a patrol drone.,10.5,False,1,0.3902439024390244
+Fixed strategy (always Centre),5,False,failed,Caught by a patrol drone.,38.2,True,4,0.3684210526315789
+Fixed strategy (always Centre),6,False,failed,Caught by a patrol drone.,22.0,False,3,0.5287356321839081
+Fixed strategy (always Centre),7,True,won,,32.0,True,2,0.4453125
+Fixed strategy (always Centre),8,True,won,,13.7,True,0,0.48148148148148145
+Fixed strategy (always Centre),9,False,failed,Caught by a patrol drone.,24.1,False,1,0.4270833333333333
+Fixed strategy (always Centre),10,False,failed,Caught by a patrol drone.,21.1,False,2,0.39285714285714285
+Fixed strategy (always Centre),11,False,failed,Caught in a searchlight.,20.5,True,5,0.4567901234567901
+Fixed strategy (always Centre),12,False,failed,Stepped on a mine.,18.0,False,1,0.2916666666666667
+Fixed strategy (always Centre),13,False,failed,Caught by a patrol drone.,22.9,False,3,0.1978021978021978
+Fixed strategy (always Centre),14,False,failed,Caught by a patrol drone.,27.1,False,5,0.4166666666666667
+Fixed strategy (always Centre),15,False,failed,Hit by a turret laser.,8.1,False,2,0.375
+Fixed strategy (always Centre),16,False,failed,Caught in a searchlight.,17.5,True,3,0.5142857142857142
+Fixed strategy (always Centre),17,False,failed,Hit by a turret laser.,16.8,False,1,0.29850746268656714
+Fixed strategy (always Centre),18,False,failed,Caught in a searchlight.,20.5,True,1,0.07407407407407407
+Fixed strategy (always Centre),19,True,won,,16.8,True,1,0.44776119402985076
+Fixed strategy (always Centre),20,True,won,,29.0,True,4,0.3706896551724138
+Fixed strategy (always Centre),21,False,failed,Hit by a turret laser.,33.0,False,8,0.26717557251908397
+Fixed strategy (always Centre),22,True,won,,16.5,True,0,0.7272727272727273
+Fixed strategy (always Centre),23,True,won,,15.8,True,0,0.5238095238095238
+Fixed strategy (always Centre),24,False,failed,Caught by a patrol drone.,30.5,False,3,0.5573770491803278
+Fixed strategy (always Centre),25,False,failed,Caught by a patrol drone.,9.6,False,1,0.5526315789473685
+Fixed strategy (always Centre),26,True,won,,19.1,True,2,0.5526315789473685
+Fixed strategy (always Centre),27,True,won,,31.5,True,4,0.5317460317460317
+Fixed strategy (always Centre),28,False,failed,Caught by a patrol drone.,28.0,False,3,0.43243243243243246
+Fixed strategy (always Centre),29,True,won,,40.3,True,4,0.3105590062111801
+Fixed strategy (always Centre),30,False,failed,Hit by a turret laser.,9.3,False,2,0.2972972972972973
+Fixed strategy (always Centre),31,False,failed,Stepped on a mine.,13.7,False,2,0.3333333333333333
+Fixed strategy (always Centre),32,False,failed,Caught by a patrol drone.,11.6,False,1,0.5217391304347826
+Fixed strategy (always Centre),33,True,won,,14.3,True,0,0.5614035087719298
+Fixed strategy (always Centre),34,False,failed,Caught in a searchlight.,23.0,False,3,0.32967032967032966
+Fixed strategy (always Centre),35,False,failed,Caught by a patrol drone.,30.3,False,2,0.4049586776859504
+Fixed strategy (always Centre),36,False,failed,Caught by a patrol drone.,22.7,False,4,0.36666666666666664
+Fixed strategy (always Centre),37,False,failed,Hit by a turret laser.,7.1,False,1,0.42857142857142855
+Fixed strategy (always Centre),38,False,failed,Caught in a searchlight.,12.2,False,2,0.6041666666666666
+Fixed strategy (always Centre),39,False,failed,Caught by a patrol drone.,33.7,False,8,0.41044776119402987
+Fixed strategy (always Centre),40,False,failed,Caught by a patrol drone.,10.3,False,1,0.43902439024390244
+Fixed strategy (always Centre),41,True,won,,34.8,True,2,0.5539568345323741
+Fixed strategy (always Centre),42,True,won,,14.5,True,0,0.38596491228070173
+Fixed strategy (always Centre),43,False,failed,Caught by a patrol drone.,9.0,False,1,0.42857142857142855
+Fixed strategy (always Centre),44,False,failed,Caught in a searchlight.,11.7,False,4,0.45652173913043476
+Fixed strategy (always Centre),45,False,failed,Caught by a patrol drone.,23.3,False,1,0.5376344086021505
+Fixed strategy (always Centre),46,False,failed,Caught in a searchlight.,29.9,False,7,0.17647058823529413
+Fixed strategy (always Centre),47,False,failed,Caught by a patrol drone.,22.7,False,4,0.4222222222222222
+Fixed strategy (always Centre),48,True,won,,27.2,True,2,0.4351851851851852
+Fixed strategy (always Centre),49,False,failed,Hit by a turret laser.,15.4,True,3,0.45901639344262296
+Fixed strategy (always Centre),50,False,failed,Caught by a patrol drone.,18.7,False,3,0.32432432432432434
+Fixed strategy (always Centre),51,True,won,,20.2,True,1,0.65
+Fixed strategy (always Centre),52,False,failed,Caught by a patrol drone.,40.7,True,3,0.3395061728395062
+Fixed strategy (always Centre),53,True,won,,17.0,True,0,0.373134328358209
+Fixed strategy (always Centre),54,False,failed,Caught in a searchlight.,19.7,True,6,0.6025641025641025
+Fixed strategy (always Centre),55,True,won,,32.2,True,1,0.40625
+Fixed strategy (always Centre),56,False,failed,Caught by a patrol drone.,11.2,False,2,0.25
+Fixed strategy (always Centre),57,True,won,,13.5,True,0,0.48148148148148145
+Fixed strategy (always Centre),58,True,won,,23.0,True,4,0.5434782608695652
+Fixed strategy (always Centre),59,False,failed,Caught by a patrol drone.,30.9,True,8,0.4959349593495935
+Fixed strategy (always Centre),60,False,failed,Caught by a patrol drone.,27.1,False,2,0.35185185185185186
+Fixed strategy (always Centre),61,True,won,,17.7,True,0,0.4142857142857143
+Fixed strategy (always Centre),62,False,failed,Hit by a turret laser.,7.0,False,3,0.6428571428571429
+Fixed strategy (always Centre),63,False,failed,Hit by a turret laser.,16.2,False,6,0.296875
+Fixed strategy (always Centre),64,False,failed,Hit by a turret laser.,14.7,False,1,0.3103448275862069
+Fixed strategy (always Centre),65,False,failed,Caught by a patrol drone.,23.0,False,5,0.5652173913043478
+Fixed strategy (always Centre),66,False,failed,Caught by a patrol drone.,18.7,False,2,0.3918918918918919
+Fixed strategy (always Centre),67,True,won,,16.6,True,0,0.5454545454545454
+Fixed strategy (always Centre),68,True,won,,27.0,True,1,0.5833333333333334
+Fixed strategy (always Centre),69,False,failed,Hit by a turret laser.,6.4,False,2,0.6
+Fixed strategy (always Centre),70,False,failed,Caught by a patrol drone.,9.7,False,1,0.47368421052631576
+Fixed strategy (always Centre),71,True,won,,12.5,True,0,0.32653061224489793
+Fixed strategy (always Centre),72,True,won,,29.7,True,1,0.3898305084745763
+Fixed strategy (always Centre),73,False,failed,Hit by a turret laser.,15.5,True,1,0.04838709677419355
+Fixed strategy (always Centre),74,False,failed,Hit by a turret laser.,16.2,False,1,0.5
+Fixed strategy (always Centre),75,True,won,,28.6,True,3,0.5964912280701754
+Fixed strategy (always Centre),76,False,failed,Caught by a patrol drone.,9.7,False,1,0.23684210526315788
+Fixed strategy (always Centre),77,False,failed,Caught by a patrol drone.,9.7,False,1,0.42105263157894735
+Fixed strategy (always Centre),78,True,won,,35.5,True,2,0.5140845070422535
+Fixed strategy (always Centre),79,False,failed,Caught in a searchlight.,8.6,False,2,0.5588235294117647
+Fixed strategy (always Centre),80,False,failed,Caught by a patrol drone.,9.4,False,2,0.5135135135135135
+Fixed strategy (always Centre),81,False,failed,Stepped on a mine.,7.2,False,2,0.35714285714285715
+Fixed strategy (always Centre),82,False,failed,Hit by a turret laser.,11.3,False,2,0.17777777777777778
+Fixed strategy (always Centre),83,False,failed,Caught by a patrol drone.,23.3,False,5,0.5161290322580645
+Fixed strategy (always Centre),84,False,failed,Caught by a patrol drone.,11.3,False,2,0.7777777777777778
+Fixed strategy (always Centre),85,False,failed,Stepped on a mine.,26.9,False,4,0.5514018691588785
+Fixed strategy (always Centre),86,False,failed,Caught by a patrol drone.,28.4,False,3,0.3008849557522124
+Fixed strategy (always Centre),87,False,failed,Caught in a searchlight.,12.5,False,3,0.7142857142857143
+Fixed strategy (always Centre),88,False,failed,Caught by a patrol drone.,24.8,False,2,0.5353535353535354
+Fixed strategy (always Centre),89,False,failed,Caught in a searchlight.,22.8,False,4,0.4065934065934066
+Fixed strategy (always Centre),90,False,failed,Caught by a patrol drone.,24.1,False,3,0.22916666666666666
+Fixed strategy (always Centre),91,False,failed,Caught in a searchlight.,20.8,False,1,0.24096385542168675
+Fixed strategy (always Centre),92,False,failed,Stepped on a mine.,24.4,False,5,0.29896907216494845
+Fixed strategy (always Centre),93,True,won,,24.1,True,1,0.46875
+Fixed strategy (always Centre),94,False,failed,Caught by a patrol drone.,9.3,False,1,0.5135135135135135
+Fixed strategy (always Centre),95,False,failed,Caught by a patrol drone.,38.0,False,5,0.46357615894039733
+Fixed strategy (always Centre),96,True,won,,33.0,True,3,0.42748091603053434
+Fixed strategy (always Centre),97,False,failed,Caught in a searchlight.,29.0,True,5,0.4482758620689655
+Fixed strategy (always Centre),98,False,failed,Caught by a patrol drone.,10.9,False,1,0.046511627906976744
+Fixed strategy (always Centre),99,True,won,,13.0,True,0,0.49019607843137253
+Fixed strategy (always Centre),100,True,won,,28.9,True,1,0.4434782608695652
+Fixed strategy (always Centre),101,False,failed,Caught in a searchlight.,14.0,False,3,0.2857142857142857
+Fixed strategy (always Centre),102,False,failed,Caught by a patrol drone.,26.6,True,16,0.6226415094339622
+Fixed strategy (always Centre),103,False,failed,Caught by a patrol drone.,20.1,False,2,0.4625
+Fixed strategy (always Centre),104,False,failed,Caught by a patrol drone.,33.7,False,4,0.417910447761194
+Fixed strategy (always Centre),105,True,won,,12.5,True,0,0.9387755102040817
+Fixed strategy (always Centre),106,False,failed,Caught in a searchlight.,14.0,False,1,0.16363636363636364
+Fixed strategy (always Centre),107,False,failed,Caught in a searchlight.,5.9,False,2,0.13043478260869565
+Fixed strategy (always Centre),108,False,failed,Caught by a patrol drone.,11.6,False,1,0.1956521739130435
+Fixed strategy (always Centre),109,False,failed,Caught by a patrol drone.,24.1,False,1,0.53125
+Fixed strategy (always Centre),110,False,failed,Caught by a patrol drone.,28.7,True,3,0.543859649122807
+Fixed strategy (always Centre),111,False,failed,Caught in a searchlight.,34.5,False,3,0.43478260869565216
+Fixed strategy (always Centre),112,True,won,,14.6,True,0,0.41379310344827586
+Fixed strategy (always Centre),113,False,failed,Caught by a patrol drone.,33.8,False,5,0.7185185185185186
+Fixed strategy (always Centre),114,False,failed,Caught by a patrol drone.,24.3,False,2,0.4020618556701031
+Fixed strategy (always Centre),115,False,failed,Hit by a turret laser.,15.1,False,1,0.2833333333333333
+Fixed strategy (always Centre),116,False,failed,Caught by a patrol drone.,22.8,False,2,0.07692307692307693
+Fixed strategy (always Centre),117,False,failed,Caught in a searchlight.,5.9,False,1,0.13043478260869565
+Fixed strategy (always Centre),118,False,failed,Caught in a searchlight.,26.1,False,7,0.23076923076923078
+Fixed strategy (always Centre),119,True,won,,14.9,True,0,0.3559322033898305
+Fixed strategy (always Centre),120,False,failed,Caught by a patrol drone.,9.6,False,1,0.47368421052631576
+Fixed strategy (always Centre),121,False,failed,Stepped on a mine.,31.3,True,2,0.584
+Fixed strategy (always Centre),122,False,failed,Caught by a patrol drone.,46.2,True,2,0.5271739130434783
+Fixed strategy (always Centre),123,False,failed,Hit by a turret laser.,7.7,False,1,0.5666666666666667
+Fixed strategy (always Centre),124,False,failed,Caught by a patrol drone.,22.3,False,2,0.3146067415730337
+Fixed strategy (always Centre),125,True,won,,27.7,True,1,0.36363636363636365
+Fixed strategy (always Centre),126,False,failed,Caught by a patrol drone.,9.7,False,1,0.15789473684210525
+Fixed strategy (always Centre),127,False,failed,Caught by a patrol drone.,30.0,False,2,0.575
+Fixed strategy (always Centre),128,False,failed,Caught by a patrol drone.,28.7,True,3,0.5
+Fixed strategy (always Centre),129,False,failed,Caught by a patrol drone.,9.6,False,1,0.5
+Fixed strategy (always Centre),130,False,failed,Caught in a searchlight.,14.6,False,1,0.6896551724137931
+Fixed strategy (always Centre),131,False,failed,Stepped on a mine.,23.4,False,4,0.34408602150537637
+Fixed strategy (always Centre),132,True,won,,12.5,True,0,0.74
+Fixed strategy (always Centre),133,True,won,,43.1,True,3,0.3488372093023256
+Fixed strategy (always Centre),134,False,failed,Caught in a searchlight.,18.8,False,2,0.6621621621621622
+Fixed strategy (always Centre),135,False,failed,Hit by a turret laser.,11.1,False,1,0.45454545454545453
+Fixed strategy (always Centre),136,True,won,,16.2,True,0,0.71875
+Fixed strategy (always Centre),137,False,failed,Caught by a patrol drone.,9.4,False,2,0.24324324324324326
+Fixed strategy (always Centre),138,False,failed,Hit by a turret laser.,16.3,False,3,0.5076923076923077
+Fixed strategy (always Centre),139,False,failed,Caught by a patrol drone.,9.6,False,3,0.39473684210526316
+Fixed strategy (always Centre),140,False,failed,Caught by a patrol drone.,20.5,False,2,0.6049382716049383
+Fixed strategy (always Centre),141,True,won,,27.2,True,1,0.4351851851851852
+Fixed strategy (always Centre),142,False,failed,Caught by a patrol drone.,10.2,False,1,0.4
+Fixed strategy (always Centre),143,False,failed,Hit by a turret laser.,21.8,False,1,0.6206896551724138
+Fixed strategy (always Centre),144,False,failed,Caught by a patrol drone.,36.8,True,5,0.3469387755102041
+Fixed strategy (always Centre),145,False,failed,Caught by a patrol drone.,34.7,False,5,0.4057971014492754
+Fixed strategy (always Centre),146,True,won,,12.5,True,0,0.42
+Fixed strategy (always Centre),147,True,won,,29.9,True,1,0.44537815126050423
+Fixed strategy (always Centre),148,False,failed,Hit by a turret laser.,28.3,False,3,0.4424778761061947
+Fixed strategy (always Centre),149,True,won,,34.0,True,1,0.4632352941176471
+Selfish drones (PD equilibrium),0,True,won,,31.2,True,1,0.6451612903225806
+Selfish drones (PD equilibrium),1,True,won,,31.1,True,3,0.29838709677419356
+Selfish drones (PD equilibrium),2,False,failed,Caught by a patrol drone.,18.3,False,3,0.2328767123287671
+Selfish drones (PD equilibrium),3,True,won,,12.8,True,0,0.8627450980392157
+Selfish drones (PD equilibrium),4,False,failed,Caught by a patrol drone.,10.5,False,1,0.3902439024390244
+Selfish drones (PD equilibrium),5,False,failed,Caught in a searchlight.,25.5,False,3,0.3137254901960784
+Selfish drones (PD equilibrium),6,True,won,,22.2,True,1,0.36363636363636365
+Selfish drones (PD equilibrium),7,True,won,,29.7,True,1,0.423728813559322
+Selfish drones (PD equilibrium),8,True,won,,13.7,True,0,0.35185185185185186
+Selfish drones (PD equilibrium),9,False,failed,Caught in a searchlight.,33.7,False,6,0.4701492537313433
+Selfish drones (PD equilibrium),10,True,won,,12.5,True,0,0.5714285714285714
+Selfish drones (PD equilibrium),11,False,failed,Caught in a searchlight.,23.3,True,2,0.3978494623655914
+Selfish drones (PD equilibrium),12,False,failed,Caught by a patrol drone.,28.0,False,3,0.5945945945945946
+Selfish drones (PD equilibrium),13,False,failed,Caught in a searchlight.,22.2,True,4,0.5227272727272727
+Selfish drones (PD equilibrium),14,False,failed,Hit by a turret laser.,13.6,False,2,0.42592592592592593
+Selfish drones (PD equilibrium),15,False,failed,Caught in a searchlight.,13.8,True,3,0.5636363636363636
+Selfish drones (PD equilibrium),16,False,failed,Hit by a turret laser.,20.1,True,4,0.6
+Selfish drones (PD equilibrium),17,False,failed,Hit by a turret laser.,16.8,False,1,0.29850746268656714
+Selfish drones (PD equilibrium),18,True,won,,19.4,True,0,0.2077922077922078
+Selfish drones (PD equilibrium),19,True,won,,16.8,True,1,0.44776119402985076
+Selfish drones (PD equilibrium),20,False,failed,Caught by a patrol drone.,22.0,False,4,0.40229885057471265
+Selfish drones (PD equilibrium),21,False,failed,Caught by a patrol drone.,39.6,False,3,0.3924050632911392
+Selfish drones (PD equilibrium),22,True,won,,15.8,True,0,0.49206349206349204
+Selfish drones (PD equilibrium),23,True,won,,15.8,True,0,0.5238095238095238
+Selfish drones (PD equilibrium),24,True,won,,19.1,True,0,0.27631578947368424
+Selfish drones (PD equilibrium),25,False,failed,Caught by a patrol drone.,13.1,False,1,0.6923076923076923
+Selfish drones (PD equilibrium),26,True,won,,21.7,True,4,0.5348837209302325
+Selfish drones (PD equilibrium),27,False,failed,Caught by a patrol drone.,24.2,False,3,0.4166666666666667
+Selfish drones (PD equilibrium),28,False,failed,Caught by a patrol drone.,19.8,False,3,0.3924050632911392
+Selfish drones (PD equilibrium),29,False,failed,Hit by a turret laser.,31.5,False,4,0.2698412698412698
+Selfish drones (PD equilibrium),30,True,won,,23.1,True,1,0.44565217391304346
+Selfish drones (PD equilibrium),31,True,won,,28.0,True,2,0.5
+Selfish drones (PD equilibrium),32,False,failed,Caught by a patrol drone.,30.9,False,4,0.5203252032520326
+Selfish drones (PD equilibrium),33,True,won,,14.3,True,0,0.5614035087719298
+Selfish drones (PD equilibrium),34,False,failed,Caught in a searchlight.,23.0,False,3,0.32967032967032966
+Selfish drones (PD equilibrium),35,False,failed,Caught by a patrol drone.,32.3,False,4,0.3023255813953488
+Selfish drones (PD equilibrium),36,False,failed,Caught in a searchlight.,13.2,False,2,0.4807692307692308
+Selfish drones (PD equilibrium),37,True,won,,15.3,True,0,0.4262295081967213
+Selfish drones (PD equilibrium),38,True,won,,15.4,True,0,0.6885245901639344
+Selfish drones (PD equilibrium),39,True,won,,71.2,True,5,0.3415492957746479
+Selfish drones (PD equilibrium),40,False,failed,Caught by a patrol drone.,10.3,False,1,0.43902439024390244
+Selfish drones (PD equilibrium),41,True,won,,29.7,True,1,0.559322033898305
+Selfish drones (PD equilibrium),42,True,won,,14.5,True,0,0.38596491228070173
+Selfish drones (PD equilibrium),43,False,failed,Caught by a patrol drone.,9.0,False,1,0.42857142857142855
+Selfish drones (PD equilibrium),44,False,failed,Stepped on a mine.,27.6,False,4,0.37272727272727274
+Selfish drones (PD equilibrium),45,False,failed,Caught by a patrol drone.,23.3,False,1,0.5376344086021505
+Selfish drones (PD equilibrium),46,True,won,,38.8,True,1,0.4258064516129032
+Selfish drones (PD equilibrium),47,True,won,,29.5,True,5,0.5423728813559322
+Selfish drones (PD equilibrium),48,False,failed,Caught by a patrol drone.,23.0,False,3,0.358695652173913
+Selfish drones (PD equilibrium),49,False,failed,Hit by a turret laser.,15.3,True,3,0.5081967213114754
+Selfish drones (PD equilibrium),50,False,failed,Stepped on a mine.,23.1,False,4,0.358695652173913
+Selfish drones (PD equilibrium),51,False,failed,Caught by a patrol drone.,24.7,True,1,0.7244897959183674
+Selfish drones (PD equilibrium),52,True,won,,30.5,True,1,0.4049586776859504
+Selfish drones (PD equilibrium),53,True,won,,13.1,True,0,0.6923076923076923
+Selfish drones (PD equilibrium),54,False,failed,Stepped on a mine.,11.7,False,1,0.8260869565217391
+Selfish drones (PD equilibrium),55,True,won,,31.1,True,1,0.3870967741935484
+Selfish drones (PD equilibrium),56,False,failed,Caught by a patrol drone.,11.2,False,2,0.25
+Selfish drones (PD equilibrium),57,True,won,,13.5,True,0,0.48148148148148145
+Selfish drones (PD equilibrium),58,True,won,,15.9,True,0,0.36507936507936506
+Selfish drones (PD equilibrium),59,False,failed,Caught by a patrol drone.,56.1,True,2,0.44642857142857145
+Selfish drones (PD equilibrium),60,False,failed,Caught by a patrol drone.,27.1,False,2,0.35185185185185186
+Selfish drones (PD equilibrium),61,True,won,,18.5,True,0,0.40540540540540543
+Selfish drones (PD equilibrium),62,False,failed,Stepped on a mine.,13.5,False,5,0.6792452830188679
+Selfish drones (PD equilibrium),63,False,failed,Caught by a patrol drone.,25.8,False,2,0.44660194174757284
+Selfish drones (PD equilibrium),64,True,won,,36.8,True,7,0.36054421768707484
+Selfish drones (PD equilibrium),65,True,won,,12.5,True,0,0.7346938775510204
+Selfish drones (PD equilibrium),66,False,failed,Caught by a patrol drone.,23.1,False,5,0.5
+Selfish drones (PD equilibrium),67,True,won,,16.6,True,0,0.5454545454545454
+Selfish drones (PD equilibrium),68,False,failed,Hit by a turret laser.,22.8,False,5,0.5714285714285714
+Selfish drones (PD equilibrium),69,True,won,,13.3,True,0,0.4528301886792453
+Selfish drones (PD equilibrium),70,False,failed,Caught by a patrol drone.,9.7,False,1,0.47368421052631576
+Selfish drones (PD equilibrium),71,True,won,,12.5,True,0,0.32653061224489793
+Selfish drones (PD equilibrium),72,True,won,,29.7,True,1,0.3898305084745763
+Selfish drones (PD equilibrium),73,True,won,,19.1,True,0,0.2894736842105263
+Selfish drones (PD equilibrium),74,False,failed,Caught by a patrol drone.,22.2,False,2,0.7045454545454546
+Selfish drones (PD equilibrium),75,True,won,,37.8,True,3,0.5562913907284768
+Selfish drones (PD equilibrium),76,False,failed,Caught by a patrol drone.,9.7,False,1,0.23684210526315788
+Selfish drones (PD equilibrium),77,False,failed,Caught by a patrol drone.,9.7,False,1,0.42105263157894735
+Selfish drones (PD equilibrium),78,True,won,,33.7,True,2,0.5298507462686567
+Selfish drones (PD equilibrium),79,True,won,,13.6,True,0,0.7592592592592593
+Selfish drones (PD equilibrium),80,False,failed,Caught by a patrol drone.,9.4,False,2,0.5135135135135135
+Selfish drones (PD equilibrium),81,False,failed,Stepped on a mine.,7.2,False,1,0.35714285714285715
+Selfish drones (PD equilibrium),82,False,failed,Caught by a patrol drone.,38.9,False,6,0.567741935483871
+Selfish drones (PD equilibrium),83,False,failed,Caught by a patrol drone.,23.3,False,1,0.5161290322580645
+Selfish drones (PD equilibrium),84,False,failed,Hit by a turret laser.,15.7,False,2,0.5483870967741935
+Selfish drones (PD equilibrium),85,True,won,,29.6,True,1,0.576271186440678
+Selfish drones (PD equilibrium),86,False,failed,Stepped on a mine.,27.9,True,1,0.4954954954954955
+Selfish drones (PD equilibrium),87,False,failed,Hit by a turret laser.,21.1,False,10,0.6309523809523809
+Selfish drones (PD equilibrium),88,False,failed,Stepped on a mine.,17.4,False,4,0.43478260869565216
+Selfish drones (PD equilibrium),89,False,failed,Caught in a searchlight.,21.6,False,1,0.3488372093023256
+Selfish drones (PD equilibrium),90,False,failed,Caught by a patrol drone.,26.3,False,4,0.4380952380952381
+Selfish drones (PD equilibrium),91,False,failed,Caught by a patrol drone.,25.6,False,2,0.27450980392156865
+Selfish drones (PD equilibrium),92,True,won,,20.8,True,1,0.46987951807228917
+Selfish drones (PD equilibrium),93,False,failed,Stepped on a mine.,15.4,False,2,0.29508196721311475
+Selfish drones (PD equilibrium),94,False,failed,Caught by a patrol drone.,9.3,False,1,0.5135135135135135
+Selfish drones (PD equilibrium),95,False,failed,Hit by a turret laser.,5.8,False,1,0.5217391304347826
+Selfish drones (PD equilibrium),96,True,won,,16.4,True,0,0.15384615384615385
+Selfish drones (PD equilibrium),97,False,failed,Caught in a searchlight.,29.4,True,4,0.48717948717948717
+Selfish drones (PD equilibrium),98,False,failed,Caught by a patrol drone.,10.9,False,1,0.046511627906976744
+Selfish drones (PD equilibrium),99,True,won,,12.9,True,0,0.5098039215686274
+Selfish drones (PD equilibrium),100,True,won,,27.7,True,1,0.4090909090909091
+Selfish drones (PD equilibrium),101,True,won,,19.1,True,1,0.27631578947368424
+Selfish drones (PD equilibrium),102,True,won,,17.1,True,1,0.36764705882352944
+Selfish drones (PD equilibrium),103,True,won,,16.1,True,0,0.71875
+Selfish drones (PD equilibrium),104,True,won,,31.0,True,3,0.44715447154471544
+Selfish drones (PD equilibrium),105,True,won,,12.5,True,0,0.9387755102040817
+Selfish drones (PD equilibrium),106,True,won,,19.7,True,1,0.34615384615384615
+Selfish drones (PD equilibrium),107,True,won,,31.7,True,1,0.2619047619047619
+Selfish drones (PD equilibrium),108,False,failed,Caught by a patrol drone.,11.6,False,1,0.1956521739130435
+Selfish drones (PD equilibrium),109,True,won,,14.4,True,0,0.631578947368421
+Selfish drones (PD equilibrium),110,True,won,,16.2,True,0,0.53125
+Selfish drones (PD equilibrium),111,False,failed,Stepped on a mine.,29.1,True,3,0.5172413793103449
+Selfish drones (PD equilibrium),112,False,failed,Caught in a searchlight.,33.7,False,7,0.40298507462686567
+Selfish drones (PD equilibrium),113,False,failed,Hit by a turret laser.,16.1,False,3,0.625
+Selfish drones (PD equilibrium),114,False,failed,Caught by a patrol drone.,27.4,True,2,0.48623853211009177
+Selfish drones (PD equilibrium),115,False,failed,Hit by a turret laser.,15.1,False,1,0.2833333333333333
+Selfish drones (PD equilibrium),116,False,failed,Caught by a patrol drone.,22.8,False,2,0.07692307692307693
+Selfish drones (PD equilibrium),117,False,failed,Caught in a searchlight.,5.9,False,1,0.13043478260869565
+Selfish drones (PD equilibrium),118,False,failed,Stepped on a mine.,35.0,False,8,0.2158273381294964
+Selfish drones (PD equilibrium),119,True,won,,14.7,True,0,0.41379310344827586
+Selfish drones (PD equilibrium),120,True,won,,14.8,True,0,0.3728813559322034
+Selfish drones (PD equilibrium),121,False,failed,Stepped on a mine.,31.2,True,3,0.6532258064516129
+Selfish drones (PD equilibrium),122,False,failed,Caught in a searchlight.,40.5,True,3,0.4012345679012346
+Selfish drones (PD equilibrium),123,False,failed,Hit by a turret laser.,31.9,False,2,0.4881889763779528
+Selfish drones (PD equilibrium),124,True,won,,19.0,True,0,0.4266666666666667
+Selfish drones (PD equilibrium),125,False,failed,Caught by a patrol drone.,31.5,False,4,0.3412698412698413
+Selfish drones (PD equilibrium),126,False,failed,Caught by a patrol drone.,9.7,False,1,0.15789473684210525
+Selfish drones (PD equilibrium),127,False,failed,Caught in a searchlight.,18.7,False,3,0.44594594594594594
+Selfish drones (PD equilibrium),128,False,failed,Stepped on a mine.,19.5,True,4,0.5256410256410257
+Selfish drones (PD equilibrium),129,False,failed,Caught by a patrol drone.,9.6,False,1,0.5
+Selfish drones (PD equilibrium),130,False,failed,Caught in a searchlight.,14.6,False,1,0.6896551724137931
+Selfish drones (PD equilibrium),131,False,failed,Caught by a patrol drone.,36.9,False,2,0.5034013605442177
+Selfish drones (PD equilibrium),132,True,won,,12.5,True,0,0.8
+Selfish drones (PD equilibrium),133,False,failed,Caught in a searchlight.,13.6,False,2,0.05555555555555555
+Selfish drones (PD equilibrium),134,False,failed,Caught by a patrol drone.,34.1,False,3,0.5882352941176471
+Selfish drones (PD equilibrium),135,False,failed,Hit by a turret laser.,11.1,False,1,0.45454545454545453
+Selfish drones (PD equilibrium),136,True,won,,15.7,True,0,0.6612903225806451
+Selfish drones (PD equilibrium),137,False,failed,Caught by a patrol drone.,9.4,False,1,0.24324324324324326
+Selfish drones (PD equilibrium),138,False,failed,Caught by a patrol drone.,29.1,False,3,0.4224137931034483
+Selfish drones (PD equilibrium),139,False,failed,Caught by a patrol drone.,9.6,False,1,0.39473684210526316
+Selfish drones (PD equilibrium),140,False,failed,Stepped on a mine.,23.5,True,2,0.3118279569892473
+Selfish drones (PD equilibrium),141,True,won,,40.2,True,6,0.34375
+Selfish drones (PD equilibrium),142,False,failed,Caught by a patrol drone.,10.2,False,1,0.4
+Selfish drones (PD equilibrium),143,False,failed,Hit by a turret laser.,24.9,False,3,0.5656565656565656
+Selfish drones (PD equilibrium),144,True,won,,15.4,True,0,0.39344262295081966
+Selfish drones (PD equilibrium),145,True,won,,25.7,True,1,0.4215686274509804
+Selfish drones (PD equilibrium),146,True,won,,12.5,True,0,0.42
+Selfish drones (PD equilibrium),147,True,won,,27.9,True,1,0.5675675675675675
+Selfish drones (PD equilibrium),148,False,failed,Caught in a searchlight.,20.0,False,3,0.2375
+Selfish drones (PD equilibrium),149,True,won,,30.1,True,1,0.44166666666666665

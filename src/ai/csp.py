@@ -161,8 +161,10 @@ def enforce_count_max(csp, assignment, domains, removals):
 
 
 # ---------- backtracking ----------
-def backtracking_search(csp, mrv=True, lcv=True, inference="mac", seed=None, max_assignments=200000):
+def backtracking_search(csp, mrv=True, lcv=True, inference="mac", seed=None, max_assignments=200000, trace=None):
     """inference: None, "fc" (forward checking) or "mac" (AC-3 after every assignment).
+    trace: optional list that receives ("assign", var, value) and ("undo", var) events,
+    so the search can be replayed (the game's briefing screen animates it).
     Returns (assignment or None, stats)."""
     rng = random.Random(seed)
     csp.stats = CSPStats()
@@ -190,6 +192,8 @@ def backtracking_search(csp, mrv=True, lcv=True, inference="mac", seed=None, max
                 continue
             csp.stats.assignments += 1
             assignment[var] = value
+            if trace is not None:
+                trace.append(("assign", var, value))
             removals = [(var, x) for x in domains[var] if x != value]
             domains[var] = [value]
             ok = True
@@ -207,6 +211,8 @@ def backtracking_search(csp, mrv=True, lcv=True, inference="mac", seed=None, max
             restore(removals)
             del assignment[var]
             csp.stats.backtracks += 1
+            if trace is not None:
+                trace.append(("undo", var))
         return None
 
     solution = backtrack({})

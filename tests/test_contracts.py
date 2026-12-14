@@ -18,8 +18,7 @@ pygame.display.set_mode((1, 1))
 
 import level_design as LD  # noqa: E402
 from agents import Commander, PatrolDrone, ReflexTurret, Sensor  # noqa: E402
-from Chain import Chain  # noqa: E402
-from coin import Coin  # noqa: E402
+from entities import Intel, Searchlight, Squad  # noqa: E402
 from minefield import Minefield  # noqa: E402
 
 START = pygame.Rect(1400, 2350, 200, 50)
@@ -66,10 +65,15 @@ def test_safest_route_and_nash_strategy():
 
 
 # ---------- agents ----------
-def test_reflex_turret_rules_and_rope_interface():
-    t = ReflexTurret((500, 500), 30, 5)
+def test_reflex_turret_rules_and_beam():
+    t = ReflexTurret((500, 500), 150)
     assert t.choose_action("Close") == "attack" and t.choose_action("Nearby") == "ambush"
-    assert len(t.points) == len(t.velocities) and hasattr(t, "is_visible")
+    assert t.percept((520, 500)) == "Close" and t.percept((1500, 500)) == "TooFar"
+    for _ in range(200):                     # a squad standing in reach gets tracked and hit
+        t.update((560, 500))
+    squad = Squad((560, 500))
+    assert t.state == "attack" and t.check_collision_with_chain(squad)
+    assert len(t.points) == 6 and t.points[-1] == t.anchor_pos
 
 
 def test_drone_chases_and_catches_a_still_squad():
@@ -93,16 +97,53 @@ def test_commander_belief_follows_the_squad():
 
 
 # ---------- player side ----------
-def test_squad_and_intel_attributes():
-    chain = Chain((1600, 2300), 5, 20, 3.14159 / 4)
-    assert len(chain.joints[0]) == 2
-    coin = Coin((1650, 2300), follow_distance=20)
-    assert hasattr(coin, "position") and coin.collected is False
+def test_squad_follows_the_leader_and_picks_up_intel():
+    squad = Squad((1000, 1000))
+    intel = Intel((1000, 900))
+    for step in range(40):
+        squad.update((1000, 1000 - 3 * step))
+        intel.update(squad)
+    gaps = [pygame.Vector2(a).distance_to(b) for a, b in zip(squad.joints, squad.joints[1:])]
+    assert all(abs(g - Squad.SPACING) < 1e-6 for g in gaps)
+    assert intel.collected
+
+
+def test_searchlight_sweeps_and_catches():
+    light = Searchlight((800, 800))
+    start = pygame.Vector2(light.position)
+    light.update(1.0)
+    assert light.position != start and light.position.distance_to(light.tower) <= light.reach
+    assert light.check_collision(Squad(light.position))
 
 
 def test_minefield_triggers_only_on_a_mine():
     field = Minefield(500, 500, 60)
-    chain = Chain((0, 0), 5, 20, 3.14159 / 4)
-    assert field.update(chain) is False
-    chain.joints[0] = (field.mines[0].x, field.mines[0].y)
-    assert field.update(chain) is True
+    squad = Squad((0, 0))
+    assert field.update(squad) is False
+    squad.joints[0] = (field.mines[0].x, field.mines[0].y)
+    assert field.update(squad) is True
+
+
+# ---------- the whole game, headless ----------
+def test_world_runs_headless_and_stamina_limits_running():
+    from world import RUN_SPEED, WALK_SPEED, World
+    world = World("MEDIUM", seed=3)
+    world.start()
+    leader = world.squad.leader
+    for _ in range(300):                              # sprint north until out of breath
+        target = world.squad.leader + pygame.Vector2(0, -world.max_speed(True))
+        world.step(target, 1 / 60)
+        if world.status != "playing":
+            break
+    assert world.time > 0 and world.noise in ("walk", "run", "still")
+    assert world.stamina < 0.5 or world.status != "playing"
+    if world.status == "playing":
+        assert world.max_speed(True) == (RUN_SPEED if world.stamina > 0.05 else WALK_SPEED)
+
+
+def test_world_variants_build():
+    from world import World
+    for kwargs in ({"tracker": False}, {"chase": "direct"}, {"strategy": "uniform"}, {"strategy": 0},
+                   {"share_alarms": False}):
+        world = World("EASY", seed=5, **kwargs)
+        assert world.drones and world.sensors

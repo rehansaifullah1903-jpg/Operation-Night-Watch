@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+    branches: [main, member1, member2, member3]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    env:
+      SDL_VIDEODRIVER: dummy        # run pygame without a window
+      SDL_AUDIODRIVER: dummy
+      PYGAME_HIDE_SUPPORT_PROMPT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run the tests
+        run: python -m pytest tests -q
+      - name: Smoke-test the headless game (bot plays three missions)
+        run: |
+          python -c "
+          import sys; sys.path.insert(0, 'experiments')
+          import bot
+          for seed in range(3):
+              print(bot.run(seed, 'sneak'))
+          "

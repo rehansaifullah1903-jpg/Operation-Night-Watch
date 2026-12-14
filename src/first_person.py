@@ -14,7 +14,9 @@ import random
 import numpy as np
 import pygame
 
-TEXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "textures")
+import paths
+
+TEXTURES = os.path.join(paths.ASSETS, "textures")
 
 FOV = math.radians(70)
 EYE_HEIGHT = 34
@@ -100,7 +102,7 @@ class FirstPersonView:
             self.heading = math.atan2(d.y, d.x)
 
     # ---------- controls ----------
-    def move_target(self, chain, mouse_dx):
+    def move_target(self, chain, mouse_dx, can_run=True):
         """Returns the world point the commando's head moves to this frame."""
         self.heading = (self.heading + mouse_dx * TURN_SENSITIVITY) % (2 * math.pi)
         keys = pygame.key.get_pressed()
@@ -117,7 +119,8 @@ class FirstPersonView:
             move -= right
         head = pygame.Vector2(chain.joints[0])
         if move.length() > 0:
-            speed = RUN_SPEED if keys[pygame.K_LSHIFT] or keys[pygame.K_RSHIFT] else WALK_SPEED
+            running = (keys[pygame.K_LSHIFT] or keys[pygame.K_RSHIFT]) and can_run
+            speed = RUN_SPEED if running else WALK_SPEED
             head += move.normalize() * speed
             self.bob += 0.25 if speed == WALK_SPEED else 0.4
         head.x = min(max(head.x, 10), self.world_w - 10)
@@ -306,8 +309,9 @@ class FirstPersonView:
 
     def _queue_searchlight(self, items, light):
         poly, depth = self._ground_polygon(light.current_points)
-        tower_bottom = self.project(light.position, 0)
-        tower_top = self.project(light.position, 160)
+        tower = getattr(light, "tower", light.position)
+        tower_bottom = self.project(tower, 0)
+        tower_top = self.project(tower, 160)
         if not (poly or tower_bottom):
             return
 
@@ -320,13 +324,17 @@ class FirstPersonView:
                     surf = pygame.Surface((w, h), pygame.SRCALPHA)
                     pygame.draw.polygon(surf, (255, 225, 110, 110), [(x - left, y - top) for x, y in poly])
                     screen.blit(surf, (left, top))
+            pool = self.project(light.position, 0)
             if tower_bottom and tower_top:
-                # beam from the tower lamp down to the pool of light
-                beam = pygame.Surface((self.w, self.h), pygame.SRCALPHA)
-                spread = max(2, self._scale(tower_bottom[2], 30))
-                pygame.draw.polygon(beam, (255, 235, 150, 40), [tower_top[:2],
-                                    (tower_bottom[0] - spread, tower_bottom[1]), (tower_bottom[0] + spread, tower_bottom[1])])
-                screen.blit(beam, (0, 0))
+                # the tower, and a beam from its lamp down to the moving pool of light
+                width = max(1, int(self._scale(tower_bottom[2], 5)))
+                pygame.draw.line(screen, (70, 76, 84), tower_bottom[:2], tower_top[:2], width)
+                if pool:
+                    beam = pygame.Surface((self.w, self.h), pygame.SRCALPHA)
+                    spread = max(2, self._scale(pool[2], 40))
+                    pygame.draw.polygon(beam, (255, 235, 150, 40), [tower_top[:2],
+                                        (pool[0] - spread, pool[1]), (pool[0] + spread, pool[1])])
+                    screen.blit(beam, (0, 0))
                 pygame.draw.circle(screen, (255, 250, 220), tower_top[:2], max(2, int(self._scale(tower_top[2], 6))))
         depth = depth if poly else tower_bottom[2]
         items.append((depth, draw))
@@ -380,7 +388,7 @@ class FirstPersonView:
             return
 
         def draw(screen):
-            size = max(3, self._scale(p[2], 26))
+            size = min(140, max(3, self._scale(p[2], 26)))
             if g:
                 cone = pygame.Surface((self.w, self.h), pygame.SRCALPHA)
                 pygame.draw.polygon(cone, (80, 200, 255, 35), [p[:2], (g[0] - size, g[1]), (g[0] + size, g[1])])
@@ -403,12 +411,12 @@ class FirstPersonView:
             return
 
         def draw(screen):
-            width = max(1, int(self._scale(bottom[2], 3)))
+            width = min(8, max(1, int(self._scale(bottom[2], 3))))
             pygame.draw.line(screen, (80, 86, 94), bottom[:2], top[:2], width)
             color = self.SENSOR_COLORS.get(sensor.channel, (200, 200, 200))
             if not sensor.flash:
                 color = tuple(c // 3 for c in color)
-            pygame.draw.circle(screen, color, top[:2], max(2, int(self._scale(top[2], 4 if sensor.flash else 3))))
+            pygame.draw.circle(screen, color, top[:2], min(9, max(2, int(self._scale(top[2], 4 if sensor.flash else 3)))))
         items.append((bottom[2], draw))
 
     def _queue_intel(self, items, intel):

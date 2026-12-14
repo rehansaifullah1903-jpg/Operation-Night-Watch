@@ -10,7 +10,9 @@ import os
 import numpy as np
 import pygame
 
-ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "ui", "crosshairs")
+import paths
+
+ASSETS = os.path.join(paths.ASSETS, "ui", "crosshairs")
 
 PANEL = (12, 16, 22, 190)
 TEXT = (232, 236, 240)
@@ -76,7 +78,7 @@ class HUD:
         screen.blit(self.cursor, self.cursor.get_rect(center=pos))
 
     # ---------- detection (bottom left) ----------
-    def draw_detection(self, screen, awareness, noise="still"):
+    def draw_detection(self, screen, awareness, noise="still", stamina=1.0):
         """awareness = the commander's belief mass on your area: P(it knows roughly where you are)."""
         level = max(0.0, min(1.0, awareness))
         rect = pygame.Rect(12, self.h - 62, 250, 50)
@@ -91,10 +93,14 @@ class HUD:
         noise_color = {"still": ACCENT, "walk": WARN, "run": DANGER}[noise]
         tag = _font(11, True).render(noise.upper(), True, noise_color)
         screen.blit(tag, (rect.right - tag.get_width() - 12, rect.y + 11))
-        bar = pygame.Rect(rect.x + 12, rect.y + 32, rect.w - 24, 8)
+        bar = pygame.Rect(rect.x + 12, rect.y + 30, rect.w - 24, 7)
         pygame.draw.rect(screen, (40, 46, 54), bar, border_radius=4)
         if level > 0:
             pygame.draw.rect(screen, color, (bar.x, bar.y, max(4, int(bar.w * level)), bar.h), border_radius=4)
+        sprint = pygame.Rect(rect.x + 12, rect.y + 40, rect.w - 24, 4)       # stamina for running
+        pygame.draw.rect(screen, (40, 46, 54), sprint, border_radius=2)
+        pygame.draw.rect(screen, (120, 190, 255) if stamina > 0.05 else DANGER,
+                         (sprint.x, sprint.y, max(2, int(sprint.w * stamina)), sprint.h), border_radius=2)
 
     def draw_vignette(self, screen, level):
         level = max(0.0, min(1.0, level))
@@ -126,9 +132,9 @@ class HUD:
 
     # ---------- view and controls (bottom right) ----------
     def draw_controls(self, screen, first_person):
-        lines = (["FIRST PERSON", "WASD move  Shift run  Mouse look", "V 3rd person  M map  G game  I AI"]
+        lines = (["FIRST PERSON", "WASD move  Shift run  Mouse look", "V 3rd  M map  G game  T think  I AI"]
                  if first_person else
-                 ["THIRD PERSON", "Mouse steers (slow = quiet)", "V 1st  M map  P route  B belief  G  I"])
+                 ["THIRD PERSON", "Mouse steers (near = quiet walk)", "V 1st  M  P route  B belief  G  T  I"])
         rect = pygame.Rect(self.w - 252, self.h - 70, 240, 58)
         _panel(screen, rect)
         screen.blit(_font(12, True).render(lines[0], True, ACCENT), (rect.x + 12, rect.y + 8))
@@ -248,11 +254,125 @@ class HUD:
         screen.blit(_font(11).render("of steps the enemy", True, MUTED), (area.right + 8, area.bottom - 32))
         screen.blit(_font(11).render("placed within 1 cell", True, MUTED), (area.right + 8, area.bottom - 18))
 
+    # ---------- demo mode ----------
+    def draw_minimax_tree(self, screen, stats):
+        """T key during a chase: the drone's last alpha-beta decision as a small tree.
+        Root = the drone's move (MAX); one child per move with its backed-up value and
+        how many nodes its subtree needed. The chosen move is highlighted."""
+        if not stats or not stats.root:
+            return
+        names = {(0, 0): "stay", (1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}
+        rect = pygame.Rect(self.w - 262, 160, 250, 150)
+        _panel(screen, rect)
+        screen.blit(_font(12, True).render("DRONE MINIMAX (alpha-beta, depth 4)", True, ACCENT), (rect.x + 10, rect.y + 8))
+        root = (rect.centerx, rect.y + 40)
+        pygame.draw.circle(screen, WARN, root, 9)
+        screen.blit(_font(10, True).render("MAX", True, (20, 20, 20)), (root[0] - 10, root[1] - 6))
+        best = max(stats.root, key=lambda r: r[1])
+        n = len(stats.root)
+        for i, (move, value, nodes) in enumerate(stats.root):
+            x = rect.x + 25 + i * (rect.w - 50) / max(1, n - 1)
+            y = rect.y + 92
+            chosen = (move, value, nodes) == best
+            pygame.draw.line(screen, ACCENT if chosen else (80, 90, 100), root, (x, y - 9), 3 if chosen else 1)
+            pygame.draw.circle(screen, ACCENT if chosen else (60, 70, 80), (x, y), 9)
+            label = "+" if value >= 100 else f"{value:.0f}"
+            t = _font(10, True).render(label, True, (15, 15, 15) if chosen else TEXT)
+            screen.blit(t, t.get_rect(center=(x, y)))
+            screen.blit(_font(10).render(names.get(move, str(move)), True, MUTED), (x - 13, y + 12))
+            screen.blit(_font(9).render(f"{nodes}n", True, (110, 120, 130)), (x - 8, y + 24))
+        foot = f"{stats.nodes} nodes searched, {stats.cutoffs} cut-offs"
+        screen.blit(_font(11).render(foot, True, MUTED), (rect.x + 10, rect.bottom - 18))
+
+    def draw_briefing(self, screen, plan, t, LD):
+        """Before each mission: replay how the commander built this level."""
+        screen.fill((10, 13, 18))
+        screen.blit(_font(22, True).render("COMMANDER'S BRIEFING", True, TEXT), (24, 18))
+        screen.blit(_font(13).render(f"{plan.difficulty.title()} - how the enemy designed this base. "
+                                     "Any key to deploy.", True, MUTED), (24, 48))
+        icons = {"turret": ((230, 70, 60), "T"), "mines": ((210, 120, 60), "M"),
+                 "searchlight": ((240, 210, 90), "L"), "drone_post": ((90, 190, 255), "D")}
+        # 1. LP budget
+        box = pygame.Rect(24, 84, 230, 200)
+        _panel(screen, box)
+        screen.blit(_font(12, True).render("1  LINEAR PROGRAM (Simplex)", True, ACCENT), (box.x + 10, box.y + 8))
+        grow = min(1.0, t / 1.2)
+        top = max(plan.counts.values()) or 1
+        for i, (kind, n) in enumerate(plan.counts.items()):
+            y = box.y + 36 + i * 34
+            screen.blit(_font(12).render(kind.replace("_", " "), True, TEXT), (box.x + 10, y))
+            width = int((box.w - 110) * n / top * grow)
+            pygame.draw.rect(screen, icons[kind][0], (box.x + 92, y + 2, max(2, width), 14), border_radius=3)
+            screen.blit(_font(12, True).render(str(n), True, TEXT), (box.x + 98 + width, y))
+        screen.blit(_font(11).render(f"threat {plan.budget_lp.objective:.1f} in {plan.budget_lp.iterations} pivots",
+                                     True, MUTED), (box.x + 10, box.bottom - 24))
+        # 2. CSP placement, replayed from the solver's trace
+        S = 36
+        grid = pygame.Rect(276, 84, 8 * S + 20, 6 * S + 46)
+        _panel(screen, grid)
+        trace = plan.csp_trace or []
+        shown = int(max(0.0, t - 0.8) * 40)                   # 40 solver steps per second
+        assign, last_undo = {}, None
+        for event in trace[:shown]:
+            if event[0] == "assign":
+                assign[event[1]] = event[2]
+            else:
+                assign.pop(event[1], None)
+                last_undo = event[1]
+        done = shown >= len(trace)
+        title = "2  CSP: MRV + AC-3" + ("" if done else f"   step {min(shown, len(trace))}/{len(trace)}")
+        screen.blit(_font(12, True).render(title, True, ACCENT), (grid.x + 10, grid.y + 8))
+        for (sc, sr) in [(c, r) for r in range(LD.SECTOR_ROWS) for c in range(LD.SECTOR_COLS)]:
+            cell = pygame.Rect(grid.x + 10 + sc * S, grid.y + 32 + sr * S, S - 4, S - 4)
+            value = assign.get((sc, sr))
+            if done and value is None:
+                value = plan.sectors.get((sc, sr))
+            channel_shade = {"A": (40, 26, 30), "B": (24, 34, 46), "C": (44, 40, 24), "D": (34, 28, 48)}
+            base = channel_shade.get(plan.channels.get((sc, sr)), (30, 36, 44)) if t > 3.0 + len(trace) / 40 \
+                else (30, 36, 44)
+            pygame.draw.rect(screen, base, cell, border_radius=4)
+            if (sc, sr) == plan.start_sector:
+                screen.blit(_font(11, True).render("IN", True, ACCENT), (cell.x + 9, cell.y + 9))
+            elif (sc, sr) == plan.end_sector:
+                screen.blit(_font(14, True).render("H", True, WARN), (cell.x + 10, cell.y + 7))
+            elif value in icons:
+                color, letter = icons[value]
+                pygame.draw.circle(screen, color, cell.center, 12)
+                txt = _font(13, True).render(letter, True, (15, 15, 15))
+                screen.blit(txt, txt.get_rect(center=cell.center))
+            if not done and (sc, sr) == last_undo:
+                pygame.draw.rect(screen, DANGER, cell, 2, border_radius=4)        # a backtrack
+        legend = "T turret  M mines  L light  D drone   |   tint = alarm channel"
+        screen.blit(_font(10).render(legend, True, MUTED), (grid.x + 10, grid.bottom - 14))
+        stats = plan.csp_stats
+        for i, line in enumerate((f"CSP: {stats.assignments} assignments,", f"{stats.backtracks} backtracks, {stats.pruned} pruned")):
+            screen.blit(_font(11).render(line, True, MUTED), (24, 296 + i * 16))
+        # 3. Game theory
+        box = pygame.Rect(24, 362, 752, 172)
+        _panel(screen, box)
+        screen.blit(_font(12, True).render("3  CORRIDOR GAME: Nash mixed strategy (solved with Simplex), then one draw",
+                                           True, ACCENT), (box.x + 10, box.y + 8))
+        if t > 1.5 + len(trace) / 40:
+            strategy = plan.equilibrium.row_strategy
+            for i, name in enumerate(LD.COMMANDER_ACTIONS):
+                y = box.y + 36 + i * 30
+                chosen = i == plan.commander_choice and t > 2.5 + len(trace) / 40
+                screen.blit(_font(13, chosen).render(name, True, WARN if chosen else TEXT), (box.x + 14, y))
+                w = int(420 * strategy[i])
+                pygame.draw.rect(screen, WARN if chosen else (70, 120, 200), (box.x + 170, y + 2, max(2, w), 16),
+                                 border_radius=3)
+                screen.blit(_font(12).render(f"{strategy[i]:.2f}", True, TEXT), (box.x + 176 + w, y + 1))
+            screen.blit(_font(11).render(f"Guaranteed P(detection) = {plan.equilibrium.value:.2f}. "
+                                         "No pure saddle point, so the commander randomises.", True, MUTED),
+                        (box.x + 14, box.bottom - 24))
+        hint = _font(14, True).render("Press any key to deploy", True, ACCENT if int(t * 2) % 2 else TEXT)
+        screen.blit(hint, hint.get_rect(center=(self.w // 2, self.h - 34)))
+
     # ---------- AI overlays ----------
     def draw_game_theory(self, screen, plan, actions, corridors):
         """G key: the corridor game. Rows = commander actions, columns = your corridor,
         entries = P(detection). Bottom: the commander's Nash mixed strategy."""
-        rect = pygame.Rect(0, 0, 470, 210)
+        rect = pygame.Rect(0, 0, 470, 268)
         rect.center = (self.w // 2, self.h // 2)
         _panel(screen, rect)
         screen.blit(_font(13, True).render("CORRIDOR GAME  (zero-sum, solved with Simplex)", True, ACCENT), (rect.x + 14, rect.y + 10))
@@ -270,7 +390,16 @@ class HUD:
             screen.blit(_font(12, True).render(f"{strategy[i]:.2f}", True, ACCENT), (x0 + len(corridors) * cw + 4, y))
         foot = f"Value of the game: P(detect) = {plan.equilibrium.value:.2f}   Your best reply: " \
                f"{corridors[max(range(len(corridors)), key=lambda j: -sum(strategy[i] * plan.payoff[i][j] for i in range(len(actions))))]}"
-        screen.blit(_font(12).render(foot, True, MUTED), (rect.x + 14, rect.bottom - 26))
+        screen.blit(_font(12).render(foot, True, MUTED), (rect.x + 14, rect.y + 172))
+        if plan.sequential:
+            value, (corridor, response) = plan.sequential
+            seq = f"If you had to commit first (backward induction): best {corridor}, " \
+                  f"commander answers {response}, P(detect) = {value:.2f}"
+            screen.blit(_font(11).render(seq, True, MUTED), (rect.x + 14, rect.y + 194))
+        screen.blit(_font(11).render("Drone alarm dilemma: Keep is each drone's dominant strategy (Nash = Keep, Keep),",
+                                     True, MUTED), (rect.x + 14, rect.y + 220))
+        screen.blit(_font(11).render("but Share, Share is better for both, so the commander orders drones to share.",
+                                     True, MUTED), (rect.x + 14, rect.y + 238))
 
     def draw_ai_panel(self, screen, lines):
         """I key: live numbers from every algorithm."""

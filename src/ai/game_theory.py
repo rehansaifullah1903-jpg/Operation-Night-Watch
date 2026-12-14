@@ -91,3 +91,81 @@ def _normalise(p):
     p = [max(0.0, v) for v in p]
     s = sum(p) or 1.0
     return [v / s for v in p]
+
+
+# =====================================================================
+# Non-zero-sum games: dominant strategies, pure Nash equilibria, Prisoner's Dilemma
+# =====================================================================
+class BimatrixGame:
+    """Two players, each with its own payoff: row[i][j] for the row player, col[i][j] for the column player."""
+
+    def __init__(self, row_actions, col_actions, row_payoff, col_payoff):
+        self.row_actions, self.col_actions = list(row_actions), list(col_actions)
+        self.row, self.col = row_payoff, col_payoff
+
+    def dominant_strategy(self, player):
+        """Index of a strictly dominant strategy for 'row' or 'col', else None."""
+        if player == "row":
+            n, m, pay = len(self.row_actions), len(self.col_actions), lambda i, j: self.row[i][j]
+        else:
+            n, m, pay = len(self.col_actions), len(self.row_actions), lambda i, j: self.col[j][i]
+        for i in range(n):
+            if all(all(pay(i, j) > pay(k, j) for j in range(m)) for k in range(n) if k != i):
+                return i
+        return None
+
+    def pure_nash_equilibria(self):
+        """Cells where neither player gains by changing only its own action."""
+        eq = []
+        for i in range(len(self.row_actions)):
+            for j in range(len(self.col_actions)):
+                row_best = all(self.row[i][j] >= self.row[k][j] for k in range(len(self.row_actions)))
+                col_best = all(self.col[i][j] >= self.col[i][k] for k in range(len(self.col_actions)))
+                if row_best and col_best:
+                    eq.append((i, j))
+        return eq
+
+    def pareto_dominated(self, cell):
+        i, j = cell
+        return any(self.row[a][b] >= self.row[i][j] and self.col[a][b] >= self.col[i][j] and
+                   (self.row[a][b], self.col[a][b]) != (self.row[i][j], self.col[i][j])
+                   for a in range(len(self.row_actions)) for b in range(len(self.col_actions)))
+
+
+def drone_alarm_dilemma(temptation=5, reward=3, punishment=1, sucker=0):
+    """Two drones see the squad. Each may Share the sighting (the team is more likely to catch
+    it) or Keep it (hoping to make the catch itself and get the credit). Sharing alone gives
+    the other drone the credit. T > R > P > S makes it a Prisoner's Dilemma: Keep is dominant,
+    yet both sharing is better for both. That is why the commander orders drones to share."""
+    actions = ["Share", "Keep"]
+    row = [[reward, sucker], [temptation, punishment]]
+    col = [[reward, temptation], [sucker, punishment]]
+    return BimatrixGame(actions, actions, row, col)
+
+
+# =====================================================================
+# Sequential games: backward induction
+# =====================================================================
+def backward_induction(node):
+    """node = {"player": p, "moves": {action: child}} or a leaf {"payoff": (p0, p1, ...)}.
+    Returns (payoff vector, plan) where plan lists the chosen action at every decision node
+    on the equilibrium path (subgame-perfect equilibrium)."""
+    if "payoff" in node:
+        return node["payoff"], []
+    best, best_plan, best_action = None, None, None
+    for action, child in node["moves"].items():
+        payoff, plan = backward_induction(child)
+        if best is None or payoff[node["player"]] > best[node["player"]]:
+            best, best_plan, best_action = payoff, plan, action
+    return best, [best_action] + best_plan
+
+
+def corridor_sequential(payoff, commander_actions, corridors):
+    """The corridor game when the squad must commit first and the commander sees its choice.
+    Player 0 = squad (wants low detection), player 1 = commander (wants high detection)."""
+    tree = {"player": 0, "moves": {
+        corridors[j]: {"player": 1, "moves": {
+            commander_actions[i]: {"payoff": (-payoff[i][j], payoff[i][j])} for i in range(len(commander_actions))}}
+        for j in range(len(corridors))}}
+    (squad, commander), plan = backward_induction(tree)
+    return commander, plan

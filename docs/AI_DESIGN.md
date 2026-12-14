@@ -26,7 +26,7 @@ The game has one of each agent design from the course (`src/agents.py`):
 
 | Agent | Type | Percepts | How it decides |
 |---|---|---|---|
-| **Turret** (`ReflexTurret`) | Simple reflex | Distance to the squad right now | Fixed condition–action rules: *Close → attack, Nearby → ambush, otherwise → stalk*. No memory, no learning. |
+| **Turret** (`ReflexTurret`) | Simple reflex | Distance to the squad right now | Fixed condition–action rules for a laser turret: *Close (within 55% of reach) → attack: swing fast, full beam; Nearby → ambush: track slowly, 60% beam; otherwise → stalk: sweep a short beam in a circle*. No memory, no learning. The beam is deadly in every mode. |
 | **Drone** (`PatrolDrone`) | Goal-based | Its own camera (range 200 px; a still squad is only seen within 120 px) and orders from the commander | Keeps a goal (patrol point, a suspected position, or the squad) and plans to reach it: A* to travel, minimax to chase. |
 | **Commander** (`Commander`) | Utility-based | Noisy motion-sensor readings only: it never sees the squad | Keeps a belief state (HMM). It dispatches a drone only if *P(squad near the peak) × 10 − dispatch cost − travel cost − 2.5 × drones already hunting > 0*, otherwise it does nothing (utility 0). It acts only on sensor evidence, with a 3 s cooldown. |
 
@@ -68,7 +68,11 @@ A* finds the same optimal route as UCS while expanding about **15× fewer nodes*
 
 At the game's depth, pruning plus ordering searches **8× fewer nodes**, and the gap grows with depth. That is what lets several drones re-plan every 8 frames without slowing the game.
 
-**Balance note:** with the drone at 2.5 px/frame and a walking squad at 3.2, an alert player can outrun a chase. The real danger is being cornered between drones.
+**Balance note:** a chasing drone flies at 2.6 px/frame. A walking squad (3.2) can just outpace it, and a running one (6.0) easily, but running only lasts about 4 seconds of stamina. The real danger is being cornered between drones.
+
+**Demo mode.** Press **T** during a chase to see the drone's last decision as a small tree: one branch per move, with its backed-up value and the nodes its subtree needed. The chosen move is highlighted.
+
+**Ablation result** (section 9): against our bot, minimax chasing was no better than flying straight at the squad (bot win rate 39% vs 37%, intervals overlap). On an open grid, closing the Manhattan distance already is the optimal pursuit, so the result is expected. Minimax would pay off with obstacles that force detours, which is a natural next step.
 
 ## 4. Game theory
 
@@ -92,12 +96,18 @@ The module computes maximin / minimax values, looks for a pure saddle point, run
 
 No level had a pure saddle point (0 of 20), so a predictable commander can always be exploited. The mixed strategy beats every pure one, which is why the commander randomises.
 
+**Prisoner's Dilemma** (`BimatrixGame`, `drone_alarm_dilemma`). When a drone spots the squad it can **Share** the sighting (the team is more likely to catch the squad) or **Keep** it (hoping to make the catch itself). The payoffs are temptation 5 > reward 3 > punishment 1 > sucker 0. **Keep** is each drone's strictly dominant strategy, and (Keep, Keep) is the only pure Nash equilibrium. Yet it is Pareto-dominated by (Share, Share). That is why the commander, a central utility-based agent, orders drones to share. In the ablation study, selfish drones gave the bot 43% wins against 39% for sharing drones: the same direction, but the intervals overlap.
+
+**Sequential game** (`backward_induction`, `corridor_sequential`). If the squad had to commit to a corridor first and the commander could see it, backward induction gives the subgame-perfect outcome. The commander best-responds, and the squad picks the corridor whose best response hurts least. The squad's detection probability can then only go up compared with the simultaneous Nash value, which is the **value of secrecy**. Press **G** in game to see both numbers.
+
+**The ablation study's game-theory surprise** (section 9): against our bot, the commander playing a *fixed* "Reinforce Centre" beat the Nash mix (29% bot wins vs 39%). The bot always takes the UCS route, which mostly uses the centre, so a fixed strategy exploits a predictable opponent. Nash is a *guarantee* against an opponent who adapts, not the best response to a predictable one. That's exactly the course's point about mixed strategies.
+
 ## 5. Linear programming: the Simplex method
 
 `src/ai/lp.py`: tableau Simplex for *maximise c·x subject to Ax ≤ b, x ≥ 0*, using Bland's rule to avoid cycling. It returns the solution, the objective, **dual values (shadow prices)** and the slack in each constraint. It is used twice:
 
 1. **Defence budget** (`level_design.plan_budget`). The commander maximises total threat (turret 6, mines 4, searchlight 3.2, drone post 7.5 per unit), subject to:
-   - a budget, with costs 4 / 2.5 / 2 / 5 (budget 50 / 70 / 92 by difficulty),
+   - a budget, with costs 4 / 2.5 / 2 / 5 (budget 36 / 70 / 92 by difficulty),
    - stock limits,
    - heavy defences (turrets + mines) ≤ 25% of sectors, because they may not touch,
    - all defences ≤ 70% of sectors.
@@ -109,7 +119,7 @@ No level had a pure saddle point (0 of 20), so a predictable commander can alway
 
 | Difficulty | Optimal threat | Pivots | Placed (turret / mines / searchlight / drone post) | Binding constraints (shadow price) |
 |---|---|---|---|---|
-| Easy | 78.1 | 5 | 1 / 6 / 8 / 3 | Budget (1.5), mines stock (0.25), searchlight stock (0.2) |
+| Easy | 57.1 | 5 | 0 / 6 / 8 / 1 | Budget (1.5), mines stock (0.25), searchlight stock (0.2) |
 | Medium | 108.1 | 6 | 5 / 6 / 8 / 3 | Budget (1.5), mines stock, searchlight stock |
 | Hard | 127.1 | 4 | 10 / 1 / 8 / 5 | Drone stock (7.5), heavy cap (4.0), searchlight stock (3.2), turret stock (2.0) |
 
@@ -181,11 +191,65 @@ where loudness is 0.12 if the squad is still, 0.55 walking and 0.9 running. The 
 
 The textbook umbrella example gives P(rain) = 0.818 and then 0.883, and the Viterbi path rain, rain, dry, rain, rain, both as in Russell & Norvig. Both are in the tests.
 
-## 8. Playtesting with a bot
+**Particle filter vs the exact HMM** (`ai/particle_filter.py`, `particle_filter_vs_hmm.py`). The same sensor readings run through the exact grid filter and through particle filters of different sizes, with systematic resampling:
 
-`autoplay` (run during development) drives the real game loop headless. The bot follows the UCS route at a fixed pace and only knows to back away from a chasing drone. Before the balance fixes it lost every mission within 4 seconds, which uncovered three real bugs:
+| Method | Mean tracking error | Time per step |
+|---|---|---|
+| Exact HMM (1,200 cells) | **4.3 cells** | **0.011 ms** |
+| Particle filter, 50 particles | 10.3 cells | 0.020 ms |
+| Particle filter, 200 | 8.2 cells | 0.024 ms |
+| Particle filter, 1,000 | 4.9 cells | 0.053 ms |
+| Particle filter, 5,000 | 5.0 cells | 0.203 ms |
+
+On a state space this small, the exact filter (vectorised with numpy) is both faster and more accurate. Particle filters approach it from about 1,000 particles but cost more. They only pay off when the state space is too big to enumerate (continuous positions, several targets).
+
+## 8. Playtesting and stealth balance
+
+`experiments/bot.py` plays `World` headless (no window), so a mission takes about 0.1 s. The bot:
+- follows the UCS route and detours for the intel;
+- backs away from a chasing drone, sprinting if it has stamina;
+- plays in one of three styles: **sneak** (walk, and freeze while a patrolling drone is close but hasn't seen it), **walk**, or **run** (sprint whenever it has stamina).
+
+Early playtests found real bugs:
 - the commander acted on its prior;
-- drones could spot a squad that was standing still;
-- drawing the squad moved it backwards and slowed it by a third.
+- drones spotted a squad that was standing still;
+- drawing the squad moved it backwards;
+- running beat sneaking (issue #20).
 
-After the fixes, the bot wins some Medium missions in 38–73 s, and its deaths are spread across drones, mines, lasers and searchlights. A human who creeps, picks corridors and watches the belief map (**B**) does better than a bot that does none of that.
+The fix for the last one:
+- **Stamina:** about 4 seconds of sprint.
+- **Spotting range:** drones see a running squad from 300 px, a walking one from 200 px and a still one from 120 px.
+- **Alarm channels:** when two sensors on the same alarm channel fire together, idle drones on that channel within 650 px go to look.
+
+**Results** (`balance_check.py`, 100 Medium levels per style, 95% Wilson intervals):
+
+| Style | Bot wins | 95% CI |
+|---|---|---|
+| Sneak | 38% | 29–48% |
+| Walk | 33% | 25–43% |
+| Run | **10%** | 6–17% |
+
+Running is now clearly the worst strategy. Sneaking edges out walking, but the intervals overlap.
+
+**Difficulty** also changes drone quality, not only the LP's budget. Drones are 0.8× as fast and sharp-eyed on Easy and 1.12× / 1.15× on Hard, and Easy sends one reinforcement drone instead of two. Measured with the sneaking bot over 40 levels each: **Easy 70%, Medium 45%, Hard 22%** wins. A first version without this scaling made Easy (20%) harder than Medium, because the drones were identical.
+
+## 9. Ablation study: what each AI component is worth
+
+`ablation_study.py` plays the same 150 Medium levels with the sneaking bot against the full enemy and against versions with one component removed or replaced. If removing a component raises the bot's win rate, that component made the enemy stronger.
+
+| Enemy variant | Bot wins | 95% CI | Reading |
+|---|---|---|---|
+| **Full enemy** | **39%** | 32–47% | baseline |
+| No HMM tracker (drones sent to the raw alarm) | 51% | 43–59% | **the tracker matters most: +12 points for the bot without it** |
+| Uniform random strategy instead of Nash | 45% | 38–53% | the Nash mix is somewhat stronger (overlapping) |
+| Selfish drones (PD equilibrium, no sharing) | 43% | 35–51% | sharing helps a little (overlapping) |
+| Direct chase instead of minimax | 37% | 29–45% | no difference on an open grid (see section 3) |
+| Fixed strategy: always reinforce Centre | 29% | 22–36% | stronger, but only because this bot is predictable (see section 4) |
+
+The honest summary: probabilistic tracking is the component that clearly makes the enemy stronger. Game-theoretic randomisation and drone cooperation point the same way, and more levels would be needed to separate them. Minimax doesn't help in open terrain. A fixed strategy shows why Nash is about guarantees, not about beating one particular opponent.
+
+## 10. Demo mode
+
+- **Commander's briefing** (before every mission): replays how this level was built, from the solver's own trace. It shows the LP's budget bars, the CSP filling the 8 × 6 sector grid step by step (backtracks flash red), the alarm-channel colouring, and the Nash strategy with the drawn action highlighted.
+- **T, think mode:** each drone's A* explored cells and planned path, plus the minimax tree of a chasing drone.
+- **B** belief map, **G** game theory, **I** live statistics, **P** UCS route.

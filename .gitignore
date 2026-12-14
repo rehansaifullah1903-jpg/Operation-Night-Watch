@@ -10,3 +10,6 @@ venv/
 # Secrets and OS files
 .env
 .DS_Store
+
+# packaged app builds
+builds/

@@ -1,7 +1,7 @@
 # Member 1 — Muhammad Rehan: Search, CSPs and Linear Programming (+ repo lead)
 
 **Branch:** `member1`
-**You own:** `src/ai/search.py`, `src/ai/csp.py`, `src/ai/lp.py`, `src/level_design.py`, `src/main.py`
+**You own:** `src/ai/search.py`, `src/ai/csp.py`, `src/ai/lp.py`, `src/level_design.py`, `src/world.py`, `src/main.py`, `src/hud.py`, `src/first_person.py`
 **Course topics:** Problem Solving by Search; Constraint Satisfaction Problems and backtracking; Linear Programming
 **Your experiments:** `search_comparison.py`, `csp_heuristics.py`, `lp_budget.py` (+ `ga_baseline.py` for comparison)
 **Your report section:** `docs/report/member1-search-csp-lp.md`

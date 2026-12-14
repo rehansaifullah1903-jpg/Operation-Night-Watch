@@ -20,6 +20,7 @@ INF = float("inf")
 class SearchStats:
     nodes: int = 0
     cutoffs: int = 0
+    root: list = None       # alpha-beta: (move, value, nodes in its subtree) for each root move
 
 
 def minimax_decision(game, state, depth):
@@ -73,9 +74,12 @@ def alphabeta_decision(game, state, depth):
         return v
 
     stats.nodes += 1
+    stats.root = []
     best, alpha = None, -INF
     for a in game.ordered_actions(state):
+        before = stats.nodes
         v = min_value(game.result(state, a), depth - 1, alpha, INF)
+        stats.root.append((a, v, stats.nodes - before))
         if best is None or v > alpha:
             best, alpha = a, v
     return best, stats

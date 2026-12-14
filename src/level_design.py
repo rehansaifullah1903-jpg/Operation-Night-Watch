@@ -32,7 +32,7 @@ COMMANDER_ACTIONS = ["Reinforce West", "Reinforce Centre", "Reinforce East", "Sp
 THREAT = {"turret": 6.0, "mines": 4.0, "searchlight": 3.2, "drone_post": 7.5}
 COST = {"turret": 4.0, "mines": 2.5, "searchlight": 2.0, "drone_post": 5.0}
 STOCK = {"turret": 10, "mines": 6, "searchlight": 8, "drone_post": 5}
-BUDGET = {"EASY": 50.0, "MEDIUM": 70.0, "HARD": 92.0}
+BUDGET = {"EASY": 36.0, "MEDIUM": 70.0, "HARD": 92.0}
 
 
 @dataclass
@@ -44,6 +44,7 @@ class LevelPlan:
     counts: dict                        # defence -> number of sectors
     sectors: dict                       # (sc, sr) -> defence
     csp_stats: object
+    csp_trace: list                     # ("assign", sector, value) / ("undo", sector) events, for the briefing
     channels: dict                      # (sc, sr) -> alarm channel
     channel_stats: object
     danger: dict                        # fine cell -> extra path cost
@@ -56,6 +57,7 @@ class LevelPlan:
     commander_choice: int               # index into COMMANDER_ACTIONS
     rng_seed: int
     notes: list = field(default_factory=list)
+    sequential: tuple = None            # (P(detection), plan) if the squad had to commit first
 
 
 # ---------- geometry helpers ----------
@@ -115,7 +117,8 @@ def plan_budget(difficulty, free_sectors):
 
 
 # ---------- 2. CSP: placing defences in sectors ----------
-def plan_sectors(counts, start_sector, end_sector, seed, mrv=True, lcv=False, inference="mac", max_assignments=20000):
+def plan_sectors(counts, start_sector, end_sector, seed, mrv=True, lcv=False, inference="mac", max_assignments=20000,
+                 trace=None):
     """MRV + AC-3. LCV is off here: it prefers 'empty' (the value that rules out the least), which
     fights the count constraints and caused late failures (see experiments/csp_heuristics.py)."""
     variables = [(c, r) for r in range(SECTOR_ROWS) for c in range(SECTOR_COLS)]
@@ -142,7 +145,7 @@ def plan_sectors(counts, start_sector, end_sector, seed, mrv=True, lcv=False, in
     problem = csp_mod.CSP(variables, {s: list(DEFENCES) for s in variables}, neighbors, binary,
                           count_limits=limits, global_check=solvable, unary=unary)
     return csp_mod.backtracking_search(problem, mrv=mrv, lcv=lcv, inference=inference, seed=seed,
-                                       max_assignments=max_assignments)
+                                       max_assignments=max_assignments, trace=trace)
 
 
 # ---------- 3. CSP: alarm channels (map colouring) ----------
@@ -174,7 +177,7 @@ def danger_map(sectors, turret_specs, mine_specs, light_specs, drone_posts=()):
     for x, y, radius in mine_specs:
         add(x, y, radius + 40, 25.0)
     for x, y in light_specs:
-        add(x, y, 90, 8.0)
+        add(x, y, 170, 8.0)                          # a searchlight sweeps up to ~160 px round its tower
     for x, y in drone_posts:
         add(x, y, 260, 6.0)
     return danger
@@ -224,8 +227,10 @@ def design_level(difficulty, start_area, end_area, seed=None):
 
     budget_result, counts = plan_budget(difficulty, free)
     notes = []
+    trace = []
     for attempt in range(4):                          # a different value order if one seed gets stuck
-        sectors, csp_stats = plan_sectors(counts, start_sector, end_sector, seed + attempt)
+        trace.clear()
+        sectors, csp_stats = plan_sectors(counts, start_sector, end_sector, seed + attempt, trace=trace)
         if sectors is not None:
             break
         notes.append(f"CSP attempt {attempt + 1} hit its limit; retrying with a new value order")
@@ -234,7 +239,7 @@ def design_level(difficulty, start_area, end_area, seed=None):
         sectors = {(c, r): "empty" for r in range(SECTOR_ROWS) for c in range(SECTOR_COLS)}
     channels, channel_stats = plan_channels(seed)
 
-    return LevelPlan(difficulty, start_sector, end_sector, budget_result, counts, sectors, csp_stats,
+    return LevelPlan(difficulty, start_sector, end_sector, budget_result, counts, sectors, csp_stats, list(trace),
                      channels, channel_stats, {}, [], None, {}, [], None, [], 0, seed, notes)
 
 
@@ -247,6 +252,7 @@ def finish_plan(plan, start_area, end_area, turret_specs, mine_specs, light_spec
     plan.route = plan.route_search.path
     plan.corridor_routes, plan.payoff = corridor_game(start_cell, end_cell, plan.danger)
     plan.equilibrium = game_theory.solve_zero_sum(plan.payoff)
+    plan.sequential = game_theory.corridor_sequential(plan.payoff, COMMANDER_ACTIONS, list(CORRIDORS))
     _, _, plan.dominance_log = game_theory.iterated_elimination(plan.payoff)
     # the commander plays its equilibrium mixed strategy: sample one action
     plan.commander_choice = rng.choices(range(len(COMMANDER_ACTIONS)), weights=plan.equilibrium.row_strategy)[0]

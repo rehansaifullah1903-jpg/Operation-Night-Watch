@@ -35,16 +35,24 @@ Grid helpers: `cell_of(x, y)`, `cell_center(cell)`, `sector_center(sector)`.
 
 | Object | Must provide |
 |---|---|
-| `ReflexTurret` | the `SmartVerletRope` interface: `update(target, chain_end)`, `check_collision_with_chain(chain)`, `points`, `velocities`, `anchor_pos`, `is_active`, `is_visible`, `is_in_view(camera, window)`, `draw` |
+| `ReflexTurret` | `update(squad_pos)`, `check_collision_with_chain(squad)`, `percept`, `choose_action`, `state`, `points` (the beam, tip first), `anchor_pos`, `reach`, `is_active`, `is_visible`, `is_in_view(camera, window)`, `draw` |
 | `PatrolDrone` | `update(squad_head, noise) → True if caught`, `investigate(point)`, `mode` (`patrol` / `investigate` / `chase`), `points` (head first), `anchor_pos`, `is_active`, `has_coin`, `last_search`, `last_plan` |
 | `Sensor` | `pos`, `channel`, `flash`, `fire_probability(squad_pos, noise)` |
 | `Commander` | `update(dt, squad_pos, noise)`, `belief` (rows × cols), `awareness` (0–1), `dispatches`, `reconstruct() → (viterbi_path, accuracy)` |
 
 `noise` is always one of `"still"`, `"walk"`, `"run"`; the game loop sets it from the squad's speed (below 0.5 px per frame is still, below 4 is walk).
 
-## 4. Player side → everyone
+## 4. Player side and the World → everyone
 
-`Chain` keeps `joints` (a list of `(x, y)`; `joints[0]` is the squad leader) and `update(target)`. Drawing must never move the squad. `Coin` keeps `position`, `collected` and `update(chain)`.
+- `entities.Squad` keeps `joints` (a list of `(x, y)`; `joints[0]` is the leader), `leader`, `update(target)` and `heading()`. Drawing must never move the squad.
+- `entities.Intel` keeps `position`, `collected` and `update(squad)`.
+- `entities.Searchlight` keeps `tower`, `position` (the pool's centre), `current_points`, `update(dt)` and `check_collision(squad)`.
+- `world.World(difficulty, seed, tracker, chase, strategy, share_alarms)` owns a whole mission:
+  - `start()`, `step(target, dt)` → `"ready" / "playing" / "won" / "failed"`, and `max_speed(wants_run)`;
+  - `squad`, `intel`, `turrets`, `drones`, `searchlights`, `minefields`, `sensors`, `commander`, `plan`;
+  - `noise`, `stamina`, `cause`, `replay`.
+
+  `main.py` only draws a World; `experiments/bot.py` plays one headless.
 
 ## 5. Experiment output
 

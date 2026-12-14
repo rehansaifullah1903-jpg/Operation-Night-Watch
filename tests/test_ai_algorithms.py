@@ -134,6 +134,30 @@ def test_saddle_point_and_dominance():
     assert 1 not in rows and log
 
 
+def test_prisoners_dilemma_drone_alarm():
+    game = game_theory.drone_alarm_dilemma()
+    keep = game.row_actions.index("Keep")
+    assert game.dominant_strategy("row") == keep and game.dominant_strategy("col") == keep
+    assert game.pure_nash_equilibria() == [(keep, keep)]
+    assert game.pareto_dominated((keep, keep))               # both sharing would be better for both
+
+
+def test_backward_induction_entry_game():
+    # entrant (0) chooses Out (0, 2) or In; incumbent (1) then Fights (-1, -1) or Accommodates (1, 1)
+    tree = {"player": 0, "moves": {"Out": {"payoff": (0, 2)},
+                                   "In": {"player": 1, "moves": {"Fight": {"payoff": (-1, -1)},
+                                                                 "Accommodate": {"payoff": (1, 1)}}}}}
+    payoff, plan = game_theory.backward_induction(tree)
+    assert payoff == (1, 1) and plan == ["In", "Accommodate"]
+
+
+def test_moving_first_never_helps_the_squad():
+    payoff = [[0.6, 0.3, 0.3], [0.2, 0.7, 0.2], [0.25, 0.25, 0.65], [0.4, 0.45, 0.42]]
+    nash = game_theory.solve_zero_sum(payoff).value
+    sequential, plan = game_theory.corridor_sequential(payoff, ["W", "C", "E", "S"], ["West", "Centre", "East"])
+    assert sequential >= nash - 1e-9 and len(plan) == 2
+
+
 # ---------------- Adversarial search ----------------
 class TreeGame:
     """Russell & Norvig Figure 5.2: MAX picks a branch, MIN picks a leaf. Minimax value 3."""
@@ -182,6 +206,19 @@ def test_umbrella_filtering_matches_textbook():
 def test_umbrella_viterbi_matches_textbook():
     path, _ = _umbrella().viterbi([0, 0, 1, 0, 0])
     assert path == ["rain", "rain", "dry", "rain", "rain"]
+
+
+def test_particle_filter_approaches_the_exact_filter():
+    from ai.particle_filter import ParticleFilter
+    g = hmm.GridHMM(10, 8, start_cells=[(0, 0)])
+    pf = ParticleFilter(10, 8, n=4000, start_cells=[(0, 0)], seed=1)
+    for c, r in [(0, 0), (1, 0), (2, 0), (2, 1), (3, 1)]:
+        lik = np.full((8, 10), 0.05)
+        lik[r, c] = 0.9
+        exact = g.update(lik)
+        pf.update(lik)
+    assert np.abs(pf.belief() - exact).sum() < 0.2           # total variation distance is small
+    assert pf.estimate() == (3, 1)
 
 
 def test_grid_hmm_tracks_and_reconstructs_a_walk():
