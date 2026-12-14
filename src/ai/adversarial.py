@@ -1,0 +1,134 @@
+"""Adversarial Search: depth-limited Minimax and Minimax with alpha-beta pruning.
+
+Works on any game object with:
+    actions(state)          legal moves
+    result(state, action)   next state
+    is_terminal(state)
+    utility(state)          value for MAX at terminal states
+    evaluate(state)         heuristic value for MAX at the depth cut-off
+    to_move(state)          "MAX" or "MIN"
+
+PursuitGame below is the drone chase: the drone (MAX) tries to reach the
+squad, the squad (MIN) tries to stay away, moving one grid cell per turn.
+"""
+from dataclasses import dataclass
+
+INF = float("inf")
+
+
+@dataclass
+class SearchStats:
+    nodes: int = 0
+    cutoffs: int = 0
+
+
+def minimax_decision(game, state, depth):
+    stats = SearchStats()
+
+    def value(s, d):
+        stats.nodes += 1
+        if game.is_terminal(s):
+            return game.utility(s)
+        if d == 0:
+            return game.evaluate(s)
+        children = [value(game.result(s, a), d - 1) for a in game.actions(s)]
+        return max(children) if game.to_move(s) == "MAX" else min(children)
+
+    stats.nodes += 1
+    best = max(game.actions(state), key=lambda a: value(game.result(state, a), depth - 1))
+    return best, stats
+
+
+def alphabeta_decision(game, state, depth):
+    stats = SearchStats()
+
+    def max_value(s, d, alpha, beta):
+        stats.nodes += 1
+        if game.is_terminal(s):
+            return game.utility(s)
+        if d == 0:
+            return game.evaluate(s)
+        v = -INF
+        for a in game.ordered_actions(s):
+            v = max(v, min_value(game.result(s, a), d - 1, alpha, beta))
+            if v >= beta:
+                stats.cutoffs += 1
+                return v          # MIN above will never allow this branch
+            alpha = max(alpha, v)
+        return v
+
+    def min_value(s, d, alpha, beta):
+        stats.nodes += 1
+        if game.is_terminal(s):
+            return game.utility(s)
+        if d == 0:
+            return game.evaluate(s)
+        v = INF
+        for a in game.ordered_actions(s):
+            v = min(v, max_value(game.result(s, a), d - 1, alpha, beta))
+            if v <= alpha:
+                stats.cutoffs += 1
+                return v          # MAX above will never allow this branch
+            beta = min(beta, v)
+        return v
+
+    stats.nodes += 1
+    best, alpha = None, -INF
+    for a in game.ordered_actions(state):
+        v = min_value(game.result(state, a), depth - 1, alpha, INF)
+        if best is None or v > alpha:
+            best, alpha = a, v
+    return best, stats
+
+
+class PursuitGame:
+    """State: (drone cell, squad cell, whose turn). Cells are (col, row) on the grid.
+
+    The drone wins (+100, earlier is better) by reaching the squad's cell.
+    Cut-off evaluation: minus the Manhattan distance between them.
+    """
+    MOVES = ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))
+
+    def __init__(self, cols, rows, blocked_for_squad=(), max_turns=None):
+        self.cols, self.rows = cols, rows
+        self.blocked = set(blocked_for_squad)
+
+    def to_move(self, state):
+        return "MAX" if state[2] == 0 else "MIN"
+
+    def _inside(self, cell):
+        return 0 <= cell[0] < self.cols and 0 <= cell[1] < self.rows
+
+    def actions(self, state):
+        drone, squad, turn = state
+        here = drone if turn == 0 else squad
+        moves = []
+        for dc, dr in self.MOVES:
+            nxt = (here[0] + dc, here[1] + dr)
+            if self._inside(nxt) and (turn == 0 or nxt not in self.blocked):
+                moves.append((dc, dr))
+        return moves
+
+    def ordered_actions(self, state):
+        """Good moves first so alpha-beta prunes more: drone closes in, squad runs away."""
+        drone, squad, turn = state
+        def dist_after(a):
+            d, s = (self.result(state, a)[0], squad) if turn == 0 else (drone, self.result(state, a)[1])
+            return abs(d[0] - s[0]) + abs(d[1] - s[1])
+        return sorted(self.actions(state), key=dist_after, reverse=(turn == 1))
+
+    def result(self, state, action):
+        drone, squad, turn = state
+        if turn == 0:
+            return ((drone[0] + action[0], drone[1] + action[1]), squad, 1)
+        return (drone, (squad[0] + action[0], squad[1] + action[1]), 0)
+
+    def is_terminal(self, state):
+        return state[0] == state[1]
+
+    def utility(self, state):
+        return 100.0
+
+    def evaluate(self, state):
+        drone, squad, _ = state
+        return -(abs(drone[0] - squad[0]) + abs(drone[1] - squad[1]))

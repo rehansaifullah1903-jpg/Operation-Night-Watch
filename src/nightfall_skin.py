@@ -9,11 +9,9 @@ import math
 
 import pygame
 
-from alert import FuzzyAlert
 from Chain import Chain
 from coin import Coin
 from SlimeObstacle import SlimeObstacle
-from smart_blue_tentacle import SmartBlueTentacle
 from smart_verlet_rope import SmartVerletRope
 
 NIGHT_BG = (14, 18, 24)
@@ -36,8 +34,8 @@ def _v(p):
 
 # ---------- Commando (Chain) ----------
 def draw_commando(self, screen, camera, color=None):
-    """The chain's joints become a squad moving in single file; the leader is joint 0."""
-    self.smooth_joints()
+    """The chain's joints become a squad moving in single file; the leader is joint 0.
+    Drawing never moves the squad (the original smooth_joints() did, slowing it by a third)."""
     joints = [camera.apply(_v(j)) for j in self.joints]
     for i in range(len(joints) - 1, -1, -1):
         if i % 2:
@@ -129,7 +127,7 @@ def draw_turret(self, screen, camera):
     pygame.draw.circle(screen, color, head, 4)
 
 
-# ---------- Patrol drone (SmartBlueTentacle) ----------
+# ---------- Patrol drone (agents.PatrolDrone) ----------
 def _drone(screen, center, heading, carrying):
     t = _ticks()
     for k in range(4):
@@ -165,24 +163,11 @@ def draw_drone(self, screen, camera):
     _drone(screen, head, heading, self.has_coin)
 
 
-# ---------- Detection meter (FuzzyAlert) ----------
-def draw_detection(self, screen):
-    level = max(0.0, min(1.0, self.danger_level))
-    if level > 0:
-        # red vignette at the screen edges instead of a full red wash
-        w, h = screen.get_size()
-        edge = pygame.Surface((w, h), pygame.SRCALPHA)
-        bands = 10
-        for i in range(bands):
-            alpha = int(150 * level * (1 - i / bands))
-            pygame.draw.rect(edge, (255, 30, 30, alpha), (i * 8, i * 8, w - i * 16, h - i * 16), 8)
-        screen.blit(edge, (0, 0))
-    # the meter itself is drawn by hud.HUD.draw_detection
-
-
 Chain.draw = draw_commando
 Coin.draw = draw_intel
 SlimeObstacle.draw = draw_searchlight
 SmartVerletRope.draw = draw_turret
-SmartBlueTentacle.draw = draw_drone
-FuzzyAlert.draw = draw_detection
+
+
+def install_drone_skin(drone_class):
+    drone_class.draw = draw_drone

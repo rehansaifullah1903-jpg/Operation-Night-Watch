@@ -7,6 +7,7 @@ bottom right. Crosshair art: Kenney Crosshair Pack (CC0), in assets/ui/crosshair
 import math
 import os
 
+import numpy as np
 import pygame
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "ui", "crosshairs")
@@ -75,21 +76,41 @@ class HUD:
         screen.blit(self.cursor, self.cursor.get_rect(center=pos))
 
     # ---------- detection (bottom left) ----------
-    def draw_detection(self, screen, level):
-        level = max(0.0, min(1.0, level))
-        rect = pygame.Rect(12, self.h - 62, 230, 50)
+    def draw_detection(self, screen, awareness, noise="still"):
+        """awareness = the commander's belief mass on your area: P(it knows roughly where you are)."""
+        level = max(0.0, min(1.0, awareness))
+        rect = pygame.Rect(12, self.h - 62, 250, 50)
         _panel(screen, rect)
-        label = "HIDDEN" if level < 0.3 else ("SUSPICIOUS" if level < 0.7 else "DETECTED")
-        color = ACCENT if level < 0.3 else (WARN if level < 0.7 else DANGER)
+        label = "UNTRACKED" if level < 0.25 else ("TRACKED" if level < 0.6 else "LOCATED")
+        color = ACCENT if level < 0.25 else (WARN if level < 0.6 else DANGER)
         x = rect.x + 12
         if self.eye:
             screen.blit(_tint(self.eye, color), (x, rect.y + 7))
             x += 28
-        screen.blit(_font(15, True).render(label, True, color), (x, rect.y + 9))
+        screen.blit(_font(15, True).render(f"{label}  {level:.0%}", True, color), (x, rect.y + 9))
+        noise_color = {"still": ACCENT, "walk": WARN, "run": DANGER}[noise]
+        tag = _font(11, True).render(noise.upper(), True, noise_color)
+        screen.blit(tag, (rect.right - tag.get_width() - 12, rect.y + 11))
         bar = pygame.Rect(rect.x + 12, rect.y + 32, rect.w - 24, 8)
         pygame.draw.rect(screen, (40, 46, 54), bar, border_radius=4)
         if level > 0:
             pygame.draw.rect(screen, color, (bar.x, bar.y, max(4, int(bar.w * level)), bar.h), border_radius=4)
+
+    def draw_vignette(self, screen, level):
+        level = max(0.0, min(1.0, level))
+        if level < 0.05:
+            return
+        edge = pygame.Surface((self.w, self.h), pygame.SRCALPHA)
+        for i in range(10):
+            alpha = int(140 * level * (1 - i / 10))
+            pygame.draw.rect(edge, (255, 30, 30, alpha), (i * 8, i * 8, self.w - i * 16, self.h - i * 16), 8)
+        screen.blit(edge, (0, 0))
+
+    def draw_banner(self, screen, text):
+        label = _font(16, True).render(text, True, TEXT)
+        rect = label.get_rect(midtop=(self.w // 2, 12)).inflate(24, 12)
+        _panel(screen, rect, radius=6)
+        screen.blit(label, label.get_rect(center=rect.center))
 
     # ---------- objective (top left) ----------
     def draw_objective(self, screen, has_intel, elapsed):
@@ -105,10 +126,10 @@ class HUD:
 
     # ---------- view and controls (bottom right) ----------
     def draw_controls(self, screen, first_person):
-        lines = (["FIRST PERSON", "WASD move  Shift run  Mouse look", "V third person   M map"]
+        lines = (["FIRST PERSON", "WASD move  Shift run  Mouse look", "V 3rd person  M map  G game  I AI"]
                  if first_person else
-                 ["THIRD PERSON", "Mouse steers the squad", "V first person   M map   P route"])
-        rect = pygame.Rect(self.w - 232, self.h - 70, 220, 58)
+                 ["THIRD PERSON", "Mouse steers (slow = quiet)", "V 1st  M map  P route  B belief  G  I"])
+        rect = pygame.Rect(self.w - 252, self.h - 70, 240, 58)
         _panel(screen, rect)
         screen.blit(_font(12, True).render(lines[0], True, ACCENT), (rect.x + 12, rect.y + 8))
         screen.blit(_font(13).render(lines[1], True, MUTED), (rect.x + 12, rect.y + 24))
@@ -138,7 +159,8 @@ class HUD:
                                            (rect.centerx, rect.bottom - 6)])
 
     # ---------- minimap (top right) ----------
-    def draw_minimap(self, screen, chain, heading, ropes, drones, minefields, intel, start_area, end_area):
+    def draw_minimap(self, screen, chain, heading, ropes, drones, minefields, intel, start_area, end_area,
+                     belief=None, sensors=()):
         r = self.mini_rect
         _panel(screen, r.inflate(8, 8))
         sx, sy = r.w / self.world_w, r.h / self.world_h
@@ -147,6 +169,17 @@ class HUD:
             return (r.x + p[0] * sx, r.y + p[1] * sy)
 
         pygame.draw.rect(screen, (20, 26, 32), r)
+        if belief is not None:          # where the enemy thinks you are
+            peak = float(belief.max()) or 1.0
+            heat = np.zeros((belief.shape[1], belief.shape[0], 4), dtype=np.uint8)
+            heat[..., 0], heat[..., 1], heat[..., 2] = 255, 60, 40
+            heat[..., 3] = np.clip(belief.T / peak * 170, 0, 170).astype(np.uint8)
+            surf = pygame.image.frombuffer(np.ascontiguousarray(heat.transpose(1, 0, 2)).tobytes(),
+                                           (belief.shape[1], belief.shape[0]), "RGBA")
+            screen.blit(pygame.transform.smoothscale(surf, r.size), r.topleft)
+        for sensor in sensors:
+            if sensor.flash:
+                pygame.draw.circle(screen, (255, 255, 255), m(sensor.pos), 2)
         pygame.draw.rect(screen, (60, 140, 80), pygame.Rect(m(start_area.topleft), (max(3, start_area.w * sx), max(2, start_area.h * sy))))
         pygame.draw.circle(screen, WARN, m(end_area.center), 4, 1)
         for rope in ropes:
@@ -165,17 +198,19 @@ class HUD:
 
     # ---------- start and end screens ----------
     def draw_start(self, screen, first_person):
-        msg = "Click to deploy" if first_person else "Click the INSERTION pad to deploy"
+        msg = "Click or press Space to deploy"
         self._center_card(screen, "OPERATION NIGHTFALL", msg, ACCENT, height=96,
                           sub="Steal the intel. Reach the helipad. Stay unseen.")
 
-    def draw_end(self, screen, won, restart_button, menu_button, elapsed):
+    def draw_end(self, screen, won, restart_button, menu_button, elapsed, replay=None, route=None, cause=""):
         shade = pygame.Surface((self.w, self.h), pygame.SRCALPHA)
-        shade.fill((0, 0, 0, 150))
+        shade.fill((0, 0, 0, 165))
         screen.blit(shade, (0, 0))
         title = "INTEL SECURED" if won else "MISSION FAILED"
-        sub = f"Extraction complete in {int(elapsed // 60):02d}:{int(elapsed % 60):02d}" if won else "The squad was compromised."
-        self._center_card(screen, title, sub, ACCENT if won else DANGER, y=self.h // 2 - 110, height=110)
+        sub = f"Extraction complete in {int(elapsed // 60):02d}:{int(elapsed % 60):02d}" if won else (cause or "The squad was compromised.")
+        self._center_card(screen, title, sub, ACCENT if won else DANGER, y=24, height=84)
+        if replay:
+            self._draw_replay(screen, replay, route)
         mouse = pygame.mouse.get_pos()
         for rect, label in ((restart_button, "Play again" if won else "Retry"), (menu_button, "Main menu")):
             hover = rect.collidepoint(mouse)
@@ -183,6 +218,68 @@ class HUD:
             pygame.draw.rect(screen, ACCENT if hover else (90, 100, 110), rect, 2, border_radius=8)
             text = _font(18, True).render(label, True, TEXT)
             screen.blit(text, text.get_rect(center=rect.center))
+
+    def _draw_replay(self, screen, replay, route):
+        """After-action report: your real path vs. the commander's Viterbi reconstruction."""
+        true_cells, viterbi_path, accuracy = replay
+        panel = pygame.Rect(0, 0, 330, 222)
+        panel.midtop = (self.w // 2, 118)
+        _panel(screen, panel)
+        screen.blit(_font(12, True).render("ENEMY RECONSTRUCTION (VITERBI)", True, MUTED), (panel.x + 12, panel.y + 8))
+        acc_color = DANGER if accuracy > 0.6 else (WARN if accuracy > 0.3 else ACCENT)
+        area = pygame.Rect(panel.x + 12, panel.y + 28, 240, 180)
+        pygame.draw.rect(screen, (20, 26, 32), area)
+        cols, rows = 40, 30
+
+        def p(cell):
+            return (area.x + (cell[0] + 0.5) * area.w / cols, area.y + (cell[1] + 0.5) * area.h / rows)
+        if route and len(route) > 1:
+            pygame.draw.lines(screen, (60, 90, 120), False, [p(c) for c in route], 1)
+        if len(true_cells) > 1:
+            pygame.draw.lines(screen, ACCENT, False, [p(c) for c in true_cells], 2)
+        if len(viterbi_path) > 1:
+            pygame.draw.lines(screen, DANGER, False, [p(c) for c in viterbi_path], 2)
+        legend = [(ACCENT, "Your path"), (DANGER, "Viterbi guess"), ((60, 90, 120), "Safest (UCS)")]
+        for i, (color, text) in enumerate(legend):
+            y = area.y + 8 + i * 20
+            pygame.draw.line(screen, color, (area.right + 8, y + 7), (area.right + 22, y + 7), 3)
+            screen.blit(_font(11).render(text, True, TEXT), (area.right + 26, y))
+        screen.blit(_font(22, True).render(f"{accuracy:.0%}", True, acc_color), (area.right + 8, area.bottom - 58))
+        screen.blit(_font(11).render("of steps the enemy", True, MUTED), (area.right + 8, area.bottom - 32))
+        screen.blit(_font(11).render("placed within 1 cell", True, MUTED), (area.right + 8, area.bottom - 18))
+
+    # ---------- AI overlays ----------
+    def draw_game_theory(self, screen, plan, actions, corridors):
+        """G key: the corridor game. Rows = commander actions, columns = your corridor,
+        entries = P(detection). Bottom: the commander's Nash mixed strategy."""
+        rect = pygame.Rect(0, 0, 470, 210)
+        rect.center = (self.w // 2, self.h // 2)
+        _panel(screen, rect)
+        screen.blit(_font(13, True).render("CORRIDOR GAME  (zero-sum, solved with Simplex)", True, ACCENT), (rect.x + 14, rect.y + 10))
+        x0, y0, cw, rh = rect.x + 150, rect.y + 36, 80, 24
+        for j, name in enumerate(corridors):
+            screen.blit(_font(12, True).render(name, True, MUTED), (x0 + j * cw + 8, y0))
+        screen.blit(_font(12, True).render("Nash p", True, MUTED), (x0 + len(corridors) * cw + 4, y0))
+        strategy = plan.equilibrium.row_strategy
+        for i, action in enumerate(actions):
+            y = y0 + (i + 1) * rh
+            chosen = i == plan.commander_choice
+            screen.blit(_font(12, chosen).render(("> " if chosen else "  ") + action, True, WARN if chosen else TEXT), (rect.x + 14, y))
+            for j, v in enumerate(plan.payoff[i]):
+                screen.blit(_font(12).render(f"{v:.2f}", True, TEXT), (x0 + j * cw + 8, y))
+            screen.blit(_font(12, True).render(f"{strategy[i]:.2f}", True, ACCENT), (x0 + len(corridors) * cw + 4, y))
+        foot = f"Value of the game: P(detect) = {plan.equilibrium.value:.2f}   Your best reply: " \
+               f"{corridors[max(range(len(corridors)), key=lambda j: -sum(strategy[i] * plan.payoff[i][j] for i in range(len(actions))))]}"
+        screen.blit(_font(12).render(foot, True, MUTED), (rect.x + 14, rect.bottom - 26))
+
+    def draw_ai_panel(self, screen, lines):
+        """I key: live numbers from every algorithm."""
+        rect = pygame.Rect(12, 74, 360, 22 + 19 * len(lines))
+        _panel(screen, rect)
+        for i, (name, value) in enumerate(lines):
+            y = rect.y + 10 + i * 19
+            screen.blit(_font(12, True).render(name, True, ACCENT), (rect.x + 12, y))
+            screen.blit(_font(12).render(value, True, TEXT), (rect.x + 150, y))
 
     def _center_card(self, screen, title, msg, color, y=None, height=90, sub=None):
         rect = pygame.Rect(0, 0, 420, height)

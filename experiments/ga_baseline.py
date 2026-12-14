@@ -1,7 +1,7 @@
-"""Member 1 (Muhammad Rehan): GA convergence experiment.
+"""Baseline: the original genetic-algorithm level generator (kept for comparison with the CSP).
 
-Run from the repo root:  python experiments/member1_ga/ga_convergence.py
-Writes experiments/results/m1_ga_convergence.csv and m1_ga_convergence.png.
+Run from the repo root:  python experiments/ga_baseline.py
+Writes experiments/results/ga_baseline.csv and ga_baseline.png.
 
 For each mutation rate it runs the base-layout GA on the Medium settings with
 several seeds and records best and average fitness per generation. Early
@@ -11,7 +11,7 @@ import csv
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _setup  # noqa: E402  (sets up paths and headless pygame)
 
 import matplotlib  # noqa: E402
@@ -54,7 +54,7 @@ def main():
             print(f"mutation {rate}  seed {seed}: best {opt.history[0][1]:.1f} -> {opt.best_score:.1f}  "
                   f"coverage {d['coverage']:.0%}  safe route {d['path_len']} cells  {opt.elapsed:.2f}s")
 
-    csv_path = os.path.join(_setup.RESULTS, "m1_ga_convergence.csv")
+    csv_path = os.path.join(_setup.RESULTS, "ga_baseline.csv")
     with open(csv_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
@@ -86,7 +86,7 @@ def main():
         ax.legend(frameon=False, fontsize=9)
     fig.suptitle(f"Base-layout GA, Medium settings, mean of {len(SEEDS)} seeds")
     fig.tight_layout()
-    png_path = os.path.join(_setup.RESULTS, "m1_ga_convergence.png")
+    png_path = os.path.join(_setup.RESULTS, "ga_baseline.png")
     fig.savefig(png_path, dpi=150)
     print("Saved", csv_path, "and", png_path)
 

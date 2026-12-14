@@ -159,7 +159,7 @@ class FirstPersonView:
         return False
 
     # ---------- drawing ----------
-    def draw(self, screen, chain, ropes, drones, searchlights, minefields, intel, start_area, end_area):
+    def draw(self, screen, chain, ropes, drones, searchlights, minefields, intel, start_area, end_area, sensors=()):
         self.pos = pygame.Vector2(chain.joints[0])
         self._draw_sky(screen)
         self._draw_ground(screen)
@@ -177,6 +177,8 @@ class FirstPersonView:
             self._queue_turret(items, rope)
         for drone in drones:
             self._queue_drone(items, drone)
+        for sensor in sensors:
+            self._queue_sensor(items, sensor)
         if not intel.collected:
             self._queue_intel(items, intel)
 
@@ -392,6 +394,22 @@ class FirstPersonView:
             if drone.has_coin:
                 pygame.draw.rect(screen, (130, 88, 44), (p[0] - size / 4, p[1] + size / 6, size / 2, size / 3))
         items.append((p[2], draw))
+
+    SENSOR_COLORS = {"A": (255, 90, 90), "B": (90, 200, 255), "C": (255, 210, 70), "D": (170, 120, 255)}
+
+    def _queue_sensor(self, items, sensor):
+        bottom, top = self.project(sensor.pos, 0), self.project(sensor.pos, 28)
+        if not (bottom and top) or bottom[2] > 900:
+            return
+
+        def draw(screen):
+            width = max(1, int(self._scale(bottom[2], 3)))
+            pygame.draw.line(screen, (80, 86, 94), bottom[:2], top[:2], width)
+            color = self.SENSOR_COLORS.get(sensor.channel, (200, 200, 200))
+            if not sensor.flash:
+                color = tuple(c // 3 for c in color)
+            pygame.draw.circle(screen, color, top[:2], max(2, int(self._scale(top[2], 4 if sensor.flash else 3))))
+        items.append((bottom[2], draw))
 
     def _queue_intel(self, items, intel):
         p = self.project(intel.position, 0)

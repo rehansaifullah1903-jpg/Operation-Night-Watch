@@ -1,0 +1,211 @@
+problem,config,seed,solved,assignments,backtracks,checks,ms
+Game level (Hard),Plain backtracking,0,True,81,33,165,1.07
+Game level (Hard),Plain backtracking,1,True,48,0,89,0.67
+Game level (Hard),Plain backtracking,2,True,48,0,87,0.67
+Game level (Hard),Plain backtracking,3,True,54,6,104,0.69
+Game level (Hard),Plain backtracking,4,True,50,2,95,0.69
+Game level (Hard),Plain backtracking,5,True,48,0,85,0.72
+Game level (Hard),Plain backtracking,6,True,72,24,145,0.95
+Game level (Hard),Plain backtracking,7,True,48,0,88,0.65
+Game level (Hard),Plain backtracking,8,True,48,0,87,0.65
+Game level (Hard),Plain backtracking,9,True,48,0,91,0.67
+Game level (Hard),Plain backtracking,10,True,48,0,89,0.65
+Game level (Hard),Plain backtracking,11,True,48,0,88,0.7
+Game level (Hard),Plain backtracking,12,True,49,1,95,0.65
+Game level (Hard),Plain backtracking,13,True,174,126,368,1.89
+Game level (Hard),Plain backtracking,14,True,52,4,93,0.72
+Game level (Hard),Plain backtracking,15,True,60,12,112,0.75
+Game level (Hard),Plain backtracking,16,True,73,25,151,0.91
+Game level (Hard),Plain backtracking,17,True,53,5,98,0.94
+Game level (Hard),Plain backtracking,18,True,50,2,94,0.66
+Game level (Hard),Plain backtracking,19,True,102,54,207,1.17
+Game level (Hard),+ MRV,0,True,48,0,89,2.38
+Game level (Hard),+ MRV,1,True,48,0,108,2.46
+Game level (Hard),+ MRV,2,True,48,0,90,2.31
+Game level (Hard),+ MRV,3,True,50,2,105,2.32
+Game level (Hard),+ MRV,4,True,49,1,90,2.43
+Game level (Hard),+ MRV,5,True,48,0,99,2.39
+Game level (Hard),+ MRV,6,True,50,2,108,2.45
+Game level (Hard),+ MRV,7,True,48,0,100,2.3
+Game level (Hard),+ MRV,8,True,48,0,89,2.44
+Game level (Hard),+ MRV,9,True,48,0,93,2.39
+Game level (Hard),+ MRV,10,True,48,0,87,2.38
+Game level (Hard),+ MRV,11,True,48,0,90,2.31
+Game level (Hard),+ MRV,12,True,48,0,84,2.39
+Game level (Hard),+ MRV,13,True,48,0,88,2.47
+Game level (Hard),+ MRV,14,True,50,2,109,2.66
+Game level (Hard),+ MRV,15,True,48,0,90,2.91
+Game level (Hard),+ MRV,16,True,48,0,102,2.63
+Game level (Hard),+ MRV,17,True,49,1,94,2.75
+Game level (Hard),+ MRV,18,True,49,1,94,2.88
+Game level (Hard),+ MRV,19,True,48,0,86,2.56
+Game level (Hard),+ MRV + LCV,0,True,48,0,1794,3.03
+Game level (Hard),+ MRV + LCV,1,True,49,1,1718,2.96
+Game level (Hard),+ MRV + LCV,2,True,50,2,1495,2.75
+Game level (Hard),+ MRV + LCV,3,True,48,0,1765,2.76
+Game level (Hard),+ MRV + LCV,4,True,49,1,1800,2.78
+Game level (Hard),+ MRV + LCV,5,True,95,47,1838,3.33
+Game level (Hard),+ MRV + LCV,6,True,49,1,1645,2.69
+Game level (Hard),+ MRV + LCV,7,True,51,3,1552,2.69
+Game level (Hard),+ MRV + LCV,8,True,48,0,1612,2.62
+Game level (Hard),+ MRV + LCV,9,True,49,1,1486,2.69
+Game level (Hard),+ MRV + LCV,10,True,59,11,1805,2.83
+Game level (Hard),+ MRV + LCV,11,False,20106,20106,72398,358.06
+Game level (Hard),+ MRV + LCV,12,True,48,0,1824,2.92
+Game level (Hard),+ MRV + LCV,13,True,49,1,1572,2.83
+Game level (Hard),+ MRV + LCV,14,True,52,4,1775,2.9
+Game level (Hard),+ MRV + LCV,15,True,48,0,1860,3.02
+Game level (Hard),+ MRV + LCV,16,True,50,2,1477,2.9
+Game level (Hard),+ MRV + LCV,17,True,50,2,1767,2.84
+Game level (Hard),+ MRV + LCV,18,True,48,0,1563,2.78
+Game level (Hard),+ MRV + LCV,19,True,49,1,1657,2.85
+Game level (Hard),+ forward checking,0,True,48,0,2184,2.94
+Game level (Hard),+ forward checking,1,True,49,1,2098,2.79
+Game level (Hard),+ forward checking,2,True,50,2,1852,2.74
+Game level (Hard),+ forward checking,3,True,48,0,2152,2.77
+Game level (Hard),+ forward checking,4,True,49,1,2191,2.89
+Game level (Hard),+ forward checking,5,True,95,47,2214,3.35
+Game level (Hard),+ forward checking,6,True,49,1,2016,2.68
+Game level (Hard),+ forward checking,7,True,51,3,1914,2.71
+Game level (Hard),+ forward checking,8,True,48,0,1982,2.72
+Game level (Hard),+ forward checking,9,True,49,1,1840,2.68
+Game level (Hard),+ forward checking,10,True,59,11,2193,2.85
+Game level (Hard),+ forward checking,11,False,20106,20106,73906,355.54
+Game level (Hard),+ forward checking,12,True,48,0,2218,2.85
+Game level (Hard),+ forward checking,13,True,49,1,1934,2.71
+Game level (Hard),+ forward checking,14,True,52,4,2161,2.9
+Game level (Hard),+ forward checking,15,True,48,0,2258,3.05
+Game level (Hard),+ forward checking,16,True,50,2,1831,2.83
+Game level (Hard),+ forward checking,17,True,50,2,2153,2.89
+Game level (Hard),+ forward checking,18,True,48,0,1928,2.81
+Game level (Hard),+ forward checking,19,True,49,1,2032,2.9
+Game level (Hard),+ AC-3 (MAC),0,True,48,0,2940,3.33
+Game level (Hard),+ AC-3 (MAC),1,True,49,1,2854,3.07
+Game level (Hard),+ AC-3 (MAC),2,True,50,2,2608,3.04
+Game level (Hard),+ AC-3 (MAC),3,True,48,0,2908,3.12
+Game level (Hard),+ AC-3 (MAC),4,True,49,1,2947,3.15
+Game level (Hard),+ AC-3 (MAC),5,True,95,47,2970,3.68
+Game level (Hard),+ AC-3 (MAC),6,True,49,1,2772,3.06
+Game level (Hard),+ AC-3 (MAC),7,True,51,3,2670,3.05
+Game level (Hard),+ AC-3 (MAC),8,True,48,0,2738,2.99
+Game level (Hard),+ AC-3 (MAC),9,True,49,1,2596,3.07
+Game level (Hard),+ AC-3 (MAC),10,True,59,11,2949,3.2
+Game level (Hard),+ AC-3 (MAC),11,False,20106,20106,75642,358.24
+Game level (Hard),+ AC-3 (MAC),12,True,48,0,2974,3.15
+Game level (Hard),+ AC-3 (MAC),13,True,49,1,2690,3.02
+Game level (Hard),+ AC-3 (MAC),14,True,52,4,2917,3.1
+Game level (Hard),+ AC-3 (MAC),15,True,48,0,3014,3.44
+Game level (Hard),+ AC-3 (MAC),16,True,50,2,2587,3.09
+Game level (Hard),+ AC-3 (MAC),17,True,50,2,2909,3.2
+Game level (Hard),+ AC-3 (MAC),18,True,48,0,2684,3.35
+Game level (Hard),+ AC-3 (MAC),19,True,49,1,2788,3.2
+Stress test (16 heavy),Plain backtracking,0,False,20099,20099,46079,205.6
+Stress test (16 heavy),Plain backtracking,1,False,20108,20108,44904,190.49
+Stress test (16 heavy),Plain backtracking,2,False,20105,20105,46371,198.05
+Stress test (16 heavy),Plain backtracking,3,False,20106,20106,47330,197.32
+Stress test (16 heavy),Plain backtracking,4,False,20068,20068,50331,199.16
+Stress test (16 heavy),Plain backtracking,5,True,242,194,539,3.32
+Stress test (16 heavy),Plain backtracking,6,False,20096,20096,48275,197.57
+Stress test (16 heavy),Plain backtracking,7,False,20091,20091,50588,197.92
+Stress test (16 heavy),Plain backtracking,8,False,20094,20094,49985,196.03
+Stress test (16 heavy),Plain backtracking,9,True,4378,4330,10860,44.64
+Stress test (16 heavy),Plain backtracking,10,True,12960,12912,30552,133.01
+Stress test (16 heavy),Plain backtracking,11,True,114,66,256,1.42
+Stress test (16 heavy),Plain backtracking,12,False,20099,20099,43475,185.3
+Stress test (16 heavy),Plain backtracking,13,False,20087,20087,45965,193.61
+Stress test (16 heavy),Plain backtracking,14,False,20098,20098,49204,192.78
+Stress test (16 heavy),Plain backtracking,15,False,20095,20095,44311,178.53
+Stress test (16 heavy),Plain backtracking,16,True,319,271,704,3.7
+Stress test (16 heavy),Plain backtracking,17,False,20101,20101,48471,189.63
+Stress test (16 heavy),Plain backtracking,18,False,20097,20097,46003,177.18
+Stress test (16 heavy),Plain backtracking,19,True,131,83,271,1.47
+Stress test (16 heavy),+ MRV,0,True,49,1,95,2.57
+Stress test (16 heavy),+ MRV,1,False,20064,20064,61418,214.13
+Stress test (16 heavy),+ MRV,2,True,5434,5386,18087,72.0
+Stress test (16 heavy),+ MRV,3,True,7672,7624,26540,83.89
+Stress test (16 heavy),+ MRV,4,False,20089,20089,63840,203.98
+Stress test (16 heavy),+ MRV,5,False,20071,20071,62155,205.75
+Stress test (16 heavy),+ MRV,6,False,20074,20074,67768,220.42
+Stress test (16 heavy),+ MRV,7,False,20072,20072,56158,197.48
+Stress test (16 heavy),+ MRV,8,True,2286,2238,7916,28.33
+Stress test (16 heavy),+ MRV,9,True,50,2,112,2.52
+Stress test (16 heavy),+ MRV,10,False,20079,20079,69881,215.0
+Stress test (16 heavy),+ MRV,11,False,20066,20066,64961,234.82
+Stress test (16 heavy),+ MRV,12,True,262,214,856,4.74
+Stress test (16 heavy),+ MRV,13,True,5233,5185,18453,57.61
+Stress test (16 heavy),+ MRV,14,False,20078,20078,67571,214.92
+Stress test (16 heavy),+ MRV,15,True,12358,12310,39354,124.99
+Stress test (16 heavy),+ MRV,16,False,20075,20075,65818,209.97
+Stress test (16 heavy),+ MRV,17,False,20072,20072,63378,216.32
+Stress test (16 heavy),+ MRV,18,True,4303,4255,13919,45.44
+Stress test (16 heavy),+ MRV,19,True,10955,10907,35601,118.85
+Stress test (16 heavy),+ MRV + LCV,0,True,227,179,2415,5.34
+Stress test (16 heavy),+ MRV + LCV,1,True,17336,17288,60613,185.26
+Stress test (16 heavy),+ MRV + LCV,2,False,20112,20112,68364,211.75
+Stress test (16 heavy),+ MRV + LCV,3,True,1264,1216,6016,18.54
+Stress test (16 heavy),+ MRV + LCV,4,True,75,27,1898,3.09
+Stress test (16 heavy),+ MRV + LCV,5,True,15797,15749,52742,189.33
+Stress test (16 heavy),+ MRV + LCV,6,True,346,298,2667,6.66
+Stress test (16 heavy),+ MRV + LCV,7,False,20104,20104,72448,219.54
+Stress test (16 heavy),+ MRV + LCV,8,True,56,8,1637,2.8
+Stress test (16 heavy),+ MRV + LCV,9,False,20103,20103,72856,220.12
+Stress test (16 heavy),+ MRV + LCV,10,True,59,11,1811,2.93
+Stress test (16 heavy),+ MRV + LCV,11,True,52,4,1604,2.87
+Stress test (16 heavy),+ MRV + LCV,12,False,20106,20106,73369,218.38
+Stress test (16 heavy),+ MRV + LCV,13,True,433,385,2678,6.54
+Stress test (16 heavy),+ MRV + LCV,14,True,64,16,1815,2.97
+Stress test (16 heavy),+ MRV + LCV,15,False,20130,20130,68503,212.74
+Stress test (16 heavy),+ MRV + LCV,16,True,51,3,1481,2.7
+Stress test (16 heavy),+ MRV + LCV,17,True,1687,1639,7313,21.31
+Stress test (16 heavy),+ MRV + LCV,18,True,63,15,1615,2.92
+Stress test (16 heavy),+ MRV + LCV,19,False,20111,20111,65553,214.64
+Stress test (16 heavy),+ forward checking,0,True,227,179,2805,5.37
+Stress test (16 heavy),+ forward checking,1,True,17336,17288,60993,186.67
+Stress test (16 heavy),+ forward checking,2,False,20112,20112,69773,212.4
+Stress test (16 heavy),+ forward checking,3,True,1264,1216,6403,18.68
+Stress test (16 heavy),+ forward checking,4,True,75,27,2289,3.16
+Stress test (16 heavy),+ forward checking,5,True,15797,15749,53118,189.28
+Stress test (16 heavy),+ forward checking,6,True,346,298,3038,6.71
+Stress test (16 heavy),+ forward checking,7,False,20104,20104,73906,220.87
+Stress test (16 heavy),+ forward checking,8,True,56,8,2007,2.86
+Stress test (16 heavy),+ forward checking,9,False,20103,20103,74256,222.33
+Stress test (16 heavy),+ forward checking,10,True,59,11,2199,2.97
+Stress test (16 heavy),+ forward checking,11,True,52,4,1972,2.85
+Stress test (16 heavy),+ forward checking,12,False,20106,20106,75111,226.72
+Stress test (16 heavy),+ forward checking,13,True,433,385,3040,6.82
+Stress test (16 heavy),+ forward checking,14,True,64,16,2201,3.14
+Stress test (16 heavy),+ forward checking,15,False,20130,20130,70281,215.23
+Stress test (16 heavy),+ forward checking,16,True,51,3,1835,2.82
+Stress test (16 heavy),+ forward checking,17,True,1687,1639,7699,21.65
+Stress test (16 heavy),+ forward checking,18,True,63,15,1980,2.96
+Stress test (16 heavy),+ forward checking,19,False,20111,20111,67124,216.7
+Stress test (16 heavy),+ AC-3 (MAC),0,True,227,179,3561,5.88
+Stress test (16 heavy),+ AC-3 (MAC),1,True,17336,17288,61749,188.52
+Stress test (16 heavy),+ AC-3 (MAC),2,False,20112,20112,71511,214.79
+Stress test (16 heavy),+ AC-3 (MAC),3,True,1264,1216,7159,18.97
+Stress test (16 heavy),+ AC-3 (MAC),4,True,75,27,3045,3.5
+Stress test (16 heavy),+ AC-3 (MAC),5,True,15797,15749,53874,190.69
+Stress test (16 heavy),+ AC-3 (MAC),6,True,346,298,3794,7.04
+Stress test (16 heavy),+ AC-3 (MAC),7,False,20104,20104,75690,223.48
+Stress test (16 heavy),+ AC-3 (MAC),8,True,56,8,2763,3.2
+Stress test (16 heavy),+ AC-3 (MAC),9,False,20103,20103,76070,224.36
+Stress test (16 heavy),+ AC-3 (MAC),10,True,59,11,2955,3.26
+Stress test (16 heavy),+ AC-3 (MAC),11,True,52,4,2728,3.18
+Stress test (16 heavy),+ AC-3 (MAC),12,False,20106,20106,76835,223.08
+Stress test (16 heavy),+ AC-3 (MAC),13,True,433,385,3796,7.03
+Stress test (16 heavy),+ AC-3 (MAC),14,True,64,16,2957,3.34
+Stress test (16 heavy),+ AC-3 (MAC),15,False,20130,20130,72051,216.1
+Stress test (16 heavy),+ AC-3 (MAC),16,True,51,3,2591,3.1
+Stress test (16 heavy),+ AC-3 (MAC),17,True,1687,1639,8455,22.12
+Stress test (16 heavy),+ AC-3 (MAC),18,True,63,15,2736,3.26
+Stress test (16 heavy),+ AC-3 (MAC),19,False,20111,20111,68956,218.07
+Sudoku (easy),Plain backtracking,0,False,20040,20040,615070,111.66
+Sudoku (easy),+ MRV,0,True,81,0,1913,20.16
+Sudoku (easy),+ MRV + LCV,0,True,81,0,30147,23.16
+Sudoku (easy),+ forward checking,0,True,81,0,7058,13.42
+Sudoku (easy),+ AC-3 (MAC),0,True,81,0,26333,13.91
+Sudoku (hard),Plain backtracking,0,False,20032,20032,609940,116.34
+Sudoku (hard),+ MRV,0,True,2516,2435,124335,673.65
+Sudoku (hard),+ MRV + LCV,0,True,2516,2435,1958559,883.6
+Sudoku (hard),+ forward checking,0,True,3325,3244,220169,413.93
+Sudoku (hard),+ AC-3 (MAC),0,True,1703,1622,568676,363.89

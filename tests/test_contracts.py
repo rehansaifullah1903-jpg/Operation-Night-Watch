@@ -1,8 +1,6 @@
-"""Checks the hand-offs in shared/contracts.md. Run before every PR:
+"""Checks the hand-offs between the game's parts (see shared/contracts.md).
 
     python -m pytest tests -q
-
-If a test fails after your change, you broke a contract another member relies on.
 """
 import os
 import sys
@@ -12,83 +10,97 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 
+import numpy as np  # noqa: E402
 import pygame  # noqa: E402
 
 pygame.init()
+pygame.display.set_mode((1, 1))
 
-from alert import FuzzyAlert, calculate_velocity  # noqa: E402
+import level_design as LD  # noqa: E402
+from agents import Commander, PatrolDrone, ReflexTurret, Sensor  # noqa: E402
 from Chain import Chain  # noqa: E402
 from coin import Coin  # noqa: E402
-from MainMenu import DifficultySettings  # noqa: E402
-from rope_optimizer import RopeOptimizer  # noqa: E402
-from smart_blue_tentacle import SmartBlueTentacle  # noqa: E402
-from smart_verlet_rope import SmartVerletRope  # noqa: E402
+from minefield import Minefield  # noqa: E402
 
-WORLD = (3200, 2400)
 START = pygame.Rect(1400, 2350, 200, 50)
 END = pygame.Rect(1500, 0, 100, 50)
 
 
-# 1. Base layout -> turrets (Member 1 -> Member 2)
-def test_layout_genes_are_x_y_length_points():
-    layout = RopeOptimizer(WORLD, 5, START, END).init_population()[0]
-    assert len(layout) == 5
-    for gene in layout:
-        x, y, length, points = gene
-        assert all(isinstance(v, int) for v in gene)
+# ---------- level design (LP + CSP + map colouring + UCS + game theory) ----------
+def _plan(difficulty="MEDIUM", seed=11):
+    plan = LD.design_level(difficulty, START, END, seed=seed)
+    import random
+    return LD.finish_plan(plan, START, END, [], [], [], random.Random(seed))
 
 
-def test_turret_builds_from_a_layout_gene():
-    x, y, length, points = RopeOptimizer(WORLD, 1, START, END).init_population()[0][0]
-    turret = SmartVerletRope((x, y), points, length)
-    assert hasattr(turret, "points") and hasattr(turret, "is_visible")
+def test_lp_budget_respects_every_constraint():
+    for difficulty in ("EASY", "MEDIUM", "HARD"):
+        result, counts = LD.plan_budget(difficulty, 46)
+        assert sum(LD.COST[k] * n for k, n in counts.items()) <= LD.BUDGET[difficulty] + 1e-9
+        assert all(counts[k] <= LD.STOCK[k] for k in counts)
+        assert counts["turret"] + counts["mines"] <= int(0.25 * 46)
 
 
-# 2. Enemies -> detection meter (Member 2 -> Member 3)
-def test_enemies_expose_what_the_alert_reads():
-    for enemy in (SmartVerletRope((100, 100), 30, 5), SmartBlueTentacle((100, 100), points=5, segment_length=40)):
-        assert len(enemy.points) == len(enemy.velocities)
-        assert isinstance(calculate_velocity(enemy), float)
+def test_csp_placement_meets_all_constraints():
+    plan = _plan()
+    assert plan.sectors[plan.start_sector] == "empty" and plan.sectors[plan.end_sector] == "empty"
+    for sector, value in plan.sectors.items():
+        if value in LD.HEAVY:
+            assert all(plan.sectors[n] not in LD.HEAVY for n in LD.sector_neighbors(sector))
+    for kind, n in plan.counts.items():
+        assert sum(1 for v in plan.sectors.values() if v == kind) == n
 
 
-def test_alert_accepts_both_threat_types():
-    alert = FuzzyAlert()
-    alert.update_danger_level([(40.0, 5.0, "rope"), (40.0, 5.0, "tentacle")])
-    assert 0.0 <= alert.danger_level <= 1.0
+def test_alarm_channels_are_a_valid_map_colouring():
+    plan = _plan()
+    for sector, channel in plan.channels.items():
+        for n in LD.sector_neighbors(sector, diagonal=True):
+            assert plan.channels[n] != channel
 
 
-# 3. Difficulty -> everyone (Member 3)
-def test_difficulty_has_the_keys_main_reads():
-    settings = DifficultySettings()
-    for level in ("EASY", "MEDIUM", "HARD"):
-        settings.set_difficulty(level)
-        s = settings.get_settings()
-        for key in ("num_slimes", "num_tentacles", "num_ropes"):
-            assert isinstance(s[key], int)
+def test_safest_route_and_nash_strategy():
+    plan = _plan()
+    assert plan.route[0] == LD.cell_of(*START.center) and plan.route[-1] == LD.cell_of(*END.center)
+    assert abs(sum(plan.equilibrium.row_strategy) - 1) < 1e-6
+    assert 0 <= plan.commander_choice < len(LD.COMMANDER_ACTIONS)
 
 
-# 4. Commando and intel (Member 3 -> everyone)
-def test_commando_and_intel_attributes():
+# ---------- agents ----------
+def test_reflex_turret_rules_and_rope_interface():
+    t = ReflexTurret((500, 500), 30, 5)
+    assert t.choose_action("Close") == "attack" and t.choose_action("Nearby") == "ambush"
+    assert len(t.points) == len(t.velocities) and hasattr(t, "is_visible")
+
+
+def test_drone_chases_and_catches_a_still_squad():
+    drone = PatrolDrone((400, 400), [(400, 400)])
+    caught = any(drone.update((560, 440)) for _ in range(400))
+    assert caught and drone.last_search is not None and drone.last_search.nodes > 0
+
+
+def test_commander_belief_follows_the_squad():
+    sensors = [Sensor(x, y, "A") for x in range(200, 3200, 400) for y in range(200, 2400, 400)]
+    commander = Commander(sensors, [], [LD.cell_of(*START.center)])
+    squad = pygame.Vector2(START.center)
+    for step in range(120):                      # walk straight up the map
+        squad.y -= 6
+        commander.update(0.25, squad, "run")
+    r, c = np.unravel_index(int(commander.belief.argmax()), commander.belief.shape)
+    true_c, true_r = LD.cell_of(*squad)
+    assert abs(c - true_c) + abs(r - true_r) <= 4
+    path, accuracy = commander.reconstruct()
+    assert len(path) == len(commander.true_cells) and accuracy > 0.3
+
+
+# ---------- player side ----------
+def test_squad_and_intel_attributes():
     chain = Chain((1600, 2300), 5, 20, 3.14159 / 4)
     assert len(chain.joints[0]) == 2
     coin = Coin((1650, 2300), follow_distance=20)
     assert hasattr(coin, "position") and coin.collected is False
 
 
-# Member 1: base layout guarantees (GA + CSP)
-def test_base_layout_is_valid_and_solvable():
-    from rope_optimizer import generate_base_layout
-    ropes, mines, opt = generate_base_layout(WORLD, 20, 4, START, END, seed=7, max_generations=15)
-    assert len(ropes) == 20 and len(mines) == 4
-    assert all(len(g) == 4 for g in ropes) and all(len(g) == 3 for g in mines)
-    for gene in ropes + mines:
-        assert not opt.touches_safe_zone(gene)          # C1, C2
-    path = opt.best_path                                 # C3
-    assert path and path[0] in opt.start_cells and path[-1] in opt.end_cells
-
-
 def test_minefield_triggers_only_on_a_mine():
-    from minefield import Minefield
     field = Minefield(500, 500, 60)
     chain = Chain((0, 0), 5, 20, 3.14159 / 4)
     assert field.update(chain) is False
