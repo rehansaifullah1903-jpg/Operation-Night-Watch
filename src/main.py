@@ -286,10 +286,12 @@ def main():
             if first_person:
                 target = fp_view.move_target(chain, pygame.mouse.get_rel()[0])
             else:
-                # third person: the squad heads for the cursor, no faster than running pace
+                # third person: the squad heads for the cursor; the further the cursor, the faster
+                # (about 75 px away = walking pace, 150 px = running) so creeping quietly is possible
                 aim = pygame.Vector2(pygame.mouse.get_pos()) + camera.offset
                 step = aim - head_before
-                target = head_before + (step if step.length() <= RUN_SPEED else step.normalize() * RUN_SPEED)
+                speed = min(RUN_SPEED, step.length() / 25.0)
+                target = head_before + (step.normalize() * speed if step.length() > 0 else step)
             state["time"] += dt
             chain.update(target)
             speed = pygame.Vector2(chain.joints[0]).distance_to(head_before)

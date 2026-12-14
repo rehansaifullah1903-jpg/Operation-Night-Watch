@@ -1,29 +1,31 @@
 # Operation Nightfall — CS-272 Artificial Intelligence Semester Project
 
-A top-down stealth game. A commando slips into an enemy base at night, steals an intel briefcase and reaches the extraction helipad. Turrets, minefields and patrol drones stand in the way, and a detection meter warns you when you're about to be spotted. The game shows four AI techniques working together:
+A stealth game in which every enemy decision comes from an algorithm on the CS-272 syllabus. A three-person squad slips into an enemy base at night, steals an intel briefcase and reaches the extraction helipad. You can play from above (third person) or through the squad leader's eyes (first person).
 
-| Technique | Where | What it does |
-|---|---|---|
-| Genetic Algorithm + Constraint Satisfaction | `src/rope_optimizer.py` | Places turrets and minefields so the insertion point and helipad are never covered and a path always exists |
-| Q-Learning (reinforcement learning) | `src/smart_verlet_rope.py`, `src/smart_blue_tentacle.py` | Turrets learn when to track and fire; drones learn to hunt the commando or snatch the intel. What they learn is kept across games |
-| Fuzzy Logic | `src/alert.py` | Turns threat distance, speed and line of sight into a detection level shown on a radar meter |
-| Difficulty tuning | `src/MainMenu.py` | Easy / Medium / Hard change how many enemies there are and how smart they are |
+The enemy is an AI **commander** that:
+- designs the base with **linear programming** and a **CSP**,
+- decides where to send extra patrols using **game theory**,
+- tracks you through noisy motion sensors with **Bayesian filtering (an HMM)**,
+- hunts you with drones that path-find with **A\*** and chase with **minimax + alpha-beta**,
+- and, when the mission ends, replays its **Viterbi** reconstruction of the route you took.
 
-Workflow: Generate base layout (GA + CSP) > Commando moves > Enemies act (Q-learning) > Assess detection (fuzzy) > Learn and save Q-tables
+Every algorithm is written from scratch in `src/ai/` (no AI libraries). Each one has a textbook test and an experiment with a graph.
 
-## Current state
-`main` holds the first working version of the game (eel, coin, ropes and tentacles). Each member turns their own part into its Nightfall version on their branch (see `docs/tasks/`). The table below shows what becomes what.
+## Course topics → where they are in the game
 
-| Current version | Nightfall (target) | File | Owner |
-|---|---|---|---|
-| Eel / chain | Commando | `Chain.py` | Member 3 |
-| Coin | Intel briefcase | `coin.py` | Member 3 |
-| Slime obstacles | Walls, crates and searchlights (cover that blocks line of sight) | `SlimeObstacle.py` | Member 3 |
-| Red screen tint | Detection meter (radar HUD) | `alert.py` | Member 3 |
-| Rope traps | Sentry turrets | `smart_verlet_rope.py` | Member 2 |
-| Blue tentacles | Patrol drones | `smart_blue_tentacle.py` | Member 2 |
-| Rope placement (GA) | Turret and minefield placement (GA + CSP) | `rope_optimizer.py`, `minefield.py` | Member 1 |
-| Start / End Area, map | Insertion point / extraction helipad, night-time base map | `main.py`, `camera.py` | Member 1 |
+| Course topic | In the game | Code | See it live | Evidence |
+|---|---|---|---|---|
+| Intelligent agents | Turrets are **simple reflex** agents, drones are **goal-based**, the commander is **utility-based** | `src/agents.py` | Watch the drones switch patrol → investigate → chase | [AI design](docs/AI_DESIGN.md#1-intelligent-agents) |
+| Search: BFS, UCS, Greedy, A* | UCS finds the squad's safest route through the danger map; drones travel with A* | `src/ai/search.py` | **P** shows the UCS route, **I** shows A* nodes expanded | `experiments/results/search_comparison.png` |
+| Adversarial search: Minimax, alpha-beta | A drone that spots you chases you with depth-4 minimax and alpha-beta pruning | `src/ai/adversarial.py` | **I** shows nodes searched and cut-offs during a chase | `experiments/results/alphabeta_pruning.png` |
+| Game theory | Commander vs squad corridor game: payoff matrix, dominance, saddle point, Nash mixed strategy | `src/ai/game_theory.py` | **G** shows the payoff matrix and the commander's Nash strategy | `experiments/results/game_theory_corridors.png` |
+| Linear programming: Simplex | Buys the defence mix within a budget; also solves the Nash equilibrium (with dual values) | `src/ai/lp.py` | **I** shows the pivots and threat score | `experiments/results/lp_budget.png` |
+| CSPs: backtracking, MRV, LCV, forward checking, AC-3 | Places defences in the 8 × 6 sectors; alarm channels are a **map-colouring** CSP | `src/ai/csp.py`, `src/level_design.py` | **I** shows assignments and backtracks; sensor lights show the channels | `experiments/results/csp_heuristics.png` |
+| Probability and Bayes' rule | Sensor model: P(fire \| squad nearby, noise); your speed changes how loud you are | `src/agents.py` (`Sensor`) | The **STILL / WALK / RUN** tag on the detection panel | [AI design](docs/AI_DESIGN.md#6-probability-hmms-and-viterbi) |
+| Hidden Markov Models | The commander's belief over the squad's position, updated every 0.25 s | `src/ai/hmm.py` | **B** shows the belief heatmap; the minimap shows it too | `experiments/results/hmm_tracking.png` |
+| Viterbi | After the mission: the most likely route the squad took | `src/ai/hmm.py` | End screen: your path vs the Viterbi guess | `experiments/results/hmm_tracking.png` |
+
+Full explanations, design decisions and measured results are in **[docs/AI_DESIGN.md](docs/AI_DESIGN.md)**.
 
 ## Run it
 
@@ -35,32 +37,66 @@ cd src
 python main.py
 ```
 
-Pygame wheels are reliable on Python 3.12. Very new Python versions may not have one yet. The first load takes a few seconds while the genetic algorithm runs. Each run writes `*_learning.json` Q-tables into `src/`. They are git-ignored, so each member trains their own.
+Pygame wheels are reliable on Python 3.12; very new Python versions may not have one yet.
 
-Controls: click the **INSERTION** pad to deploy, move the mouse to steer, grab the intel and reach the **H** helipad. Press **M** for the full map and **P** to show the safe route the level generator found.
+**Controls:** pick a difficulty, **Play**, then click or press **Space** to deploy.
 
-## Folder layout
-- `src/` — the game (one Python package, because every file imports the others)
-- `shared/contracts.md` — the hand-offs between members' code (data formats, attribute names, difficulty keys). Change only by agreement
-- `docs/tasks/` — each member's task sheet: what to build, which files, what done looks like
-- `docs/report/` — one report section file per member, plus how they're merged
-- `experiments/member1_ga/`, `member2_qlearning/`, `member3_fuzzy/` — each member's experiment script (starter code with TODOs)
-- `experiments/results/` — CSVs and graphs, named `m1_…`, `m2_…`, `m3_…`
-- `tests/` — contract checks; run `python -m pytest tests -q` before every PR
-- `.github/pull_request_template.md` — the checklist every PR fills in
+| Key | Action |
+|---|---|
+| Mouse (third person) | Steer the squad. The further the cursor, the faster it moves: moving slowly is quieter. |
+| W A S D, Shift, mouse (first person) | Move, run, look |
+| V | Switch first / third person |
+| M | Full map |
+| P | Safest route (UCS) |
+| B | The commander's belief map (HMM) |
+| G | Corridor game: payoff matrix and Nash strategy |
+| I | Live statistics from every algorithm |
 
-The game is a single program, so there are no per-member code folders. Ownership is **by file** (table above).
+**Goal:** grab the glowing briefcase (about halfway along the safe route), then reach the **H** helipad. Laser beams, searchlights and hidden mines are deadly on contact; a drone that catches you ends the mission. Standing still makes sensors far less likely to fire, and drones only spot a still squad up close.
 
-## Rules
-1. Edit only the files you own. If you need a change in someone else's file, ask them or open an issue.
-2. `main.py` is the integration point. Tell Member 1 before you change how your part is called from it.
-3. Work on your own branch (`member1`, `member2`, `member3`) and open a pull request into `main`. Do not push to `main` directly.
-4. Before you open a PR, run the game on all three difficulties and make sure it starts, plays and ends without errors.
-5. Keep class names and function signatures the same unless you agree a change with the group. Rename what the player sees, not the API, so the other branches still merge.
-6. Do not commit `.venv/`, `__pycache__/`, or your `*_learning.json` files (they are in `.gitignore`).
-7. Small, clear commits: one change per commit, with a message that says what changed.
+## Tests and experiments
+
+```sh
+python -m pytest tests -q                       # 30 tests: textbook cases for every algorithm + game contracts
+python experiments/search_comparison.py         # BFS vs UCS vs Greedy vs A*
+python experiments/csp_heuristics.py            # plain backtracking vs MRV, LCV, forward checking, AC-3 (+ Sudoku)
+python experiments/lp_budget.py                 # optimal defence mix and shadow prices
+python experiments/game_theory_corridors.py     # Nash mixed strategy vs pure strategies
+python experiments/alphabeta_pruning.py         # minimax vs alpha-beta node counts by depth
+python experiments/hmm_tracking.py              # filtering vs Viterbi accuracy by squad noise
+python experiments/ga_baseline.py               # the original genetic algorithm, kept as a baseline
+```
+
+Each script writes a CSV and a PNG to `experiments/results/`.
+
+## Project layout
+
+```
+src/
+  ai/                 the course algorithms, pure Python + numpy, no pygame
+    search.py  csp.py  lp.py  game_theory.py  adversarial.py  hmm.py
+  level_design.py     the commander's base design: LP -> CSP -> map colouring -> UCS -> game theory
+  agents.py           ReflexTurret, PatrolDrone, Sensor, Commander
+  main.py             game loop, Level object, overlays
+  first_person.py     first-person (raycast-style) view
+  hud.py              HUD, overlays, mission screens, Viterbi replay
+  nightfall_skin.py   Nightfall visuals for the game objects
+  Chain.py coin.py SlimeObstacle.py smart_verlet_rope.py minefield.py camera.py MainMenu.py
+  rope_optimizer.py   the original genetic algorithm (baseline only, not used by the game)
+tests/                pytest suite
+experiments/          one script per course topic + results/
+docs/AI_DESIGN.md     how and why each algorithm is used, with results
+docs/tasks/           who owns what
+docs/report/          report sections
+assets/               crosshairs, textures (all CC0, see assets/CREDITS.md)
+```
 
 ## Team
-1. Muhammad Rehan
-2. Abdul Rahman Haider
-3. Abdullah Ijaz
+
+| Member | Owns | Course topics |
+|---|---|---|
+| 1. Muhammad Rehan (repo lead) | `ai/search.py`, `ai/csp.py`, `ai/lp.py`, `level_design.py`, `main.py` | Search, CSPs, Linear programming |
+| 2. Abdul Rahman Haider | `ai/adversarial.py`, `ai/game_theory.py`, `PatrolDrone` | Adversarial search, Game theory |
+| 3. Abdullah Ijaz | `ai/hmm.py`, `Commander`, `Sensor`, `ReflexTurret` | Intelligent agents, Probability, HMMs, Viterbi |
+
+Task sheets: [`docs/tasks/`](docs/tasks/). Rules: work on your own branch (`member1/2/3`), open a pull request into `main`, run the tests before every PR, never commit `.venv/` or `__pycache__/`.
