@@ -25,6 +25,8 @@ VARIANTS = [
     ("Uniform strategy\n(not Nash)", {"strategy": "uniform"}),
     ("Fixed strategy\n(always Centre)", {"strategy": 1}),
     ("Selfish drones\n(PD equilibrium)", {"share_alarms": False}),
+    ("Rule-based baseline\n(all AI off)", {"tracker": False, "chase": "direct",
+                                            "strategy": "uniform", "share_alarms": False}),
 ]
 
 
@@ -53,7 +55,7 @@ def main(levels=150, style="sneak"):
               f"(95% CI {lo:.0%}-{hi:.0%})   caught by drones {caught[-1]:5.1f}%")
 
     fig, ax = plt.subplots(figsize=(11, 4.6))
-    colors = [_setup.COLORS[0]] + [_setup.COLORS[5]] * (len(names) - 1)
+    colors = [_setup.COLORS[0]] + [_setup.COLORS[5]] * (len(names) - 2) + [_setup.COLORS[1]]
     ax.bar(range(len(names)), rates, color=colors,
            yerr=[[r - l for r, l in zip(rates, lows)], [h - r for r, h in zip(rates, highs)]], capsize=6)
     ax.axhline(rates[0], color=_setup.COLORS[0], linestyle="--", linewidth=1)

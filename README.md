@@ -1,119 +1,208 @@
-# Operation Nightfall — CS-272 Artificial Intelligence Semester Project
+# Operation Nightfall — AI for Security Patrol Planning
 
-A stealth game in which every enemy decision comes from an algorithm on the CS-272 syllabus. A three-person squad slips into an enemy base at night, steals an intel briefcase and reaches the extraction helipad. You can play from above (third person) or through the squad leader's eyes (first person).
+**CS-272 Artificial Intelligence · Semester Project · NUST SEECS · Instructor: Dr. Sohail Iqbal**
 
-The enemy is an AI **commander** that:
-- designs the base with **linear programming** and a **CSP**,
-- decides where to send extra patrols using **game theory**,
-- tracks you through noisy motion sensors with **Bayesian filtering (an HMM)**,
-- hunts you with drones that path-find with **A\*** and chase with **minimax + alpha-beta**,
-- and, when the mission ends, replays its **Viterbi** reconstruction of the route you took.
+**Team:** Muhammad Rehan, Abdul Rahman Haider, Abdullah Ijaz
 
-Every algorithm is written from scratch in `src/ai/` (no AI libraries). Each one has a textbook test and an experiment with a graph, and an **ablation study** measures what each component adds to the enemy. Every line of the game is our own. Graphics use CC0 assets; the sound is synthesised in code.
+**Links:** YouTube demo: *added after upload* · Slides: [`docs/Operation-Nightfall-Slides.pdf`](docs/Operation-Nightfall-Slides.pdf)
 
-## Course topics → where they are in the game
+An AI security commander defends a night-time base against an infiltration team. It plans the defences, randomises its patrols, tracks intruders through noisy motion sensors and chases them with drones. Every decision it makes comes from an algorithm in the course, and the whole system runs as a playable stealth game, so you can watch it think.
 
-| Course topic | In the game | Code | See it live | Evidence |
-|---|---|---|---|---|
-| Intelligent agents | Turrets are **simple reflex** agents, drones are **goal-based**, the commander is **utility-based** | `src/agents.py` | Watch the drones switch patrol → investigate → chase | [AI design](docs/AI_DESIGN.md#1-intelligent-agents) |
-| Search: BFS, UCS, Greedy, A* | UCS finds the squad's safest route through the danger map; drones travel with A* | `src/ai/search.py` | **P** shows the UCS route, **I** shows A* nodes expanded | `experiments/results/search_comparison.png` |
-| Adversarial search: Minimax, alpha-beta | A drone that spots you chases you with depth-4 minimax and alpha-beta pruning | `src/ai/adversarial.py` | **T** draws the drone's minimax tree during a chase | `experiments/results/alphabeta_pruning.png` |
-| Game theory | Commander vs squad corridor game (payoff matrix, dominance, saddle point, Nash); the drone alarm **Prisoner's Dilemma**; the **sequential** version solved by backward induction | `src/ai/game_theory.py` | **G** shows all three | `game_theory_corridors.png`, `ablation_study.png` |
-| Linear programming: Simplex | Buys the defence mix within a budget; also solves the Nash equilibrium (with dual values) | `src/ai/lp.py` | **I** shows the pivots and threat score | `experiments/results/lp_budget.png` |
-| CSPs: backtracking, MRV, LCV, forward checking, AC-3 | Places defences in the 8 × 6 sectors; alarm channels are a **map-colouring** CSP | `src/ai/csp.py`, `src/level_design.py` | **I** shows assignments and backtracks; sensor lights show the channels | `experiments/results/csp_heuristics.png` |
-| Probability and Bayes' rule | Sensor model: P(fire \| squad nearby, noise); your speed changes how loud you are | `src/agents.py` (`Sensor`) | The **STILL / WALK / RUN** tag on the detection panel | [AI design](docs/AI_DESIGN.md#6-probability-hmms-and-viterbi) |
-| Hidden Markov Models | The commander's belief over the squad's position, updated every 0.25 s; a **particle filter** for comparison | `src/ai/hmm.py`, `src/ai/particle_filter.py` | **B** shows the belief heatmap; the minimap shows it too | `hmm_tracking.png`, `particle_filter_vs_hmm.png` |
-| Viterbi | After the mission: the most likely route the squad took | `src/ai/hmm.py` | End screen: your path vs the Viterbi guess | `experiments/results/hmm_tracking.png` |
+![Commander's briefing: LP budget, CSP placement and the Nash strategy](docs/img/briefing.png)
 
-Full explanations, design decisions and measured results are in **[docs/AI_DESIGN.md](docs/AI_DESIGN.md)**.
+---
 
-## Run it
+## 1. Problem
+
+**What we solve.** A security team has limited resources (guards, cameras, sensors, patrol drones) and a site to protect. It must decide:
+
+1. what to buy;
+2. where to put it;
+3. how to patrol unpredictably;
+4. how to find an intruder it can't see directly, only through unreliable sensors;
+5. how to catch them.
+
+**For whom.** This is aimed at:
+
+- **Security planners** for facilities such as depots, campuses and airports, who need defences and patrols that an intruder can't predict.
+- **Game designers**, who need enemies that act believably from what they actually sense instead of cheating with perfect knowledge.
+
+**Why it matters.** Predictable patrols get exploited. Game-theoretic randomised patrolling is used in real deployments, such as ARMOR at Los Angeles International Airport (Pita et al., 2008). Tracking a hidden target from noisy sensors is the same HMM filtering problem studied in robotics. Our game is a safe, measurable test bed for these ideas: we can play thousands of missions and count how often the intruder gets through.
+
+## 2. AI techniques and why we chose them
+
+The enemy commander is a pipeline. Each step uses the course technique that fits that sub-problem:
+
+| Sub-problem | Technique (course topic) | Why this technique | Code |
+|---|---|---|---|
+| What defences to buy within a budget | **Linear programming**, our own tableau Simplex | A linear objective (threat) under linear limits (budget, stock); the dual values explain which limit binds | `src/ai/lp.py` |
+| Where to place them on the 8 × 6 sector grid | **CSP**: backtracking + MRV + AC-3; alarm channels as **map colouring** | Hard rules (heavy defences may not touch, count limits, a path must exist) are constraints, not a score | `src/ai/csp.py`, `src/level_design.py` |
+| Which corridor to reinforce | **Game theory**: payoff matrix, dominance, saddle point, **Nash** mixed strategy solved with the LP; a **Prisoner's Dilemma** for alarm sharing; a **sequential game** by backward induction | No level has a saddle point, so the only safe plan is to randomise, as in real patrol scheduling | `src/ai/game_theory.py` |
+| Safest route and drone travel | **Search**: BFS, UCS, Greedy, **A\*** | UCS gives the least-danger route; A* with an admissible heuristic plans drone travel fast | `src/ai/search.py` |
+| Where is the intruder? | **Bayes' rule, HMM filtering**; **Viterbi** after the mission; a particle filter for comparison | The commander never sees the squad, only sensors that fire with a probability that depends on distance and noise | `src/ai/hmm.py`, `src/ai/particle_filter.py` |
+| Catching a spotted intruder | **Minimax with alpha-beta** pruning, now also with walls | A chase is a two-player zero-sum game; alpha-beta keeps it real-time | `src/ai/adversarial.py` |
+| Who does what | **Intelligent agents**: reflex turrets, goal-based drones, a utility-based commander | Each unit gets the simplest agent design that does its job | `src/agents.py` |
+
+Every algorithm is written from scratch in Python (numpy only, no AI libraries) and checked against a textbook example in `tests/test_ai_algorithms.py`.
+
+## 3. Environment and data
+
+We use a **self-developed simulator**, the game itself. There is no external dataset: every level is generated from a seed, so every result can be reproduced exactly.
+
+| | |
+|---|---|
+| **World** | 3,000 × 2,400 px base; the 40 × 30 cell grid (1,200 cells) is used by search and the HMM; the 8 × 6 sector grid (48 sectors) is used by the CSP |
+| **State** | Squad position, speed (still / walk / run) and stamina; every turret, searchlight, mine, sensor and drone; the commander's belief over the 1,200 cells |
+| **Observations** | About 47 motion sensors. Each fires with a probability that depends on distance and on how loud the squad is: running is loud, standing still is nearly silent |
+| **Actions** | Squad: move in any direction at any speed. Commander: dispatch drones. Drones: 4-way moves when chasing |
+| **Difficulty** | Easy / Medium / Hard change the LP budget (36 / 70 / 92) and the drones' speed and sight |
+| **Pre-processing** | The map is turned into a danger grid for UCS, sensor readings into likelihood grids for the HMM, and the board into a grid game for minimax |
+| **Evaluation data** | A headless bot (`experiments/bot.py`) plays the same seeded levels without a window (about 0.1 s each), so we can run hundreds of missions per setting |
+
+## 4. Install and run
+
+You need Python 3.12; pygame does not yet have wheels for newer versions.
 
 ```sh
+git clone https://github.com/rehansaifullah1903-jpg/Operation-Nightfall.git
+cd Operation-Nightfall
 python3.12 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cd src
-python main.py
+python -m pytest tests -q            # 39 tests
+cd src && python main.py             # play
 ```
 
-Pygame wheels are reliable on Python 3.12; very new Python versions may not have one yet.
-
-**Flow:** menu → **commander's briefing** (watch the LP, CSP, map colouring and game theory build your level) → deploy → mission → after-action report with the Viterbi replay. Or double-click the packaged app (see *Demo kit*).
+**Flow:** menu (pick a difficulty) → **commander's briefing**, which replays the LP, CSP, map colouring and Nash draw that built your level → mission → after-action report with the Viterbi replay.
 
 | Key | Action |
 |---|---|
-| Mouse (third person) | Steer the squad. The further the cursor, the faster it moves: slow is quiet. Sprinting uses stamina (about 4 s). |
+| Mouse (third person) | Steer: the further the cursor, the faster and louder you move |
 | W A S D, Shift, mouse (first person) | Move, run, look |
-| V | Switch first / third person |
-| M | Full map |
+| V | Switch between first and third person |
 | P | Safest route (UCS) |
 | B | The commander's belief map (HMM) |
-| G | Corridor game: payoff matrix and Nash strategy |
-| T | Think mode: drones' A* explored cells and paths, and a chasing drone's minimax tree |
+| G | Game theory: payoff matrix, Nash mix, sequential game, Prisoner's Dilemma |
+| T | Think mode: the drones' A* searches and a chasing drone's minimax tree |
 | I | Live statistics from every algorithm |
+| M | Full map |
 | Esc | Back to the menu |
 
-**Goal:** grab the glowing briefcase (about halfway along the safe route), then reach the **H** helipad. Sweeping laser turrets, moving searchlights and hidden mines are deadly on contact, and a drone that catches you ends the mission. Standing still makes sensors far less likely to fire and drones only spot a still squad up close, so sneaking is the strongest way to play (see the balance results).
+**Goal:** grab the intel briefcase and reach the helipad (H). Lasers, searchlights and mines end the mission on contact, and so does a drone that catches you.
 
-## Tests and experiments
+## 5. Evaluation
 
-```sh
-python -m pytest tests -q                       # 30 tests: textbook cases for every algorithm + game contracts
-python experiments/search_comparison.py         # BFS vs UCS vs Greedy vs A*
-python experiments/csp_heuristics.py            # plain backtracking vs MRV, LCV, forward checking, AC-3 (+ Sudoku)
-python experiments/lp_budget.py                 # optimal defence mix and shadow prices
-python experiments/game_theory_corridors.py     # Nash mixed strategy vs pure strategies
-python experiments/alphabeta_pruning.py         # minimax vs alpha-beta node counts by depth
-python experiments/hmm_tracking.py              # filtering vs Viterbi accuracy by squad noise
-python experiments/particle_filter_vs_hmm.py    # particle filter vs the exact HMM
-python experiments/balance_check.py             # sneak vs walk vs run, 100 levels each, with 95% CIs
-python experiments/ablation_study.py            # what each AI component adds (900 headless missions)
-python experiments/ga_baseline.py               # a genetic-algorithm level generator, kept as a baseline
-```
+**Main metric:** the **intruder success rate**, the share of missions the bot wins on the same 150 seeded Medium levels. Lower means a stronger defence. We report 95% Wilson confidence intervals.
 
-The tests and a headless smoke test run on every push and pull request (`.github/workflows/tests.yml`).
+**Baseline:** a **rule-based enemy with every AI component off**:
 
-## Demo kit
+- drones go to the raw alarm, with no HMM;
+- reinforcements are chosen uniformly at random, with no Nash strategy;
+- drones fly straight at the squad, with no minimax;
+- drones keep sightings to themselves.
 
-- **One-click app:** `sh scripts/build_app.sh` builds `builds/Operation Nightfall.app` (on Windows, an `.exe` folder). Nothing else needs installing on the presentation machine.
-- **Demo video:** `python scripts/record_demo.py` records a scripted mission showing every overlay into `builds/demo.mp4`.
-- **Headless bot:** `experiments/bot.py` plays the game without a window, for experiments and CI.
+| Enemy | Intruder success | 95% CI | Caught by drones |
+|---|---|---|---|
+| Rule-based baseline (all AI off) | 60.0% | 52–67% | 7% |
+| **AI commander (full)** | **39.3%** | **32–47%** | **34%** |
 
-Each script writes a CSV and a PNG to `experiments/results/`.
+The AI commander cuts the intruder's success by **21 points, a 35% relative drop**, and the confidence intervals don't overlap. The **ablation study** removes one component at a time to show what each one adds:
+
+| Component removed | Intruder success | Reading |
+|---|---|---|
+| HMM tracker | 51% (+12) | Matters most |
+| Nash strategy (uniform instead) | 45% (+6) | Helps; the intervals overlap |
+| Alarm sharing (PD defection) | 43% (+3) | Helps a little |
+| Minimax (direct chase instead) | 37% (−3) | No gain on an open map (see Analysis) |
+
+Each algorithm is also compared with its own simple baseline:
+
+| Algorithm | Baseline | Result |
+|---|---|---|
+| A* | UCS / BFS | Same optimal path with 54 nodes expanded instead of 804 (15× fewer) |
+| Alpha-beta, move ordering | Plain minimax | 84 nodes instead of 696 at depth 4; 220 instead of 3,404 at depth 5 |
+| CSP, MRV + AC-3 | Plain backtracking; the inherited GA generator | Levels solve in ≤ 3 backtracks and under 7 ms; the GA needs about 120 generations (about 1.7 s) |
+| Nash mixed strategy | Best pure strategy | Guarantees 29.8% detection instead of 27.3% |
+| Viterbi | Live filtering | Places a walking squad within one cell 54% of the time instead of 9% |
+| Exact HMM | Particle filter | Mean error 4.3 cells; a 1,000-particle filter gets 4.9 cells and is 5× slower |
+
+Each number is reproduced by one script: `python experiments/<name>.py` writes a CSV and a graph to `experiments/results/`. Full details are in [docs/AI_DESIGN.md](docs/AI_DESIGN.md).
+
+## 6. Analysis
+
+**What worked**
+- Probabilistic tracking is the biggest single gain. The commander never sees the squad, yet it narrows its belief down quickly from unreliable sensors.
+- The CSP makes every level valid by construction, in milliseconds.
+- The LP's dual values explained the difficulty levels: on Hard the limit is drone stock, not money.
+- The headless bot made testing statistical, and it found three real bugs.
+- Balance: sneaking wins 38%, walking 33% and running 10%, so the game rewards stealth as intended.
+
+**What didn't**
+- Minimax was no better than a straight chase on the open map, because the shortest path is already optimal there. Abdul Rahman's extension adds walls, where detours matter.
+- A fixed "always Centre" enemy beat Nash against our bot, only because the bot is predictable. Nash guarantees a worst case; it doesn't exploit one opponent.
+- Live filtering locates the squad within one cell only 5–9% of the time, because sensors are sparse.
+
+**Limitations**
+- The bot is one fixed policy, so the results measure the enemy against that bot, not against humans.
+- The HMM motion model ignores the squad's heading.
+- Minimax runs on a coarse 4-way grid.
+- 150 levels per variant leaves some intervals overlapping.
+
+**Improvements**
+- Learn the squad's loudness from sensor data.
+- Add a heading-aware HMM.
+- Test against several bot policies and with human players.
+- Run more levels per variant.
+- Make the drone chase use the real level walls.
+
+## 7. Team contribution
+
+Each member owns one part and can explain the whole pipeline. Task sheets are in [`docs/tasks/`](docs/tasks/) and report sections in [`docs/report/`](docs/report/).
+
+| Member | Owns | Course topics |
+|---|---|---|
+| **Muhammad Rehan** (lead) | `ai/search.py`, `ai/csp.py`, `ai/lp.py`, `level_design.py`, `world.py`, `main.py`, experiments, CI | Search, CSPs, Linear programming |
+| **Abdul Rahman Haider** | `ai/adversarial.py` (with walls), `ai/game_theory.py`, `PatrolDrone`, `experiments/pursuit_walls.py` | Adversarial search, Game theory |
+| **Abdullah Ijaz** | `ai/hmm.py`, `ai/particle_filter.py`, `Commander`, `Sensor`, `ReflexTurret`, `menu.py`, `audio.py` | Intelligent agents, Probability, HMMs, Viterbi |
+
+## 8. Sources and acknowledgements
+
+**Starting point.** The project began from [abdullah-naeem-gh/The_Annoying_Traps](https://github.com/abdullah-naeem-gh/The_Annoying_Traps), a pygame rope-physics game with a small genetic algorithm.
+
+- **What we kept.** Its GA (`rope_optimizer.py`, 85 lines originally) grew into our GA level generator. The game no longer uses it; it is kept only as a **baseline** in `experiments/ga_baseline.py`.
+- **What we removed.** Every other original file was replaced and deleted: the rope physics, the tentacles, the menu, the camera, the coins and the obstacles.
+- **What is ours.** Everything else: every algorithm in `src/ai/`, the enemy commander and agents, the world, both views, the HUD, the experiments and the tests.
+
+**Assets:** all CC0; see [`assets/CREDITS.md`](assets/CREDITS.md).
+
+- Crosshairs: Kenney.
+- Textures: ambientCG.
+- Night sky: Poly Haven.
+- All sound is synthesised in code (`src/audio.py`).
+
+**Libraries:** pygame (game window), numpy (arrays), matplotlib (graphs), pytest (tests).
+
+**References**
+
+1. S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson, 2020. Every algorithm and the textbook test cases.
+2. J. Pita, M. Jain, J. Marecki, F. Ordóñez, C. Portway, M. Tambe, C. Western, P. Paruchuri and S. Kraus, "Deployed ARMOR protection: the application of a game-theoretic model for security at the Los Angeles International Airport," *AAMAS*, 2008.
+3. J. Orkin, "Three States and a Plan: The A.I. of F.E.A.R.," *Game Developers Conference*, 2006.
+4. L. R. Rabiner, "A tutorial on hidden Markov models and selected applications in speech recognition," *Proceedings of the IEEE*, 77(2), 1989.
+5. S. Thrun, W. Burgard and D. Fox, *Probabilistic Robotics*, MIT Press, 2005.
 
 ## Project layout
 
 ```
-src/
-  ai/                 the course algorithms, pure Python + numpy, no pygame
-    search.py  csp.py  lp.py  game_theory.py  adversarial.py  hmm.py
-    particle_filter.py
-  level_design.py     the commander's base design: LP -> CSP -> map colouring -> UCS -> game theory
-  agents.py           ReflexTurret, PatrolDrone, Sensor, Commander
-  world.py            the game rules, headless (World.step); used by the game, the bot and CI
-  entities.py         Squad, Intel, Camera, Searchlight
-  minefield.py        hidden minefields
-  main.py             window, input, drawing; menu -> briefing -> mission
-  first_person.py     first-person (raycast-style) view
-  hud.py              HUD, overlays, briefing, minimax tree, mission screens, Viterbi replay
-  menu.py audio.py paths.py
-  rope_optimizer.py   a genetic-algorithm level generator (baseline only, not used by the game)
-tests/                pytest suite (37 tests)
-experiments/          one script per topic, the bot, balance and ablation studies + results/
-scripts/              app build and demo-video recording
-docs/AI_DESIGN.md     how and why each algorithm is used, with results
-docs/tasks/           who owns what
-docs/report/          report sections
-assets/               crosshairs, textures (all CC0, see assets/CREDITS.md)
+src/ai/          the course algorithms, from scratch (search, csp, lp, game_theory, adversarial, hmm, particle_filter)
+src/             the game: level_design, agents, world (headless rules), main, first_person, hud, menu, audio
+tests/           39 pytest tests: a textbook case for every algorithm, plus game contracts
+experiments/     one script per result, the headless bot, ablation and balance studies; results/ holds CSVs and graphs
+scripts/         one-click app build (PyInstaller) and scripted demo recording
+docs/            AI_DESIGN.md (full design and results), tasks/, report/, slides
 ```
 
-## Team
+The tests and a headless smoke run run on every push (`.github/workflows/tests.yml`).
 
-| Member | Owns | Course topics |
-|---|---|---|
-| 1. Muhammad Rehan (repo lead) | `ai/search.py`, `ai/csp.py`, `ai/lp.py`, `level_design.py`, `main.py` | Search, CSPs, Linear programming |
-| 2. Abdul Rahman Haider | `ai/adversarial.py`, `ai/game_theory.py`, `PatrolDrone` | Adversarial search, Game theory (incl. Prisoner's Dilemma, sequential games) |
-| 3. Abdullah Ijaz | `ai/hmm.py`, `ai/particle_filter.py`, `Commander`, `Sensor`, `ReflexTurret`, `menu.py`, `audio.py` | Intelligent agents, Probability, HMMs, Viterbi |
+## License
 
-Task sheets: [`docs/tasks/`](docs/tasks/). Rules: work on your own branch (`member1/2/3`), open a pull request into `main`, run the tests before every PR, never commit `.venv/` or `__pycache__/`.
+MIT, see [LICENSE](LICENSE). The assets are CC0.

@@ -899,3 +899,153 @@ Selfish drones (PD equilibrium),146,True,won,,12.5,True,0,0.42
 Selfish drones (PD equilibrium),147,True,won,,27.9,True,1,0.5675675675675675
 Selfish drones (PD equilibrium),148,False,failed,Caught in a searchlight.,20.0,False,3,0.2375
 Selfish drones (PD equilibrium),149,True,won,,30.1,True,1,0.44166666666666665
+Rule-based baseline (all AI off),0,True,won,,12.5,True,0,0.32653061224489793
+Rule-based baseline (all AI off),1,True,won,,15.3,True,0,0.4918032786885246
+Rule-based baseline (all AI off),2,True,won,,13.9,True,0,0.6545454545454545
+Rule-based baseline (all AI off),3,False,failed,Caught in a searchlight.,30.1,False,2,0.4
+Rule-based baseline (all AI off),4,True,won,,12.3,True,0,0.6458333333333334
+Rule-based baseline (all AI off),5,True,won,,12.5,True,0,0.16326530612244897
+Rule-based baseline (all AI off),6,True,won,,35.1,True,1,0.42857142857142855
+Rule-based baseline (all AI off),7,True,won,,14.9,True,0,0.423728813559322
+Rule-based baseline (all AI off),8,False,failed,Caught in a searchlight.,14.9,False,2,0.2542372881355932
+Rule-based baseline (all AI off),9,True,won,,19.0,True,0,0.5066666666666667
+Rule-based baseline (all AI off),10,True,won,,12.5,True,0,0.8367346938775511
+Rule-based baseline (all AI off),11,False,failed,Caught by a patrol drone.,23.8,True,1,0.6105263157894737
+Rule-based baseline (all AI off),12,False,failed,Hit by a turret laser.,27.4,True,4,0.3394495412844037
+Rule-based baseline (all AI off),13,False,failed,Caught in a searchlight.,21.6,True,2,0.3372093023255814
+Rule-based baseline (all AI off),14,False,failed,Stepped on a mine.,14.9,False,3,0.5254237288135594
+Rule-based baseline (all AI off),15,True,won,,16.5,True,0,0.47692307692307695
+Rule-based baseline (all AI off),16,False,failed,Stepped on a mine.,13.3,False,2,0.18867924528301888
+Rule-based baseline (all AI off),17,True,won,,50.2,True,6,0.39
+Rule-based baseline (all AI off),18,False,failed,Caught in a searchlight.,18.5,False,1,0.6164383561643836
+Rule-based baseline (all AI off),19,True,won,,16.7,True,0,0.6515151515151515
+Rule-based baseline (all AI off),20,False,failed,Stepped on a mine.,18.6,False,2,0.5405405405405406
+Rule-based baseline (all AI off),21,False,failed,Hit by a turret laser.,29.0,False,3,0.39655172413793105
+Rule-based baseline (all AI off),22,True,won,,12.5,True,0,0.5714285714285714
+Rule-based baseline (all AI off),23,False,failed,Caught in a searchlight.,24.3,False,3,0.422680412371134
+Rule-based baseline (all AI off),24,False,failed,Caught in a searchlight.,19.5,False,2,0.16883116883116883
+Rule-based baseline (all AI off),25,True,won,,16.0,True,0,0.578125
+Rule-based baseline (all AI off),26,False,failed,Caught by a patrol drone.,14.4,False,1,0.45614035087719296
+Rule-based baseline (all AI off),27,False,failed,Caught in a searchlight.,28.3,False,2,0.5221238938053098
+Rule-based baseline (all AI off),28,True,won,,17.9,True,0,0.5070422535211268
+Rule-based baseline (all AI off),29,False,failed,Caught in a searchlight.,14.9,True,2,0.576271186440678
+Rule-based baseline (all AI off),30,False,failed,Caught by a patrol drone.,15.7,False,1,0.25806451612903225
+Rule-based baseline (all AI off),31,True,won,,13.8,True,0,0.2909090909090909
+Rule-based baseline (all AI off),32,True,won,,14.2,True,0,0.44642857142857145
+Rule-based baseline (all AI off),33,False,failed,Hit by a turret laser.,23.5,True,2,0.5531914893617021
+Rule-based baseline (all AI off),34,True,won,,13.9,True,0,0.6727272727272727
+Rule-based baseline (all AI off),35,True,won,,36.9,True,2,0.3945578231292517
+Rule-based baseline (all AI off),36,False,failed,Caught in a searchlight.,40.4,False,8,0.33540372670807456
+Rule-based baseline (all AI off),37,True,won,,15.3,True,0,0.639344262295082
+Rule-based baseline (all AI off),38,True,won,,12.5,True,0,0.7959183673469388
+Rule-based baseline (all AI off),39,False,failed,Caught by a patrol drone.,10.3,False,1,0.3902439024390244
+Rule-based baseline (all AI off),40,True,won,,12.3,True,0,0.7708333333333334
+Rule-based baseline (all AI off),41,True,won,,37.6,True,6,0.3333333333333333
+Rule-based baseline (all AI off),42,True,won,,14.5,True,0,0.5614035087719298
+Rule-based baseline (all AI off),43,True,won,,17.7,True,0,0.3
+Rule-based baseline (all AI off),44,False,failed,Caught in a searchlight.,31.5,False,5,0.46825396825396826
+Rule-based baseline (all AI off),45,False,failed,Caught in a searchlight.,22.8,False,2,0.4835164835164835
+Rule-based baseline (all AI off),46,True,won,,14.6,True,0,0.6724137931034483
+Rule-based baseline (all AI off),47,True,won,,12.5,True,0,0.5102040816326531
+Rule-based baseline (all AI off),48,True,won,,15.2,True,0,0.65
+Rule-based baseline (all AI off),49,True,won,,17.3,True,0,0.5
+Rule-based baseline (all AI off),50,True,won,,12.3,True,0,0.5625
+Rule-based baseline (all AI off),51,True,won,,24.1,True,2,0.4583333333333333
+Rule-based baseline (all AI off),52,True,won,,12.3,True,0,0.3541666666666667
+Rule-based baseline (all AI off),53,False,failed,Hit by a turret laser.,24.6,False,4,0.5510204081632653
+Rule-based baseline (all AI off),54,True,won,,12.9,True,0,0.5882352941176471
+Rule-based baseline (all AI off),55,False,failed,Caught in a searchlight.,14.5,False,2,0.5689655172413793
+Rule-based baseline (all AI off),56,True,won,,20.1,True,0,0.65
+Rule-based baseline (all AI off),57,False,failed,Caught by a patrol drone.,10.2,False,1,0.25
+Rule-based baseline (all AI off),58,False,failed,Caught by a patrol drone.,31.9,True,2,0.30708661417322836
+Rule-based baseline (all AI off),59,True,won,,17.4,True,0,0.5072463768115942
+Rule-based baseline (all AI off),60,False,failed,Hit by a turret laser.,14.1,False,2,0.17857142857142858
+Rule-based baseline (all AI off),61,False,failed,Hit by a turret laser.,9.5,False,2,0.47368421052631576
+Rule-based baseline (all AI off),62,False,failed,Hit by a turret laser.,12.8,False,3,0.45098039215686275
+Rule-based baseline (all AI off),63,False,failed,Caught in a searchlight.,17.4,False,2,0.4492753623188406
+Rule-based baseline (all AI off),64,True,won,,12.3,True,0,0.6875
+Rule-based baseline (all AI off),65,True,won,,12.5,True,0,0.5714285714285714
+Rule-based baseline (all AI off),66,True,won,,13.1,True,0,0.8076923076923077
+Rule-based baseline (all AI off),67,False,failed,Stepped on a mine.,9.2,False,1,0.6111111111111112
+Rule-based baseline (all AI off),68,False,failed,Caught by a patrol drone.,9.8,False,1,0.6666666666666666
+Rule-based baseline (all AI off),69,False,failed,Hit by a turret laser.,6.8,False,1,0.5555555555555556
+Rule-based baseline (all AI off),70,True,won,,29.1,True,3,0.3620689655172414
+Rule-based baseline (all AI off),71,False,failed,Caught in a searchlight.,14.6,False,2,0.5689655172413793
+Rule-based baseline (all AI off),72,True,won,,12.5,True,0,0.5918367346938775
+Rule-based baseline (all AI off),73,True,won,,13.5,True,0,0.7358490566037735
+Rule-based baseline (all AI off),74,False,failed,Caught by a patrol drone.,10.0,False,2,0.3
+Rule-based baseline (all AI off),75,False,failed,Stepped on a mine.,21.0,False,2,0.37349397590361444
+Rule-based baseline (all AI off),76,True,won,,17.5,True,0,0.42028985507246375
+Rule-based baseline (all AI off),77,True,won,,19.8,True,0,0.2948717948717949
+Rule-based baseline (all AI off),78,True,won,,12.8,True,0,0.68
+Rule-based baseline (all AI off),79,True,won,,13.6,True,0,0.46296296296296297
+Rule-based baseline (all AI off),80,False,failed,Caught by a patrol drone.,9.6,False,1,0.3684210526315789
+Rule-based baseline (all AI off),81,True,won,,38.8,True,2,0.41935483870967744
+Rule-based baseline (all AI off),82,True,won,,29.4,True,2,0.4017094017094017
+Rule-based baseline (all AI off),83,False,failed,Stepped on a mine.,12.2,False,1,0.5208333333333334
+Rule-based baseline (all AI off),84,False,failed,Hit by a turret laser.,17.6,False,3,0.22857142857142856
+Rule-based baseline (all AI off),85,True,won,,16.7,True,0,0.803030303030303
+Rule-based baseline (all AI off),86,True,won,,13.1,True,0,0.5961538461538461
+Rule-based baseline (all AI off),87,True,won,,16.4,True,0,0.27692307692307694
+Rule-based baseline (all AI off),88,True,won,,13.1,True,0,0.8653846153846154
+Rule-based baseline (all AI off),89,True,won,,12.5,True,0,0.5510204081632653
+Rule-based baseline (all AI off),90,True,won,,17.8,True,0,0.4647887323943662
+Rule-based baseline (all AI off),91,True,won,,12.5,True,0,0.6326530612244898
+Rule-based baseline (all AI off),92,True,won,,12.9,True,0,0.6274509803921569
+Rule-based baseline (all AI off),93,True,won,,12.5,True,0,0.5510204081632653
+Rule-based baseline (all AI off),94,True,won,,16.6,True,0,0.30303030303030304
+Rule-based baseline (all AI off),95,False,failed,Hit by a turret laser.,7.7,False,1,0.16666666666666666
+Rule-based baseline (all AI off),96,False,failed,Caught in a searchlight.,21.5,False,1,0.5176470588235295
+Rule-based baseline (all AI off),97,False,failed,Caught by a patrol drone.,15.6,False,2,0.20967741935483872
+Rule-based baseline (all AI off),98,True,won,,13.9,True,0,0.5454545454545454
+Rule-based baseline (all AI off),99,True,won,,12.9,True,0,0.5490196078431373
+Rule-based baseline (all AI off),100,False,failed,Stepped on a mine.,18.8,False,2,0.48
+Rule-based baseline (all AI off),101,True,won,,12.5,True,0,0.673469387755102
+Rule-based baseline (all AI off),102,True,won,,12.2,True,0,0.75
+Rule-based baseline (all AI off),103,True,won,,17.1,True,0,0.7352941176470589
+Rule-based baseline (all AI off),104,True,won,,12.5,True,0,0.7346938775510204
+Rule-based baseline (all AI off),105,True,won,,12.5,True,0,0.8571428571428571
+Rule-based baseline (all AI off),106,True,won,,14.3,True,0,0.5263157894736842
+Rule-based baseline (all AI off),107,True,won,,54.6,True,4,0.4036697247706422
+Rule-based baseline (all AI off),108,True,won,,17.3,True,0,0.2463768115942029
+Rule-based baseline (all AI off),109,True,won,,33.6,True,2,0.44029850746268656
+Rule-based baseline (all AI off),110,False,failed,Caught in a searchlight.,32.1,False,5,0.3046875
+Rule-based baseline (all AI off),111,False,failed,Hit by a turret laser.,35.0,False,4,0.2857142857142857
+Rule-based baseline (all AI off),112,False,failed,Caught by a patrol drone.,10.3,False,1,0.2926829268292683
+Rule-based baseline (all AI off),113,False,failed,Caught in a searchlight.,31.8,False,3,0.5275590551181102
+Rule-based baseline (all AI off),114,False,failed,Hit by a turret laser.,15.7,True,2,0.5161290322580645
+Rule-based baseline (all AI off),115,True,won,,33.5,True,1,0.3656716417910448
+Rule-based baseline (all AI off),116,True,won,,14.7,True,0,0.41379310344827586
+Rule-based baseline (all AI off),117,False,failed,Caught in a searchlight.,13.5,False,3,0.3584905660377358
+Rule-based baseline (all AI off),118,False,failed,Stepped on a mine.,13.2,False,3,0.7115384615384616
+Rule-based baseline (all AI off),119,True,won,,14.5,True,0,0.41379310344827586
+Rule-based baseline (all AI off),120,True,won,,12.3,True,0,0.8541666666666666
+Rule-based baseline (all AI off),121,True,won,,38.0,True,1,0.46710526315789475
+Rule-based baseline (all AI off),122,False,failed,Hit by a turret laser.,33.6,True,6,0.41044776119402987
+Rule-based baseline (all AI off),123,True,won,,14.5,True,0,0.3508771929824561
+Rule-based baseline (all AI off),124,False,failed,Stepped on a mine.,16.7,False,1,0.5151515151515151
+Rule-based baseline (all AI off),125,False,failed,Stepped on a mine.,19.7,False,1,0.6794871794871795
+Rule-based baseline (all AI off),126,False,failed,Caught in a searchlight.,23.7,False,1,0.48936170212765956
+Rule-based baseline (all AI off),127,True,won,,19.2,True,0,0.3815789473684211
+Rule-based baseline (all AI off),128,True,won,,13.1,True,0,0.5384615384615384
+Rule-based baseline (all AI off),129,True,won,,12.3,True,0,0.7291666666666666
+Rule-based baseline (all AI off),130,False,failed,Hit by a turret laser.,11.0,False,3,0.29545454545454547
+Rule-based baseline (all AI off),131,True,won,,12.8,True,0,0.35294117647058826
+Rule-based baseline (all AI off),132,True,won,,12.3,True,0,0.8541666666666666
+Rule-based baseline (all AI off),133,True,won,,18.4,True,0,0.3835616438356164
+Rule-based baseline (all AI off),134,True,won,,31.6,True,1,0.31746031746031744
+Rule-based baseline (all AI off),135,True,won,,16.0,True,0,0.5625
+Rule-based baseline (all AI off),136,True,won,,13.1,True,0,0.5576923076923077
+Rule-based baseline (all AI off),137,False,failed,Caught in a searchlight.,7.2,False,1,0.07142857142857142
+Rule-based baseline (all AI off),138,True,won,,12.7,True,0,0.6
+Rule-based baseline (all AI off),139,True,won,,12.3,True,0,0.5833333333333334
+Rule-based baseline (all AI off),140,False,failed,Stepped on a mine.,23.4,False,1,0.7204301075268817
+Rule-based baseline (all AI off),141,True,won,,13.1,True,0,0.5961538461538461
+Rule-based baseline (all AI off),142,False,failed,Caught in a searchlight.,22.4,True,2,0.42696629213483145
+Rule-based baseline (all AI off),143,False,failed,Hit by a turret laser.,12.2,False,1,0.375
+Rule-based baseline (all AI off),144,False,failed,Caught in a searchlight.,16.2,False,2,0.75
+Rule-based baseline (all AI off),145,True,won,,15.0,True,0,0.4576271186440678
+Rule-based baseline (all AI off),146,True,won,,29.4,True,3,0.36752136752136755
+Rule-based baseline (all AI off),147,False,failed,Hit by a turret laser.,14.8,False,1,0.4576271186440678
+Rule-based baseline (all AI off),148,True,won,,18.4,True,0,0.3972602739726027
+Rule-based baseline (all AI off),149,True,won,,15.1,True,0,0.13333333333333333

@@ -1,5 +1,9 @@
 """Base layout generator: Genetic Algorithm + Constraint Satisfaction.
 
+Derived from the genetic algorithm in The_Annoying_Traps by abdullah-naeem-gh
+(https://github.com/abdullah-naeem-gh/The_Annoying_Traps, MIT). Extended by us and
+kept only as a baseline for the CSP level design (experiments/ga_baseline.py).
+
 An individual is one level layout: a list of genes, the turrets first and
 then the minefields.
 

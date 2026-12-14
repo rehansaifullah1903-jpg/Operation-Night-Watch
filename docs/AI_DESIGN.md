@@ -239,14 +239,15 @@ Running is now clearly the worst strategy. Sneaking edges out walking, but the i
 
 | Enemy variant | Bot wins | 95% CI | Reading |
 |---|---|---|---|
-| **Full enemy** | **39%** | 32–47% | baseline |
+| **Full enemy** | **39%** | 32–47% | the AI commander |
 | No HMM tracker (drones sent to the raw alarm) | 51% | 43–59% | **the tracker matters most: +12 points for the bot without it** |
 | Uniform random strategy instead of Nash | 45% | 38–53% | the Nash mix is somewhat stronger (overlapping) |
 | Selfish drones (PD equilibrium, no sharing) | 43% | 35–51% | sharing helps a little (overlapping) |
 | Direct chase instead of minimax | 37% | 29–45% | no difference on an open grid (see section 3) |
 | Fixed strategy: always reinforce Centre | 29% | 22–36% | stronger, but only because this bot is predictable (see section 4) |
+| **Rule-based baseline: all AI off** (raw alarms, uniform random, direct chase, no sharing) | **60%** | 52–67% | **the simple baseline: the full AI cuts the bot's success by 21 points (a 35% relative drop), and drones catch it 34% of the time instead of 7%** |
 
-The honest summary: probabilistic tracking is the component that clearly makes the enemy stronger. Game-theoretic randomisation and drone cooperation point the same way, and more levels would be needed to separate them. Minimax doesn't help in open terrain. A fixed strategy shows why Nash is about guarantees, not about beating one particular opponent.
+Against the simple rule-based baseline the intervals don't overlap, so the AI commander as a whole is clearly stronger. Of the parts, probabilistic tracking is the component that clearly makes the enemy stronger. Game-theoretic randomisation and drone cooperation point the same way, and more levels would be needed to separate them. Minimax doesn't help in open terrain. A fixed strategy shows why Nash is about guarantees, not about beating one particular opponent.
 
 ## 10. Demo mode
 
