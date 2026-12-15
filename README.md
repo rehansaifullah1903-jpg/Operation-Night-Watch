@@ -4,7 +4,7 @@
 
 **Team:** Muhammad Rehan, Abdul Rahman Haider, Abdullah Ijaz
 
-**Links:** YouTube demo: *added after upload* · Slides: [`docs/Operation-Nightfall-Slides.pdf`](docs/Operation-Nightfall-Slides.pdf)
+**Links:** YouTube demo: *added after upload* · Slides: [`docs/Operation-Nightfall-Slides.pptx`](docs/Operation-Nightfall-Slides.pptx)
 
 An AI security commander defends a night-time base against an infiltration team. It plans the defences, randomises its patrols, tracks intruders through noisy motion sensors and chases them with drones. Every decision it makes comes from an algorithm in the course, and the whole system runs as a playable stealth game, so you can watch it think.
 
@@ -198,7 +198,7 @@ src/             the game: level_design, agents, world (headless rules), main, f
 tests/           39 pytest tests: a textbook case for every algorithm, plus game contracts
 experiments/     one script per result, the headless bot, ablation and balance studies; results/ holds CSVs and graphs
 scripts/         one-click app build (PyInstaller) and scripted demo recording
-docs/            AI_DESIGN.md (full design and results), tasks/, report/, slides
+docs/            AI_DESIGN.md (full design and results), tasks/, report/, the slides (scripts/build_slides.py builds them)
 ```
 
 The tests and a headless smoke run run on every push (`.github/workflows/tests.yml`).
