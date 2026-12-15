@@ -72,7 +72,7 @@ At the game's depth, pruning plus ordering searches **8× fewer nodes**, and the
 
 **Demo mode.** Press **T** during a chase to see the drone's last decision as a small tree: one branch per move, with its backed-up value and the nodes its subtree needed. The chosen move is highlighted.
 
-**Ablation result** (section 9): against our bot, minimax chasing was no better than flying straight at the squad (bot win rate 39% vs 37%, intervals overlap). On an open grid, closing the Manhattan distance already is the optimal pursuit, so the result is expected. Minimax would pay off with obstacles that force detours, which is a natural next step.
+**Ablation result** (section 9): against our bot, minimax chasing was no better than flying straight at the squad (bot win rate 42% vs 36%, intervals overlap). On an open grid, closing the Manhattan distance already is the optimal pursuit, so the result is expected. **With walls** (`PursuitGame` with blocked cells, `pursuit_walls.py`), the picture changes. Against a randomly moving squad, a drone steering by Manhattan distance catches it only 2% of the time, while path-aware chasing (BFS evaluation) catches it 100% of the time. Against an evasive squad, alpha-beta with the BFS evaluation stays closest (a mean gap of 6.7 cells, against 10.3 for a direct BFS chase).
 
 ## 4. Game theory
 
@@ -96,11 +96,11 @@ The module computes maximin / minimax values, looks for a pure saddle point, run
 
 No level had a pure saddle point (0 of 20), so a predictable commander can always be exploited. The mixed strategy beats every pure one, which is why the commander randomises.
 
-**Prisoner's Dilemma** (`BimatrixGame`, `drone_alarm_dilemma`). When a drone spots the squad it can **Share** the sighting (the team is more likely to catch the squad) or **Keep** it (hoping to make the catch itself). The payoffs are temptation 5 > reward 3 > punishment 1 > sucker 0. **Keep** is each drone's strictly dominant strategy, and (Keep, Keep) is the only pure Nash equilibrium. Yet it is Pareto-dominated by (Share, Share). That is why the commander, a central utility-based agent, orders drones to share. In the ablation study, selfish drones gave the bot 43% wins against 39% for sharing drones: the same direction, but the intervals overlap.
+**Prisoner's Dilemma** (`BimatrixGame`, `drone_alarm_dilemma`). When a drone spots the squad it can **Share** the sighting (the team is more likely to catch the squad) or **Keep** it (hoping to make the catch itself). The payoffs are temptation 5 > reward 3 > punishment 1 > sucker 0. **Keep** is each drone's strictly dominant strategy, and (Keep, Keep) is the only pure Nash equilibrium. Yet it is Pareto-dominated by (Share, Share). That is why the commander, a central utility-based agent, orders drones to share. In the ablation study, selfish drones gave the bot 46% wins against 42% for sharing drones: the same direction, but the intervals overlap.
 
 **Sequential game** (`backward_induction`, `corridor_sequential`). If the squad had to commit to a corridor first and the commander could see it, backward induction gives the subgame-perfect outcome. The commander best-responds, and the squad picks the corridor whose best response hurts least. The squad's detection probability can then only go up compared with the simultaneous Nash value, which is the **value of secrecy**. Press **G** in game to see both numbers.
 
-**The ablation study's game-theory surprise** (section 9): against our bot, the commander playing a *fixed* "Reinforce Centre" beat the Nash mix (29% bot wins vs 39%). The bot always takes the UCS route, which mostly uses the centre, so a fixed strategy exploits a predictable opponent. Nash is a *guarantee* against an opponent who adapts, not the best response to a predictable one. That's exactly the course's point about mixed strategies.
+**The ablation study's game-theory surprise** (section 9): against our bot, the commander playing a *fixed* "Reinforce Centre" beat the Nash mix (27% bot wins vs 42%). The bot always takes the UCS route, which mostly uses the centre, so a fixed strategy exploits a predictable opponent. Nash is a *guarantee* against an opponent who adapts, not the best response to a predictable one. That's exactly the course's point about mixed strategies.
 
 ## 5. Linear programming: the Simplex method
 
@@ -181,12 +181,14 @@ where loudness is 0.12 if the squad is still, 0.55 walking and 0.9 running. The 
 
 | Squad movement | Filtering: within 1 cell | Filtering: mean error | Viterbi: within 1 cell |
 |---|---|---|---|
-| Still / creeping | 7% | 11.7 cells (grows over time) | 10% |
-| Walking | 9% | 5.3 cells | **54%** |
+| Still / creeping | 16% | 4.9 cells | 35% |
+| Walking | 10% | 5.3 cells | **55%** |
 | Running | 5% | 5.7 cells | **60%** |
 
+**Loudness learning** (Abdullah). The commander no longer assumes a fixed loudness. Each tick it runs a Bayes update over still / walk / run from which sensors fired, and uses the posterior loudness in the emission model. For a still squad the tracking error drops from 11.7 to 4.9 cells, and Viterbi accuracy rises from 10% to 35%. Walking and running are unchanged.
+
 - **Smoothing beats filtering.** Viterbi uses the whole sequence, including later evidence, and locates a walking squad within one cell about 6× more often than the live filter.
-- **Stealth works because of probability.** A creeping squad rarely trips sensors, so the belief spreads out and the tracking error keeps growing.
+- **Stealth works because of probability.** A creeping squad rarely trips sensors. With a fixed loudness assumption, the belief spread out and the error kept growing. Learning the loudness reads that silence as evidence that the squad is still, and keeps the belief tight.
 - **Sensor density is the limit, not tuning.** We tried stay probabilities 0.2–0.5 and assumed loudness 0.4–0.75. The best combination improves the filter by under 1 cell and costs Viterbi accuracy. With sensors about 400 px apart and a 260 px range, there are blind spots between them.
 
 The textbook umbrella example gives P(rain) = 0.818 and then 0.883, and the Viterbi path rain, rain, dry, rain, rain, both as in Russell & Norvig. Both are in the tests.
@@ -225,13 +227,13 @@ The fix for the last one:
 
 | Style | Bot wins | 95% CI |
 |---|---|---|
-| Sneak | 38% | 29–48% |
-| Walk | 33% | 25–43% |
+| Sneak | 41% | 32–51% |
+| Walk | 32% | 24–42% |
 | Run | **10%** | 6–17% |
 
 Running is now clearly the worst strategy. Sneaking edges out walking, but the intervals overlap.
 
-**Difficulty** also changes drone quality, not only the LP's budget. Drones are 0.8× as fast and sharp-eyed on Easy and 1.12× / 1.15× on Hard, and Easy sends one reinforcement drone instead of two. Measured with the sneaking bot over 40 levels each: **Easy 70%, Medium 45%, Hard 22%** wins. A first version without this scaling made Easy (20%) harder than Medium, because the drones were identical.
+**Difficulty** also changes drone quality, not only the LP's budget. Drones are 0.8× as fast and sharp-eyed on Easy and 1.12× / 1.15× on Hard, and Easy sends one reinforcement drone instead of two. Measured with the sneaking bot over 40 levels each: **Easy 75%, Medium 50%, Hard 23%** wins. A first version without this scaling made Easy (20%) harder than Medium, because the drones were identical.
 
 ## 9. Ablation study: what each AI component is worth
 
@@ -239,13 +241,13 @@ Running is now clearly the worst strategy. Sneaking edges out walking, but the i
 
 | Enemy variant | Bot wins | 95% CI | Reading |
 |---|---|---|---|
-| **Full enemy** | **39%** | 32–47% | the AI commander |
-| No HMM tracker (drones sent to the raw alarm) | 51% | 43–59% | **the tracker matters most: +12 points for the bot without it** |
-| Uniform random strategy instead of Nash | 45% | 38–53% | the Nash mix is somewhat stronger (overlapping) |
-| Selfish drones (PD equilibrium, no sharing) | 43% | 35–51% | sharing helps a little (overlapping) |
-| Direct chase instead of minimax | 37% | 29–45% | no difference on an open grid (see section 3) |
-| Fixed strategy: always reinforce Centre | 29% | 22–36% | stronger, but only because this bot is predictable (see section 4) |
-| **Rule-based baseline: all AI off** (raw alarms, uniform random, direct chase, no sharing) | **60%** | 52–67% | **the simple baseline: the full AI cuts the bot's success by 21 points (a 35% relative drop), and drones catch it 34% of the time instead of 7%** |
+| **Full enemy** | **42%** | 34–50% | the AI commander |
+| No HMM tracker (drones sent to the raw alarm) | 51% | 43–59% | **the tracker matters most: +9 points for the bot without it** |
+| Uniform random strategy instead of Nash | 47% | 39–55% | the Nash mix is somewhat stronger (overlapping) |
+| Selfish drones (PD equilibrium, no sharing) | 46% | 38–54% | sharing helps a little (overlapping) |
+| Direct chase instead of minimax | 36% | 29–44% | no difference on an open grid (see section 3) |
+| Fixed strategy: always reinforce Centre | 27% | 21–35% | stronger, but only because this bot is predictable (see section 4) |
+| **Rule-based baseline: all AI off** (raw alarms, uniform random, direct chase, no sharing) | **60%** | 52–67% | **the simple baseline: the full AI cuts the bot's success by 18 points (a 30% relative drop), and drones catch it 37% of the time instead of 7%** |
 
 Against the simple rule-based baseline the intervals don't overlap, so the AI commander as a whole is clearly stronger. Of the parts, probabilistic tracking is the component that clearly makes the enemy stronger. Game-theoretic randomisation and drone cooperation point the same way, and more levels would be needed to separate them. Minimax doesn't help in open terrain. A fixed strategy shows why Nash is about guarantees, not about beating one particular opponent.
 

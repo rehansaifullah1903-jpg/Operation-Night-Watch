@@ -13,3 +13,6 @@ venv/
 
 # packaged app builds
 builds/
+
+# Office lock files
+~$*

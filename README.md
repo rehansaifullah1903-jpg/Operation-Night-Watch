@@ -4,7 +4,7 @@
 
 **Team:** Muhammad Rehan, Abdul Rahman Haider, Abdullah Ijaz
 
-**Links:** YouTube demo: *added after upload* · Slides: [`docs/Operation-Nightfall-Slides.pptx`](docs/Operation-Nightfall-Slides.pptx)
+**Links:** YouTube demo: *added after upload* · Slides: *added at submission*
 
 An AI security commander defends a night-time base against an infiltration team. It plans the defences, randomises its patrols, tracks intruders through noisy motion sensors and chases them with drones. Every decision it makes comes from an algorithm in the course, and the whole system runs as a playable stealth game, so you can watch it think.
 
@@ -104,16 +104,16 @@ cd src && python main.py             # play
 | Enemy | Intruder success | 95% CI | Caught by drones |
 |---|---|---|---|
 | Rule-based baseline (all AI off) | 60.0% | 52–67% | 7% |
-| **AI commander (full)** | **39.3%** | **32–47%** | **34%** |
+| **AI commander (full)** | **42.0%** | **34–50%** | **37%** |
 
-The AI commander cuts the intruder's success by **21 points, a 35% relative drop**, and the confidence intervals don't overlap. The **ablation study** removes one component at a time to show what each one adds:
+The AI commander cuts the intruder's success by **18 points, a 30% relative drop**, and the confidence intervals don't overlap. The **ablation study** removes one component at a time to show what each one adds:
 
 | Component removed | Intruder success | Reading |
 |---|---|---|
-| HMM tracker | 51% (+12) | Matters most |
-| Nash strategy (uniform instead) | 45% (+6) | Helps; the intervals overlap |
-| Alarm sharing (PD defection) | 43% (+3) | Helps a little |
-| Minimax (direct chase instead) | 37% (−3) | No gain on an open map (see Analysis) |
+| HMM tracker | 51% (+9) | Matters most |
+| Nash strategy (uniform instead) | 47% (+5) | Helps; the intervals overlap |
+| Alarm sharing (PD defection) | 46% (+4) | Helps a little |
+| Minimax (direct chase instead) | 36% (−6) | No gain on an open map (see Analysis) |
 
 Each algorithm is also compared with its own simple baseline:
 
@@ -123,7 +123,7 @@ Each algorithm is also compared with its own simple baseline:
 | Alpha-beta, move ordering | Plain minimax | 84 nodes instead of 696 at depth 4; 220 instead of 3,404 at depth 5 |
 | CSP, MRV + AC-3 | Plain backtracking; the inherited GA generator | Levels solve in ≤ 3 backtracks and under 7 ms; the GA needs about 120 generations (about 1.7 s) |
 | Nash mixed strategy | Best pure strategy | Guarantees 29.8% detection instead of 27.3% |
-| Viterbi | Live filtering | Places a walking squad within one cell 54% of the time instead of 9% |
+| Viterbi | Live filtering | Places a walking squad within one cell 55% of the time instead of 10% |
 | Exact HMM | Particle filter | Mean error 4.3 cells; a 1,000-particle filter gets 4.9 cells and is 5× slower |
 
 Each number is reproduced by one script: `python experiments/<name>.py` writes a CSV and a graph to `experiments/results/`. Full details are in [docs/AI_DESIGN.md](docs/AI_DESIGN.md).
@@ -135,12 +135,13 @@ Each number is reproduced by one script: `python experiments/<name>.py` writes a
 - The CSP makes every level valid by construction, in milliseconds.
 - The LP's dual values explained the difficulty levels: on Hard the limit is drone stock, not money.
 - The headless bot made testing statistical, and it found three real bugs.
-- Balance: sneaking wins 38%, walking 33% and running 10%, so the game rewards stealth as intended.
+- **Loudness learning** (Abdullah's extension) lets the commander infer still / walk / run with Bayes' rule. It cuts the tracking error on a still squad from 11.7 to 4.9 cells.
+- Balance: sneaking wins 41%, walking 32% and running 10%, so the game rewards stealth as intended.
 
 **What didn't**
-- Minimax was no better than a straight chase on the open map, because the shortest path is already optimal there. Abdul Rahman's extension adds walls, where detours matter.
+- Minimax was no better than a straight chase on the open map, because the shortest path is already optimal there. Abdul Rahman's extension adds walls. There, a drone steering by straight-line distance catches a randomly moving squad only 2% of the time, against 100% for path-aware chasing.
 - A fixed "always Centre" enemy beat Nash against our bot, only because the bot is predictable. Nash guarantees a worst case; it doesn't exploit one opponent.
-- Live filtering locates the squad within one cell only 5–9% of the time, because sensors are sparse.
+- Live filtering locates a moving squad within one cell only 5–10% of the time, because sensors are sparse.
 
 **Limitations**
 - The bot is one fixed policy, so the results measure the enemy against that bot, not against humans.
@@ -149,7 +150,6 @@ Each number is reproduced by one script: `python experiments/<name>.py` writes a
 - 150 levels per variant leaves some intervals overlapping.
 
 **Improvements**
-- Learn the squad's loudness from sensor data.
 - Add a heading-aware HMM.
 - Test against several bot policies and with human players.
 - Run more levels per variant.
@@ -163,7 +163,7 @@ Each member owns one part and can explain the whole pipeline. Task sheets are in
 |---|---|---|
 | **Muhammad Rehan** (lead) | `ai/search.py`, `ai/csp.py`, `ai/lp.py`, `level_design.py`, `world.py`, `main.py`, experiments, CI | Search, CSPs, Linear programming |
 | **Abdul Rahman Haider** | `ai/adversarial.py` (with walls), `ai/game_theory.py`, `PatrolDrone`, `experiments/pursuit_walls.py` | Adversarial search, Game theory |
-| **Abdullah Ijaz** | `ai/hmm.py`, `ai/particle_filter.py`, `Commander`, `Sensor`, `ReflexTurret`, `menu.py`, `audio.py` | Intelligent agents, Probability, HMMs, Viterbi |
+| **Abdullah Ijaz** | `ai/hmm.py`, `ai/particle_filter.py`, `Commander` (with loudness learning), `Sensor`, `ReflexTurret`, `menu.py`, `audio.py` | Intelligent agents, Probability, HMMs, Viterbi |
 
 ## 8. Sources and acknowledgements
 
@@ -198,7 +198,7 @@ src/             the game: level_design, agents, world (headless rules), main, f
 tests/           39 pytest tests: a textbook case for every algorithm, plus game contracts
 experiments/     one script per result, the headless bot, ablation and balance studies; results/ holds CSVs and graphs
 scripts/         one-click app build (PyInstaller) and scripted demo recording
-docs/            AI_DESIGN.md (full design and results), tasks/, report/, the slides (scripts/build_slides.py builds them)
+docs/            AI_DESIGN.md (full design and results), tasks/, report/, img/ (screenshots)
 ```
 
 The tests and a headless smoke run run on every push (`.github/workflows/tests.yml`).
