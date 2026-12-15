@@ -157,7 +157,7 @@ Each number is reproduced by one script: `python experiments/<name>.py` writes a
 
 ## 7. Team contribution
 
-Each member owns one part and can explain the whole pipeline. Task sheets are in [`docs/tasks/`](docs/tasks/) and report sections in [`docs/report/`](docs/report/).
+Each member owns one part and can explain the whole pipeline. Each member's report section is in [`docs/report/`](docs/report/).
 
 | Member | Owns | Course topics |
 |---|---|---|
@@ -198,7 +198,7 @@ src/             the game: level_design, agents, world (headless rules), main, f
 tests/           39 pytest tests: a textbook case for every algorithm, plus game contracts
 experiments/     one script per result, the headless bot, ablation and balance studies; results/ holds CSVs and graphs
 scripts/         one-click app build (PyInstaller) and scripted demo recording
-docs/            AI_DESIGN.md (full design and results), tasks/, report/, img/ (screenshots)
+docs/            AI_DESIGN.md (full design and results), report/, img/ (screenshots)
 ```
 
 The tests and a headless smoke run run on every push (`.github/workflows/tests.yml`).

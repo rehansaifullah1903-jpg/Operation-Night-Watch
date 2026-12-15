@@ -156,10 +156,6 @@ class RopeOptimizer:
             self._cache[key] = self.evaluate(individual)[0]
         return self._cache[key]
 
-    def is_valid(self, individual):
-        details = self.evaluate(individual)[1]
-        return details["violations"] == 0 and details["path_found"]
-
     # ---------- operators ----------
     def crossover(self, parent1, parent2):
         point = self.rng.randint(1, len(parent1) - 1) if len(parent1) > 1 else 0
@@ -243,8 +239,3 @@ def generate_base_layout(world_size, num_of_ropes, num_minefields, start_area, e
     best = optimizer.evolve()
     return best[:num_of_ropes], best[num_of_ropes:], optimizer
 
-
-def generate_optimized_ropes(window_size, num_of_ropes, start_area, end_area):
-    """Old entry point, kept for compatibility: turret genes only, no minefields."""
-    ropes, _, _ = generate_base_layout(window_size, num_of_ropes, 0, start_area, end_area)
-    return ropes
