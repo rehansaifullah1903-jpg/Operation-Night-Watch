@@ -1,4 +1,4 @@
-"""HUD for Operation Nightfall: crosshairs, minimap, compass, objective, mission screens.
+"""HUD for Operation Night Watch: crosshairs, minimap, compass, objective, mission screens.
 
 Layout follows the usual modern shooter HUD: crosshair in the centre, objective
 top left, minimap top right, detection status bottom left, view and controls
@@ -122,7 +122,7 @@ class HUD:
     def draw_objective(self, screen, has_intel, elapsed):
         rect = pygame.Rect(12, 12, 250, 52)
         _panel(screen, rect)
-        screen.blit(_font(12, True).render("OPERATION NIGHTFALL", True, MUTED), (rect.x + 12, rect.y + 8))
+        screen.blit(_font(12, True).render("OPERATION NIGHT WATCH", True, MUTED), (rect.x + 12, rect.y + 8))
         text = "Reach the helipad (H)" if has_intel else "Recover the intel briefcase"
         dot = ACCENT if has_intel else WARN
         pygame.draw.circle(screen, dot, (rect.x + 17, rect.y + 34), 4)
@@ -205,7 +205,7 @@ class HUD:
     # ---------- start and end screens ----------
     def draw_start(self, screen, first_person):
         msg = "Click or press Space to deploy"
-        self._center_card(screen, "OPERATION NIGHTFALL", msg, ACCENT, height=96,
+        self._center_card(screen, "OPERATION NIGHT WATCH", msg, ACCENT, height=96,
                           sub="Steal the intel. Reach the helipad. Stay unseen.")
 
     def draw_end(self, screen, won, restart_button, menu_button, elapsed, replay=None, route=None, cause=""):

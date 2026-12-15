@@ -53,7 +53,7 @@ class Menu:
         for x, y, s in self.stars:
             a = 120 + int(100 * (0.5 + 0.5 * math.sin(t * 1.5 + x)))
             pygame.draw.circle(screen, (a, a, min(255, a + 20)), (x, y), s)
-        title = _font(44, True).render("OPERATION NIGHTFALL", True, TEXT)
+        title = _font(44, True).render("OPERATION NIGHT WATCH", True, TEXT)
         screen.blit(title, title.get_rect(center=(self.w // 2, 120)))
         sub = _font(16).render("Steal the intel. Reach the helipad. The commander is watching.", True, MUTED)
         screen.blit(sub, sub.get_rect(center=(self.w // 2, 165)))

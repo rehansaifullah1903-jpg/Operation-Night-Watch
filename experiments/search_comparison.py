@@ -1,4 +1,4 @@
-"""Problem Solving by Search: BFS vs UCS vs Greedy vs A* on real Nightfall levels.
+"""Problem Solving by Search: BFS vs UCS vs Greedy vs A* on real Night Watch levels.
 
 For 30 generated levels, search from the insertion point to the helipad on the
 danger-weighted grid and record nodes expanded and path cost.

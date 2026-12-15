@@ -1,4 +1,4 @@
-"""First-person view for Operation Nightfall (pseudo-3D, raycast style).
+"""First-person view for Operation Night Watch (pseudo-3D, raycast style).
 
 The game world stays 2D: every object keeps its top-down position and the same
 logic and collisions. This module only draws that world from the commando's

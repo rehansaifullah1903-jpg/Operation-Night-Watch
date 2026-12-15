@@ -1,4 +1,4 @@
-# Operation Nightfall — AI for Security Patrol Planning
+# Operation Night Watch — AI for Security Patrol Planning
 
 **CS-272 Artificial Intelligence · Semester Project · NUST SEECS · Instructor: Dr. Sohail Iqbal**
 
@@ -64,8 +64,8 @@ We use a **self-developed simulator**, the game itself. There is no external dat
 You need Python 3.12; pygame does not yet have wheels for newer versions.
 
 ```sh
-git clone https://github.com/rehansaifullah1903-jpg/Operation-Nightfall.git
-cd Operation-Nightfall
+git clone https://github.com/rehansaifullah1903-jpg/Operation-Night-Watch.git
+cd Operation-Night-Watch
 python3.12 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

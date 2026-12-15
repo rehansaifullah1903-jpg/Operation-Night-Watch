@@ -1,6 +1,6 @@
 """Game objects: the squad, the intel briefcase, the camera and the searchlights.
 
-Written for Operation Nightfall. Each class draws itself and exposes the few
+Written for Operation Night Watch. Each class draws itself and exposes the few
 attributes the rest of the game reads (see shared/contracts.md).
 """
 import math

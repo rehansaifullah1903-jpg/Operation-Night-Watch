@@ -1,4 +1,4 @@
-"""Operation Nightfall: window, input and drawing. The game rules live in world.py.
+"""Operation Night Watch: window, input and drawing. The game rules live in world.py.
 
 Flow: menu -> commander's briefing (watch the LP, CSP, map colouring and game theory
 build your level) -> deploy -> mission -> after-action report with the Viterbi replay.
@@ -123,7 +123,7 @@ def draw_thinking(screen, camera, world):
 def main():
     pygame.init()
     screen = pygame.display.set_mode(WINDOW)
-    pygame.display.set_caption("Operation Nightfall")
+    pygame.display.set_caption("Operation Night Watch")
     clock = pygame.time.Clock()
     camera = Camera(WINDOW, WORLD)
     menu = Menu(WINDOW)

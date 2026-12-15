@@ -1,4 +1,4 @@
-# Operation Nightfall: AI design and results
+# Operation Night Watch: AI design and results
 
 This document explains how each CS-272 topic is used in the game, why it was chosen, and what the experiments measured. Every number below comes from a script in `experiments/`, and you can reproduce it by running that script. All algorithms are written from scratch in `src/ai/` and checked against textbook examples in `tests/test_ai_algorithms.py`.
 
