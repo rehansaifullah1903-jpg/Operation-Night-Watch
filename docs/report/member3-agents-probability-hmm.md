@@ -1,6 +1,6 @@
 # Intelligent Agents, Probability, HMMs and Viterbi
 
-**Author:** Abdullah Ijaz
+**Author:** Abdullah Ejaz
 
 ## 1. The problem in the game
 

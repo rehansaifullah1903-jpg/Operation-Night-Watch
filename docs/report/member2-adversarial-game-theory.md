@@ -1,6 +1,6 @@
 # Adversarial Search and Game Theory
 
-**Author:** Abdul Rahman Haider
+**Author:** Abdul Rehman Haider
 
 ## 1. The problem in the game
 

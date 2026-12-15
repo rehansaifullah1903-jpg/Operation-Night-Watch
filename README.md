@@ -2,9 +2,9 @@
 
 **CS-272 Artificial Intelligence · Semester Project · NUST SEECS · Instructor: Dr. Sohail Iqbal**
 
-**Team:** Muhammad Rehan, Abdul Rahman Haider, Abdullah Ijaz
+**Team:** Muhammad Rehan, Abdul Rehman Haider, Abdullah Ejaz
 
-**Links:** YouTube demo: *added after upload* · Slides: *added at submission*
+**Links:** YouTube demo: [youtu.be/mGKdCDyDAt4](https://youtu.be/mGKdCDyDAt4) · Slides: submitted on LMS
 
 An AI security commander defends a night-time base against an infiltration team. It plans the defences, randomises its patrols, tracks intruders through noisy motion sensors and chases them with drones. Every decision it makes comes from an algorithm in the course, and the whole system runs as a playable stealth game, so you can watch it think.
 
@@ -139,7 +139,7 @@ Each number is reproduced by one script: `python experiments/<name>.py` writes a
 - Balance: sneaking wins 41%, walking 32% and running 10%, so the game rewards stealth as intended.
 
 **What didn't**
-- Minimax was no better than a straight chase on the open map, because the shortest path is already optimal there. Abdul Rahman's extension adds walls. There, a drone steering by straight-line distance catches a randomly moving squad only 2% of the time, against 100% for path-aware chasing.
+- Minimax was no better than a straight chase on the open map, because the shortest path is already optimal there. Abdul Rehman's extension adds walls. There, a drone steering by straight-line distance catches a randomly moving squad only 2% of the time, against 100% for path-aware chasing.
 - A fixed "always Centre" enemy beat Nash against our bot, only because the bot is predictable. Nash guarantees a worst case; it doesn't exploit one opponent.
 - Live filtering locates a moving squad within one cell only 5–10% of the time, because sensors are sparse.
 
@@ -162,8 +162,8 @@ Each member owns one part and can explain the whole pipeline. Each member's repo
 | Member | Owns | Course topics |
 |---|---|---|
 | **Muhammad Rehan** (lead) | `ai/search.py`, `ai/csp.py`, `ai/lp.py`, `level_design.py`, `world.py`, `main.py`, experiments, CI | Search, CSPs, Linear programming |
-| **Abdul Rahman Haider** | `ai/adversarial.py` (with walls), `ai/game_theory.py`, `PatrolDrone`, `experiments/pursuit_walls.py` | Adversarial search, Game theory |
-| **Abdullah Ijaz** | `ai/hmm.py`, `ai/particle_filter.py`, `Commander` (with loudness learning), `Sensor`, `ReflexTurret`, `menu.py`, `audio.py` | Intelligent agents, Probability, HMMs, Viterbi |
+| **Abdul Rehman Haider** | `ai/adversarial.py` (with walls), `ai/game_theory.py`, `PatrolDrone`, `experiments/pursuit_walls.py` | Adversarial search, Game theory |
+| **Abdullah Ejaz** | `ai/hmm.py`, `ai/particle_filter.py`, `Commander` (with loudness learning), `Sensor`, `ReflexTurret`, `menu.py`, `audio.py` | Intelligent agents, Probability, HMMs, Viterbi |
 
 ## 8. Sources and acknowledgements
 
