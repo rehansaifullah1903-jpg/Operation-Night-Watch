@@ -303,21 +303,27 @@ class Commander:
     COOLDOWN = 3.0              # seconds between dispatch decisions
     ALARM_RADIUS = 650          # drones this close to a firing sensor on its channel respond
 
-    def __init__(self, sensors, drones, start_cells, rng=None, tracker=True):
+    NOISE_STATES = ("still", "walk", "run")
+    NOISE_PRIOR = np.array((0.30, 0.50, 0.20), dtype=float)
+
+    def __init__(self, sensors, drones, start_cells, rng=None, tracker=True,
+                 learn_loudness=True):
         """tracker=False is the ablation baseline: no HMM, drones are sent to whichever
         sensor fired most recently."""
         self.sensors = sensors
         self.drones = drones
         self.rng = rng or random.Random()
         self.tracker = tracker
+        self.learn_loudness = learn_loudness
+        self.noise_posterior = self.NOISE_PRIOR.copy()
+        self.inferred_noise = "walk"
         self.hmm = GridHMM(COLS, ROWS, stay=0.35, start_cells=start_cells)
         self.start_belief = self.hmm.belief.copy()
         centers = np.array([cell_center((c, r)) for r in range(ROWS) for c in range(COLS)])
         pos = np.array([[s.pos.x, s.pos.y] for s in sensors]) if sensors else np.zeros((0, 2))
         d = np.linalg.norm(pos[:, None, :] - centers[None, :, :], axis=2) if sensors else np.zeros((0, len(centers)))
-        p = FALSE_ALARM + (1 - FALSE_ALARM) * MODEL_DETECT * np.exp(-(d / SENSOR_RANGE) ** 2)
-        self.log_p = np.log(p)
-        self.log_not_p = np.log(1 - p)
+        self.sensor_exposure = np.exp(-(d / SENSOR_RANGE) ** 2)
+        self._set_emission_model(MODEL_DETECT)
         self.clock = 0.0
         self.likelihoods = []
         self.true_cells = []
@@ -326,6 +332,35 @@ class Commander:
         self.alarm_responses = 0
         self.awareness = 0.0
         self.cooldown = self.COOLDOWN
+
+    def _set_emission_model(self, loudness):
+        """Set P(fire | cell) for the current loudness estimate."""
+        p = FALSE_ALARM + (1 - FALSE_ALARM) * loudness * self.sensor_exposure
+        self.log_p = np.log(np.clip(p, 1e-12, 1 - 1e-12))
+        self.log_not_p = np.log(np.clip(1 - p, 1e-12, 1.0))
+
+    def _infer_loudness(self, fired):
+        """Bayes update for the hidden movement class from the firing pattern.
+
+        The current predicted belief supplies each sensor's exposure.  For each
+        candidate movement class we multiply Bernoulli probabilities for the
+        observed fired/not-fired sensors, then normalise with the prior.
+        """
+        if not self.learn_loudness or not self.sensors:
+            return MODEL_DETECT
+        predicted = self.hmm.predict(self.hmm.belief).ravel()
+        exposure = self.sensor_exposure @ predicted
+        obs = np.asarray(fired, dtype=float)
+        log_scores = np.log(self.noise_posterior)
+        for i, state in enumerate(self.NOISE_STATES):
+            p = FALSE_ALARM + (1 - FALSE_ALARM) * NOISE[state] * exposure
+            p = np.clip(p, 1e-6, 1 - 1e-6)
+            log_scores[i] += (obs * np.log(p) + (1 - obs) * np.log(1 - p)).sum()
+        log_scores -= log_scores.max()
+        posterior = np.exp(log_scores)
+        self.noise_posterior = posterior / posterior.sum()
+        self.inferred_noise = self.NOISE_STATES[int(self.noise_posterior.argmax())]
+        return float(self.noise_posterior @ np.array([NOISE[s] for s in self.NOISE_STATES]))
 
     def likelihood(self, fired):
         o = np.asarray(fired, float)
@@ -348,6 +383,8 @@ class Commander:
             if f:
                 s.flash = 12
         self.last_fired = fired
+        loudness = self._infer_loudness(fired)
+        self._set_emission_model(loudness)
         lik = self.likelihood(fired)
         self.likelihoods.append(lik)
         self.true_cells.append(cell_of(*squad))
